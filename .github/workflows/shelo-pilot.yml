@@ -7,6 +7,9 @@ jobs:
   pilot:
     runs-on: ubuntu-24.04
     timeout-minutes: 350
+    defaults:
+      run:
+        shell: bash --noprofile --norc -eo pipefail {0}
     env:
       SKILL: .claude/skills/ricks-clips
     steps:
@@ -39,11 +42,19 @@ jobs:
       - name: cloud_doctor
         working-directory: ${{ env.SKILL }}
         continue-on-error: true
-        run: bash scripts/cloud_doctor.sh 2>&1 | tee ../../doctor.log
+        run: bash scripts/cloud_doctor.sh 2>&1 | tee "$GITHUB_WORKSPACE/doctor.log"
 
       - name: film_plan check — ghost-army
         working-directory: ${{ env.SKILL }}
-        run: .venv/bin/python tools/film_plan.py check episodes/ghost-army/film.json 2>&1 | tee ../../plan_check.log
+        run: .venv/bin/python tools/film_plan.py check episodes/ghost-army/film.json 2>&1 | tee "$GITHUB_WORKSPACE/plan_check.log"
+
+      - name: Cache export-lock + card cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            .claude/skills/ricks-clips/episodes/ghost-army/out/lock
+            ~/.ricksclips
+          key: shelo-lock-v1-${{ hashFiles('.claude/skills/ricks-clips/episodes/ghost-army/film.json') }}
 
       - name: export-lock (all 6 characters, one process — Colab-proven form)
         working-directory: ${{ env.SKILL }}
@@ -51,15 +62,18 @@ jobs:
         run: |
           node templates/threejs_film/render_gpu.mjs episodes/ghost-army/film.json --export-lock --cards-only \
             --who lou,carrier_tall,carrier_stocky,carrier_short,farmer,boy \
-            --cards-frames 0-150 --scale 0.25 --software 2>&1 | tee ../../export_lock.log
+            --cards-frames 0-150 --scale 0.25 --software 2>&1 | tee "$GITHUB_WORKSPACE/export_lock.log"
+          du -sh episodes/ghost-army/out/lock; ls episodes/ghost-army/out/lock/cards
 
       - name: assemble field.blend
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 60
         run: |
-          mkdir -p episodes/ghost-army/out
+          mkdir -p episodes/ghost-army/out/proto_field
+          # assemble looks for the lock under out/proto_field/lock; export-lock wrote out/lock
+          cp -a episodes/ghost-army/out/lock episodes/ghost-army/out/proto_field/lock
           blender -b --factory-startup --python blender/rc/cli.py -- assemble \
-            episodes/ghost-army/places/field/place.json episodes/ghost-army/out/field.blend 2>&1 | tee ../../assemble.log
+            episodes/ghost-army/places/field/place.json episodes/ghost-army/out/field.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble.log"
           ls -lh episodes/ghost-army/out/
 
       - name: stats field.blend
@@ -67,7 +81,7 @@ jobs:
         continue-on-error: true
         run: |
           blender -b --factory-startup --python blender/rc/cli.py -- stats \
-            episodes/ghost-army/out/field.blend episodes/ghost-army/out/field_stats.json 2>&1 | tee ../../stats.log
+            episodes/ghost-army/out/field.blend episodes/ghost-army/out/field_stats.json 2>&1 | tee "$GITHUB_WORKSPACE/stats.log"
 
       - name: render field frames 0-150 (EEVEE, 540x960 benchmark res)
         working-directory: ${{ env.SKILL }}
@@ -75,7 +89,7 @@ jobs:
         run: |
           time blender -b --python blender/rc/cli.py -- render \
             episodes/ghost-army/out/field.blend episodes/ghost-army/out/frames_eevee 0-150 \
-            --engine EEVEE --res 540x960 --samples 64 2>&1 | tee ../../render.log
+            --engine EEVEE --res 540x960 --samples 64 2>&1 | tee "$GITHUB_WORKSPACE/render.log"
           ls episodes/ghost-army/out/frames_eevee | head
 
       - name: encode mp4 + ffprobe + stills
@@ -83,7 +97,7 @@ jobs:
         run: |
           cd episodes/ghost-army/out
           ffmpeg -y -framerate 30 -i frames_eevee/f%05d.png -c:v libx264 -pix_fmt yuv420p -crf 18 ghost_army_hook_test.mp4 2>&1 | tail -2
-          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name ghost_army_hook_test.mp4 | tee ../../ffprobe.log
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name ghost_army_hook_test.mp4 | tee "$GITHUB_WORKSPACE/ffprobe.log"
           ffmpeg -y -v error -i ghost_army_hook_test.mp4 -vf "select='eq(n\,30)+eq(n\,100)'" -vsync vfr still_%d.png
           ls -lh
 
