@@ -1,0 +1,5 @@
+.venv/
+node_modules/
+hf_cache/
+**/out/
+*.log

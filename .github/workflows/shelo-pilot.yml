@@ -1,0 +1,101 @@
+name: Shelo Pilot — Ghost Army test render
+
+on:
+  workflow_dispatch:
+
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      SKILL: .claude/skills/ricks-clips
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Runner specs
+        run: |
+          echo "CPU: $(nproc)"; free -h; df -h .; uname -a
+
+      - name: System setup (repo's own cloud_environment_setup.sh)
+        run: |
+          sudo bash "$SKILL/scripts/cloud_environment_setup.sh" 2>&1 | tee setup_system.log
+          sudo apt-get update -qq && sudo apt-get install -y -qq python3-venv python3-full unzip > apt_extra.log 2>&1 || true
+          # Chrome for the Three.js export-lock (doctor checks /usr/bin/google-chrome)
+          if [ ! -x /usr/bin/google-chrome ]; then
+            wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb -O /tmp/chrome.deb \
+              && sudo apt-get install -y -qq /tmp/chrome.deb >> apt_extra.log 2>&1 || echo "chrome install failed (see apt_extra.log)"
+          fi
+          which blender google-chrome ffmpeg; blender --version | head -1 || true
+
+      - name: Python venv + npm packages
+        working-directory: ${{ env.SKILL }}
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --disable-pip-version-check -r requirements-cloud.txt 2>&1 | tail -5
+          cd templates/threejs_film
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund 2>&1 | tail -3
+          npx playwright install chromium 2>&1 | tail -2 || true
+
+      - name: cloud_doctor
+        working-directory: ${{ env.SKILL }}
+        continue-on-error: true
+        run: bash scripts/cloud_doctor.sh 2>&1 | tee ../../doctor.log
+
+      - name: film_plan check — ghost-army
+        working-directory: ${{ env.SKILL }}
+        run: .venv/bin/python tools/film_plan.py check episodes/ghost-army/film.json 2>&1 | tee ../../plan_check.log
+
+      - name: export-lock (all 6 characters, one process — Colab-proven form)
+        working-directory: ${{ env.SKILL }}
+        timeout-minutes: 150
+        run: |
+          node templates/threejs_film/render_gpu.mjs episodes/ghost-army/film.json --export-lock --cards-only \
+            --who lou,carrier_tall,carrier_stocky,carrier_short,farmer,boy \
+            --cards-frames 0-150 --scale 0.25 --software 2>&1 | tee ../../export_lock.log
+
+      - name: assemble field.blend
+        working-directory: ${{ env.SKILL }}
+        timeout-minutes: 60
+        run: |
+          mkdir -p episodes/ghost-army/out
+          blender -b --factory-startup --python blender/rc/cli.py -- assemble \
+            episodes/ghost-army/places/field/place.json episodes/ghost-army/out/field.blend 2>&1 | tee ../../assemble.log
+          ls -lh episodes/ghost-army/out/
+
+      - name: stats field.blend
+        working-directory: ${{ env.SKILL }}
+        continue-on-error: true
+        run: |
+          blender -b --factory-startup --python blender/rc/cli.py -- stats \
+            episodes/ghost-army/out/field.blend episodes/ghost-army/out/field_stats.json 2>&1 | tee ../../stats.log
+
+      - name: render field frames 0-150 (EEVEE, 540x960 benchmark res)
+        working-directory: ${{ env.SKILL }}
+        timeout-minutes: 120
+        run: |
+          time blender -b --python blender/rc/cli.py -- render \
+            episodes/ghost-army/out/field.blend episodes/ghost-army/out/frames_eevee 0-150 \
+            --engine EEVEE --res 540x960 --samples 64 2>&1 | tee ../../render.log
+          ls episodes/ghost-army/out/frames_eevee | head
+
+      - name: encode mp4 + ffprobe + stills
+        working-directory: ${{ env.SKILL }}
+        run: |
+          cd episodes/ghost-army/out
+          ffmpeg -y -framerate 30 -i frames_eevee/f%05d.png -c:v libx264 -pix_fmt yuv420p -crf 18 ghost_army_hook_test.mp4 2>&1 | tail -2
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name ghost_army_hook_test.mp4 | tee ../../ffprobe.log
+          ffmpeg -y -v error -i ghost_army_hook_test.mp4 -vf "select='eq(n\,30)+eq(n\,100)'" -vsync vfr still_%d.png
+          ls -lh
+
+      - name: Upload artifact (always)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shelo-pilot-results
+          path: |
+            *.log
+            .claude/skills/ricks-clips/episodes/ghost-army/out/ghost_army_hook_test.mp4
+            .claude/skills/ricks-clips/episodes/ghost-army/out/still_*.png
+            .claude/skills/ricks-clips/episodes/ghost-army/out/field_stats.json
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,511 @@
+{
+ "schema_version": "1.0",
+ "description": "Validated reusable production lessons only. Do not store unverified assumptions as lessons.",
+ "lessons": [
+  {
+   "id": "PI-001",
+   "date": "2026-11-17",
+   "episode": "ghost-army",
+   "shot_timecode": "whole film",
+   "severity": "blocker",
+   "problem": "Characters animated with static kit poses (40/64 acts), planner 2-frame walks and glides: mechanical, rigid, sliding.",
+   "root_cause": "acts authored with blocking poses (stand, knock, hold_up...) and walk=True; film.json had no tween, so poses snapped; motion polish (breath/blink) only runs on library moves",
+   "fix": "every act is a registered m:<id> library move; position changes use m:walk/run/bike with linear travel at real speeds; tween {ones:true, face_frames:0, move_blend:6}; new moves are registered in templates/motion_styles/library.mjs; gate D runs tools/anim_audit.py",
+   "files_changed": [
+    "tools/anim_audit.py",
+    "templates/motion_styles/moves/act_lift.mjs",
+    "templates/motion_styles/library.mjs",
+    "templates/threejs_film/puppets.mjs",
+    "templates/threejs_film/film.js",
+    "episodes/ghost-army/build/make_film.py"
+   ],
+   "verification": {
+    "tests": [
+     "tools/tests/test_production_intelligence.py :: PI-001 anim_audit FAILs the v1 film",
+     "tools/tests/test_production_intelligence.py :: PI-001 anim_audit PASSes the current film"
+    ],
+    "before_after_evidence": [
+     "episodes/ghost-army/audit/ANIMATION_VFX_AUDIT.md",
+     "episodes/ghost-army/production/REVIEW/clip_00000_00150.jpg"
+    ],
+    "regression_check": "anim_audit on the v1 film.json (git c3937a0) reports STATIC 37 -> FAIL; current film PASS"
+   },
+   "status": "validated",
+   "history": [
+    "2026-11-18: tested -> validated"
+   ],
+   "promote_global": true
+  },
+  {
+   "id": "PI-002",
+   "date": "2026-11-17",
+   "episode": "ghost-army",
+   "shot_timecode": "00:56, 01:00",
+   "severity": "high",
+   "problem": "Effects silently disappeared (shell bursts, river moonlight, a fade) although node --check passed and the film rendered.",
+   "root_cause": "an inline // note written after code on a long one-line statement swallowed the rest of the line",
+   "fix": "inline notes use /* */; tools/lint_set_modules.py flags a // that follows code and is followed by code; gate E runs it on every episode set module",
+   "files_changed": [
+    "tools/lint_set_modules.py",
+    "tools/tests/fixtures/swallowed_comment.js"
+   ],
+   "verification": {
+    "tests": [
+     "tools/tests/test_production_intelligence.py :: PI-002 lint catches swallowed code (fixture)",
+     "tools/tests/test_production_intelligence.py :: PI-002 Ghost Army set module is clean"
+    ],
+    "before_after_evidence": [
+     "tools/tests/fixtures/swallowed_comment.js",
+     "episodes/ghost-army/sets/ghost.js"
+    ],
+    "regression_check": "the lint flags the bug in git history (commits 63d3a57, 6759b96) and 3/3 fixture lines, 0 false positives on the 2 clean fixture lines and on the current set"
+   },
+   "status": "validated",
+   "history": [
+    "2026-11-18: tested -> validated"
+   ],
+   "promote_global": true
+  },
+  {
+   "id": "PI-003",
+   "date": "2026-11-18",
+   "episode": "ghost-army",
+   "shot_timecode": "00:10.6 (camp), 01:01.5 (bedroom)",
+   "severity": "high",
+   "problem": "A character entering a new place slid for 0.5 s from its old coordinates after the cut, and the place switched one frame before the position (a 1-frame pop).",
+   "root_cause": "film_plan baked a place-entering act as a normal move (default move_s 0.5) keyed one frame after the body/place key",
+   "fix": "film_plan.py: an act that enters another place lands on the same frame as the place switch (_land), no move",
+   "files_changed": [
+    "tools/film_plan.py"
+   ],
+   "verification": {
+    "tests": [
+     "tools/tests/test_production_intelligence.py :: PI-003 entering a place never slides"
+    ],
+    "before_after_evidence": [
+     "tools/tests/test_production_intelligence.py",
+     "episodes/ghost-army/production/REVIEW/clip_02040_02136.jpg"
+    ],
+    "regression_check": "the test strips every move_s from place-entering acts and bakes: before the fix 4.52 m one-frame pop (lou f319) and 0.5 s slides; after 0.00 m"
+   },
+   "status": "validated",
+   "history": [
+    "2026-11-18: tested -> validated"
+   ],
+   "promote_global": true
+  },
+  {
+   "id": "PI-004",
+   "date": "2026-11-17",
+   "episode": "ghost-army",
+   "severity": "medium",
+   "problem": "Framing gates (head cut, figure size) measured figures that are not in the shot's place.",
+   "root_cause": "the plan checker's framing loop ignored st.place while the renderer hides off-place figures",
+   "fix": "film_plan.py framing loop skips a figure whose place differs from the camera's place",
+   "files_changed": [
+    "tools/film_plan.py"
+   ],
+   "verification": {
+    "tests": [
+     "tools/film_plan.py check episodes/ghost-army/film.json"
+    ],
+    "before_after_evidence": [
+     "episodes/ghost-army/out/plan/plan_report.md"
+    ],
+    "regression_check": ""
+   },
+   "status": "tested"
+  },
+  {
+   "id": "PI-005",
+   "date": "2026-11-17",
+   "episode": "ghost-army",
+   "shot_timecode": "00:58-01:01",
+   "severity": "medium",
+   "problem": "A wide white haze over the night river.",
+   "root_cause": "the moon key light glinted on the reflective water toward the camera and the bloom spread it (found by zeroing light groups one by one)",
+   "fix": "night key light placed on the camera side; water specularIntensity lowered; reflection kept through the env map",
+   "files_changed": [
+    "episodes/ghost-army/sets/ghost.js"
+   ],
+   "verification": {
+    "tests": [],
+    "before_after_evidence": [],
+    "regression_check": ""
+   },
+   "status": "tested",
+   "notes": "scene-specific; promote only when seen in a second film"
+  },
+  {
+   "id": "PI-006",
+   "date": "2026-11-18",
+   "episode": "ghost-army",
+   "shot_timecode": "00:00-00:03",
+   "severity": "high",
+   "problem": "Characters placed inside a hero object's footprint (lifters inside the hull) and the object floating above their hands.",
+   "root_cause": "positions chosen by eye in plan space without the object's measured footprint and contact height",
+   "fix": "compute the object's footprint in plan space (rotation included) and stage contacts on its sides; check with tools/frame_checks/check.mjs body_in_mesh",
+   "files_changed": [
+    "episodes/ghost-army/build/make_film.py",
+    "episodes/ghost-army/sets/ghost.js"
+   ],
+   "verification": {
+    "tests": [
+     "node tools/frame_checks/check.mjs episodes/ghost-army/film.json (0 body_in_mesh FAIL in the hook)"
+    ],
+    "before_after_evidence": [
+     "episodes/ghost-army/production/REVIEW/clip_00000_00150.jpg",
+     "production/evidence/pi_test_shot_clip_f72-129.jpg"
+    ],
+    "regression_check": "frame checks report the old staging as body_in_mesh FAIL (tank_track) and the new one clean"
+   },
+   "status": "validated",
+   "history": [
+    "2026-11-18: tested -> validated"
+   ],
+   "promote_global": true
+  },
+  {
+   "id": "PI-007",
+   "date": "2026-11-18",
+   "episode": "ghost-army",
+   "shot_timecode": "whole film",
+   "severity": "high",
+   "problem": "The finish level of a film was judged by eye; the Ghost Army v1 preview was far below the user's fortress reference (detail 0.047 vs 0.095, saturation 0.72 vs 0.40, 5.3 % still frames, 9 hard cuts vs 0) without any check saying so.",
+   "root_cause": "no measured standard: the look bible was provisional and no tool compared a preview with the reference",
+   "fix": "official fortress standard (references/REFERENCE_LOOK_BIBLE.md v2.0, production/config/reference_standard.json); tools/reference_compare.py measures the reference and every film with the same code; production_controller.py compare-reference writes production/REFERENCE_COMPARE.md and gate F reads it (WARN preview, FAIL final)",
+   "files_changed": [
+    "tools/reference_compare.py",
+    "tools/production_controller.py",
+    "production/config/reference_standard.json",
+    "references/REFERENCE_LOOK_BIBLE.md",
+    "CB_RULES.md",
+    "agents/*.md"
+   ],
+   "verification": {
+    "tests": [
+     "tools/tests/test_production_intelligence.py: reference standard: fortress PASS, v1 preview FAIL"
+    ],
+    "before_after_evidence": [
+     "references/fortress/reference_compare_self.json",
+     "episodes/ghost-army/production/REFERENCE_COMPARE.md",
+     "references/fortress/compare_ghost_army_2026-11-18.jpg"
+    ],
+    "regression_check": "the fortress passes all 10 thresholds; the v1 preview fails 9 of them"
+   },
+   "status": "validated",
+   "promote_global": true,
+   "notes": "Image statistics do not judge modelling quality: the bible's minimum-standards table and a reviewer with images remain required.",
+   "history": [
+    "2026-11-18: tested -> validated"
+   ]
+  },
+  {
+   "id": "PI-008",
+   "date": "2026-11-18",
+   "episode": "ghost-army",
+   "shot_timecode": "pipeline",
+   "severity": "high",
+   "problem": "A pod was deleted before its results were downloaded: the 92-minute stage-8 lock was lost.",
+   "root_cause": "pod.py delete terminated the pod with no check of what it held; results lived only on the container disk; the watchdog also removed pods.",
+   "fix": "pod.py: manifest.json (path, size, sha256) published by every pod stage, fetch with sha256 check and FETCH_RECEIPT, delete refused unless every listed file is present locally with the same sha256; explicit logged overrides only; watchdogs STOP pods (volume kept).",
+   "files_changed": [
+    "scripts/runpod/pod.py",
+    "scripts/runpod/manifest.py",
+    "scripts/runpod/lookdev_pod.sh",
+    "scripts/runpod/render_pod.sh",
+    "scripts/runpod/gpu_diag.sh"
+   ],
+   "verification": {
+    "tests": [
+     "tools/tests/test_pod_guard.py: 13/13 PASS (fake pod over local HTTP)"
+    ],
+    "before_after_evidence": [
+     "episodes/ghost-army/production/QA_LOG.json#QA-010"
+    ],
+    "regression_check": "not yet run on a real RunPod pod"
+   },
+   "status": "tested"
+  },
+  {
+   "id": "PI-009",
+   "date": "2026-11-18",
+   "episode": "ghost-army",
+   "shot_timecode": "pipeline",
+   "severity": "high",
+   "problem": "The three.js -> glTF lock flattens every surface to one colour: painted textures, vertex colours and instance colours are lost before Blender.",
+   "root_cause": "GLTFExporter writes the material base colour; canvas maps, vertex colour and InstancedMesh instanceColor are not carried by the lock materials.",
+   "fix": "Do not build a film's look on a lossy export: worlds are built natively in Blender (Mission 0 architecture).",
+   "files_changed": [
+    "docs/MISSION_0_ARCHITECTURE_RICKSCLIPS.md"
+   ],
+   "verification": {
+    "tests": [],
+    "before_after_evidence": [
+     "episodes/ghost-army/look/proto/pass2"
+    ],
+    "regression_check": ""
+   },
+   "status": "proposed"
+  },
+  {
+   "id": "PI-010",
+   "date": "2026-11-18",
+   "episode": "ghost-army",
+   "shot_timecode": "pipeline",
+   "severity": "high",
+   "problem": "A LookDev that replaces the approved palette with photographic PBR colours fails (Ghost Army prototype: wrong colours everywhere).",
+   "root_cause": "Poly Haven textures were used with their own albedo; display transform AgX not calibrated against the approved frames; generic HDRI light.",
+   "fix": "LookDev is palette-first: place palette is data, PBR maps give relief/roughness/wear and are tinted to the palette, every place is calibrated against the reference with numbers before CB sees it.",
+   "files_changed": [
+    "docs/MISSION_0_ARCHITECTURE_RICKSCLIPS.md"
+   ],
+   "verification": {
+    "tests": [],
+    "before_after_evidence": [
+     "episodes/ghost-army/look/proto/pass2"
+    ],
+    "regression_check": ""
+   },
+   "status": "proposed"
+  },
+  {
+   "id": "PI-011",
+   "date": "2026-11-18",
+   "episode": "ghost-army",
+   "shot_timecode": "pipeline",
+   "severity": "medium",
+   "problem": "Blender's glTF importer turns each GPU instance into its own object (field: 50,656 objects for 202 meshes).",
+   "root_cause": "EXT_mesh_gpu_instancing is expanded on import.",
+   "fix": "Repeated things are instanced inside Blender (geometry nodes / collection instances); a QA gate counts objects vs instances.",
+   "files_changed": [
+    "docs/MISSION_0_ARCHITECTURE_RICKSCLIPS.md"
+   ],
+   "verification": {
+    "tests": [
+     "blender 5.2.2 import probe of out/lock/sets/field.glb: 50656 objects, 202 meshes"
+    ],
+    "before_after_evidence": [],
+    "regression_check": ""
+   },
+   "status": "proposed"
+  },
+  {
+   "id": "PI-012",
+   "date": "2026-11-18",
+   "episode": "ghost-army",
+   "shot_timecode": "pipeline",
+   "severity": "high",
+   "problem": "An effect that reads state kept from the previous render makes a frame depend on frame order (sound rings: 4.5 % of pixels differ between a slice and a single still).",
+   "root_cause": "scene.onBeforeRender stored the camera, the next update used it.",
+   "fix": "Every animated value is a function of the frame number only (baked keys in Blender); a determinism test renders frames alone and in sequence and requires identical pixels.",
+   "files_changed": [
+    "episodes/ghost-army/sets/ghost.js",
+    "templates/threejs_film/film.js"
+   ],
+   "verification": {
+    "tests": [],
+    "before_after_evidence": [],
+    "regression_check": "reproducibility test interrupted, NOT RUN"
+   },
+   "status": "proposed"
+  },
+  {
+   "id": "PI-013",
+   "date": "2026-11-18",
+   "episode": "ghost-army",
+   "shot_timecode": "pipeline",
+   "severity": "low",
+   "problem": "Poly Haven's API answers 403 to the default Python User-Agent.",
+   "root_cause": "the API filters generic clients",
+   "fix": "Send a client User-Agent (RicksClips-LookDev/1.0).",
+   "files_changed": [
+    "episodes/ghost-army/look/ld.py"
+   ],
+   "verification": {
+    "tests": [
+     "LookDev job 005 downloaded assets after the fix"
+    ],
+    "before_after_evidence": [],
+    "regression_check": ""
+   },
+   "status": "tested"
+  },
+  {
+   "id": "PI-014",
+   "date": "2026-11-18",
+   "episode": "ghost-army",
+   "shot_timecode": "pipeline",
+   "severity": "low",
+   "problem": "Blender RenderSettings.resolution_percentage is an int: a float (37.5) raises TypeError and the job still exits 0.",
+   "root_cause": "bpy property type; the job runner only read the exit code",
+   "fix": "Use int percentages or set resolution_x/y; job runners must scan logs for Traceback/TypeError, not only rc.",
+   "files_changed": [
+    "episodes/ghost-army/look/smoke.py",
+    "episodes/ghost-army/look/place_ld.py"
+   ],
+   "verification": {
+    "tests": [
+     "LookDev job 003 ran after the fix"
+    ],
+    "before_after_evidence": [],
+    "regression_check": ""
+   },
+   "status": "tested"
+  },
+  {
+   "id": "PI-015",
+   "date": "2026-11-18",
+   "episode": "pipeline",
+   "shot_timecode": "render",
+   "severity": "medium",
+   "problem": "Two renders of the same Blender frame gave different sha256 although the pictures were the same; with the denoiser on, a frame rendered after another differed by 1/255 on 0.7 % of pixels.",
+   "root_cause": "Cycles writes its timings (total_time, render_time) as PNG text chunks; the OIDN denoiser keeps state between renders of one process.",
+   "fix": "rc.render strips PNG text chunks after each write and turns stamps off; determinism is tested without denoise (bit-identical) and the denoise tolerance is 1/255.",
+   "files_changed": [
+    "blender/rc/render.py",
+    "tools/tests/test_rc.py"
+   ],
+   "verification": {
+    "tests": [
+     "tools/tests/test_rc.py: determinism frame alone == frame after frame 0 (sha256 equal)"
+    ],
+    "before_after_evidence": [
+     "tools/tests/test_rc.py"
+    ],
+    "regression_check": "3 repeated pairs bit-identical on a fresh scene (2026-11-18)"
+   },
+   "status": "validated",
+   "history": [
+    "2026-11-18: tested -> validated"
+   ],
+   "promote_global": true
+  },
+  {
+   "id": "PI-016",
+   "date": "2026-11-19",
+   "episode": "crashed_car",
+   "shot_timecode": "s01 3.0 s, s02 4.75-5.6 s",
+   "severity": "high",
+   "problem": "Characters and props appeared, disappeared, teleported or shrank in view: the hero 'appears suddenly' out of the car (shot 1); in shot 2 a young-driver card was swapped for the hero at frame 158, teleported from the cockpit to the track at 143, and the 3D helmet popped in. CB reported the same kind of error twice.",
+   "root_cause": "Each case was fixed locally without a rule or a check, so the next shot repeated it; a change of state was built as a visibility/location switch instead of an animated action; and the 2D move-to-move blend silently does nothing when the two moves are drawn in different views (puppets.mjs moveOf), so arms snapped between moves.",
+   "fix": "CB_RULES 11h: everything happens through an action, the camera never stops, real surfaces and shadows. demos/crashed_car/shots/continuity.py runs on every built shot BEFORE any render (render_layers.sh refuses to render on FAIL): POP, TELEPORT, SHRINK/GROW, POSE_POP, HOLD; BREAK (a whole replaced by its own pieces) and FX are reported as allowed. tools/card_anchors.py measures head, feet, hands and pose pops on every drawing (card_service runs it automatically) so 3D props follow the drawn head/hands. Shot analyses get a mandatory section 'Entr\u00e9es / sorties / changements d'\u00e9tat'.",
+   "files_changed": [
+    "CB_RULES.md",
+    "demos/crashed_car/shots/continuity.py",
+    "demos/crashed_car/shots/render_layers.sh",
+    "tools/card_anchors.py",
+    "tools/card_service.py",
+    "demos/crashed_car/shots/s02_pit.py",
+    "demos/crashed_car/shots/s02_corner.py",
+    "demos/crashed_car/tracks_s02.json",
+    "references/crashed_car/shots/s02.md"
+   ],
+   "verification": {
+    "tests": [
+     "continuity.py on the old s02_pit build: 7 POP, 2 TELEPORT, 1 HOLD (FAIL, the reported errors)",
+     "continuity.py on the new s02_pit and s02_corner: PASS 0/0/0",
+     "continuity.py caught a new helmet side-swap at 223 in s02_corner; fixed, PASS"
+    ],
+    "before_after_evidence": [
+     "demos/crashed_car/build/continuity/*.json"
+    ],
+    "regression_check": "render_layers.sh refuses to render a part whose continuity report is not ok"
+   },
+   "status": "validated",
+   "applies_to": [
+    "every shot",
+    "every card character",
+    "every held prop"
+   ]
+  },
+  {
+   "id": "PI-017",
+   "date": "2026-11-19",
+   "episode": "gta6-leak",
+   "shot_timecode": "S01 build",
+   "severity": "medium",
+   "problem": "A Poly Haven texture (fabric_pattern_05) downloaded without its colour map: the material would have been grey.",
+   "root_cause": "Some Poly Haven sets name their colour maps col_01, col_02... instead of Diffuse; rc.fetch silently skipped them.",
+   "fix": "rc.fetch.polyhaven_maps takes the first col_* variant when Diffuse is missing and RAISES when no colour map exists (never a silent grey material); cache key rev 2.",
+   "files_changed": [
+    "blender/rc/fetch.py"
+   ],
+   "verification": {
+    "tests": [
+     "11 textures re-fetched: all have color.jpg"
+    ],
+    "before_after_evidence": [
+     "episodes/gta6-leak S01 key frames"
+    ],
+    "regression_check": "11 textures re-fetched: all have color.jpg"
+   },
+   "status": "validated",
+   "applies_to": [
+    "every texture download"
+   ]
+  },
+  {
+   "id": "PI-018",
+   "date": "2026-11-19",
+   "episode": "gta6-leak",
+   "shot_timecode": "S01 build",
+   "severity": "medium",
+   "problem": "Every framing of the first S01 key frames was far too tight: the 'wide shot' showed only the TV, the character was out of frame.",
+   "root_cause": "Camera values were written like lens millimetres (24-40) but the scripts set cam.data.angle = VERTICAL field of view in degrees; in 9:16 the horizontal angle is only ~0.56x of it.",
+   "fix": "Camera 'lens' values in plans and shot scripts are vertical FOV in degrees: close 40-45, medium 45-55, wide 65-70. plan_check warns on a wide/aerial key under 55.",
+   "files_changed": [
+    "tools/plan_check.py",
+    "episodes/gta6-leak/shots/s01_hotel.py"
+   ],
+   "verification": {
+    "tests": [
+     "S01 key frames re-rendered: wide shot shows room, TV, character"
+    ],
+    "before_after_evidence": [
+     "episodes/gta6-leak S01 key frames"
+    ],
+    "regression_check": "S01 key frames re-rendered: wide shot shows room, TV, character"
+   },
+   "status": "validated",
+   "applies_to": [
+    "every shot",
+    "every camera"
+   ]
+  },
+  {
+   "id": "PI-019",
+   "date": "2026-11-19",
+   "episode": "gta6-leak",
+   "shot_timecode": "S01 build",
+   "severity": "medium",
+   "problem": "The insert on the TV stick held by the character showed only a blurred slice of his torso.",
+   "root_cause": "A drawn card always faces the lens: a close-up on its hand is a close-up on its torso; the held 3D prop is hidden or tiny.",
+   "fix": "An insert on a held object is OBJECT-ONLY: framed on the object and where it goes (the port), the card out of frame, the object enters from the frame edge (the hand is implied), lit by a motivated light; the reveal of the character follows.",
+   "files_changed": [
+    "episodes/gta6-leak/shots/s01_hotel.py"
+   ],
+   "verification": {
+    "tests": [
+     "S01 frames 6-34: stick with its LED slides into the port"
+    ],
+    "before_after_evidence": [
+     "episodes/gta6-leak S01 key frames"
+    ],
+    "regression_check": "S01 frames 6-34: stick with its LED slides into the port"
+   },
+   "status": "validated",
+   "applies_to": [
+    "every card character",
+    "every held prop",
+    "every insert shot"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "date": "2026-11-18",
+   "note": "Ghost Army archived by CB (film stopped). Work continues on the 15 restructuring deliverables with the generic demo demos/farmyard."
+  }
+ ]
+}
