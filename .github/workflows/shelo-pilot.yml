@@ -3,27 +3,27 @@ name: Shelo Pilot — Ghost Army test render
 on:
   workflow_dispatch:
 
+env:
+  SKILL: .claude/skills/ricks-clips
+
 jobs:
-  pilot:
+  build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 350
+    timeout-minutes: 200
     defaults:
       run:
         shell: bash --noprofile --norc -eo pipefail {0}
-    env:
-      SKILL: .claude/skills/ricks-clips
     steps:
       - uses: actions/checkout@v4
 
       - name: Runner specs
         run: |
-          echo "CPU: $(nproc)"; free -h; df -h .; uname -a
+          echo "CPU: $(nproc)"; free -h; df -h .
 
       - name: System setup (repo's own cloud_environment_setup.sh)
         run: |
           sudo bash "$SKILL/scripts/cloud_environment_setup.sh" 2>&1 | tee setup_system.log
           sudo apt-get update -qq && sudo apt-get install -y -qq python3-venv python3-full unzip > apt_extra.log 2>&1 || true
-          # Chrome for the Three.js export-lock (doctor checks /usr/bin/google-chrome)
           if [ ! -x /usr/bin/google-chrome ]; then
             wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb -O /tmp/chrome.deb \
               && sudo apt-get install -y -qq /tmp/chrome.deb >> apt_extra.log 2>&1 || echo "chrome install failed (see apt_extra.log)"
@@ -70,46 +70,107 @@ jobs:
         timeout-minutes: 60
         run: |
           mkdir -p episodes/ghost-army/out/proto_field
-          # assemble looks for the lock under out/proto_field/lock; export-lock wrote out/lock
           cp -a episodes/ghost-army/out/lock episodes/ghost-army/out/proto_field/lock
           blender -b --factory-startup --python blender/rc/cli.py -- assemble \
             episodes/ghost-army/places/field/place.json episodes/ghost-army/out/field.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble.log"
-          ls -lh episodes/ghost-army/out/
-
-      - name: stats field.blend
-        working-directory: ${{ env.SKILL }}
-        continue-on-error: true
-        run: |
           blender -b --factory-startup --python blender/rc/cli.py -- stats \
             episodes/ghost-army/out/field.blend episodes/ghost-army/out/field_stats.json 2>&1 | tee "$GITHUB_WORKSPACE/stats.log"
+          # drop the duplicate lock copy; render only needs proto_field/lock
+          rm -rf episodes/ghost-army/out/lock
+          du -sh episodes/ghost-army/out; ls -lh episodes/ghost-army/out/
 
-      - name: render field frames 0-150 (EEVEE, 540x960 benchmark res)
-        working-directory: ${{ env.SKILL }}
-        timeout-minutes: 120
+      - name: Upload build artifact (field.blend + lock)
+        uses: actions/upload-artifact@v4
+        with:
+          name: shelo-build
+          path: |
+            *.log
+            .claude/skills/ricks-clips/episodes/ghost-army/out/
+          retention-days: 7
+
+  render:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    defaults:
+      run:
+        shell: bash --noprofile --norc -eo pipefail {0}
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: ["0-50", "51-100", "101-150"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Blender only (repo setup script)
         run: |
+          sudo bash "$SKILL/scripts/cloud_environment_setup.sh" 2>&1 | tail -3
+          blender --version | head -1
+
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: shelo-build
+          path: build_dl
+
+      - name: Render chunk ${{ matrix.chunk }} (CYCLES CPU — EEVEE has no GL context on this runner)
+        working-directory: ${{ env.SKILL }}
+        timeout-minutes: 300
+        run: |
+          cp -a "$GITHUB_WORKSPACE/build_dl/.claude/skills/ricks-clips/episodes/ghost-army/out/." episodes/ghost-army/out/
+          ls -lh episodes/ghost-army/out/field.blend
           time blender -b --python blender/rc/cli.py -- render \
-            episodes/ghost-army/out/field.blend episodes/ghost-army/out/frames_eevee 0-150 \
-            --engine EEVEE --res 540x960 --samples 64 2>&1 | tee "$GITHUB_WORKSPACE/render.log"
-          ls episodes/ghost-army/out/frames_eevee | head
+            episodes/ghost-army/out/field.blend episodes/ghost-army/out/frames "${{ matrix.chunk }}" \
+            --engine CYCLES --res 540x960 --samples 32 2>&1 | tee "$GITHUB_WORKSPACE/render_${{ matrix.chunk }}.log"
+          ls episodes/ghost-army/out/frames | wc -l
 
-      - name: encode mp4 + ffprobe + stills
-        working-directory: ${{ env.SKILL }}
+      - name: Upload frames chunk ${{ matrix.chunk }}
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shelo-frames-${{ matrix.chunk }}
+          path: |
+            render_*.log
+            .claude/skills/ricks-clips/episodes/ghost-army/out/frames/
+          if-no-files-found: warn
+          retention-days: 7
+
+  finish:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash --noprofile --norc -eo pipefail {0}
+    steps:
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null 2>&1; ffmpeg -version | head -1
+
+      - name: Collect all frames
+        uses: actions/download-artifact@v4
+        with:
+          pattern: shelo-frames-*
+          path: dl
+          merge-multiple: false
+
+      - name: Encode mp4 + ffprobe + stills
         run: |
-          cd episodes/ghost-army/out
-          ffmpeg -y -framerate 30 -i frames_eevee/f%05d.png -c:v libx264 -pix_fmt yuv420p -crf 18 ghost_army_hook_test.mp4 2>&1 | tail -2
-          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name ghost_army_hook_test.mp4 | tee "$GITHUB_WORKSPACE/ffprobe.log"
+          mkdir -p frames_all
+          find dl -name 'f*.png' -exec cp {} frames_all/ \;
+          ls frames_all | wc -l; ls frames_all | head -3
+          ffmpeg -y -framerate 30 -i frames_all/f%05d.png -c:v libx264 -pix_fmt yuv420p -crf 18 ghost_army_hook_test.mp4 2>&1 | tail -2
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name ghost_army_hook_test.mp4 | tee ffprobe.log
           ffmpeg -y -v error -i ghost_army_hook_test.mp4 -vf "select='eq(n\,30)+eq(n\,100)'" -vsync vfr still_%d.png
           ls -lh
 
-      - name: Upload artifact (always)
+      - name: Upload final artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: shelo-pilot-results
           path: |
-            *.log
-            .claude/skills/ricks-clips/episodes/ghost-army/out/ghost_army_hook_test.mp4
-            .claude/skills/ricks-clips/episodes/ghost-army/out/still_*.png
-            .claude/skills/ricks-clips/episodes/ghost-army/out/field_stats.json
+            ghost_army_hook_test.mp4
+            still_*.png
+            ffprobe.log
           if-no-files-found: warn
           retention-days: 14
