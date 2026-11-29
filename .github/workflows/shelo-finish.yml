@@ -1,0 +1,53 @@
+name: Shelo Finish — Ghost Army segments (from render run)
+
+on:
+  workflow_dispatch:
+    inputs:
+      render_run_id:
+        description: "Run id that produced the frames-* artifacts"
+        required: true
+        default: "46270476735"
+
+jobs:
+  finish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash --noprofile --norc -eo pipefail {0}
+    steps:
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null 2>&1; ffmpeg -version | head -1
+
+      - name: Collect all frames (from render run ${{ inputs.render_run_id }})
+        uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: dl
+          merge-multiple: false
+          run-id: ${{ inputs.render_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Encode per-place segments
+        run: |
+          mkdir -p seg
+          for p in field camp road radio cafe river photo bedroom attic; do
+            mkdir -p frames_$p
+            find dl -path "*frames-$p-*/frames_$p/f*.png" -exec cp {} frames_$p/ \; 2>/dev/null || true
+            n=$(ls frames_$p | wc -l); echo "$p: $n frames"
+            if [ "$n" -gt 0 ]; then
+              first=""; for f in frames_$p/*.png; do first=$(basename "$f"); break; done
+              start=$(echo "$first" | sed 's/f0*\([0-9]*\)\.png/\1/'); [ -z "$start" ] && start=0
+              ffmpeg -y -v error -framerate 30 -start_number "$start" -i frames_$p/f%05d.png -c:v libx264 -pix_fmt yuv420p -crf 17 seg/$p.mp4
+            fi
+          done
+          ls -lh seg/
+
+      - name: Upload segments
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode-segments
+          path: seg/
+          if-no-files-found: warn
+          retention-days: 14
