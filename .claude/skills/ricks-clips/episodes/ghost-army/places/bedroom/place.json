@@ -109,7 +109,7 @@
    "rot": 0
   },
   {
-   "asset": "farm_props",
+   "asset": "wooden_crate_01",
    "name": "bed_chest",
    "at": [
     -0.8,
@@ -119,7 +119,7 @@
    "rot": 5
   },
   {
-   "asset": "farm_props",
+   "asset": "woodenchair_01",
    "name": "chair_clutter",
    "at": [
     0.6,

@@ -57,7 +57,7 @@
  ],
  "assets": [
   {
-   "asset": "farm_props",
+   "asset": "woodentable_01",
    "name": "radio_desk",
    "at": [
     0,
@@ -87,7 +87,7 @@
    "rot": 0
   },
   {
-   "asset": "signals_props",
+   "asset": "wooden_crate_02",
    "name": "desk_signals_kit",
    "at": [
     1.15,
@@ -97,7 +97,7 @@
    "rot": -15
   },
   {
-   "asset": "signals_props",
+   "asset": "wooden_crate_02",
    "name": "supply_crates",
    "at": [
     2.25,
@@ -107,7 +107,7 @@
    "rot": 10
   },
   {
-   "asset": "farm_props",
+   "asset": "wooden_crate_01",
    "name": "cot_kit",
    "at": [
     -2.35,

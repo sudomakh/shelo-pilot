@@ -53,7 +53,7 @@
    "rot": 0
   },
   {
-   "asset": "farm_props",
+   "asset": "wooden_crate_01",
    "name": "filing_cabinet",
    "at": [
     -2.9,
@@ -63,7 +63,7 @@
    "rot": 0
   },
   {
-   "asset": "farm_props",
+   "asset": "wooden_crate_01",
    "name": "print_stacks",
    "at": [
     1.7,
@@ -73,7 +73,7 @@
    "rot": -20
   },
   {
-   "asset": "farm_props",
+   "asset": "wooden_crate_01",
    "name": "map_board",
    "at": [
     0,

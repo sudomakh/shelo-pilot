@@ -57,7 +57,7 @@
  ],
  "assets": [
   {
-   "asset": "farm_props",
+   "asset": "woodentable_01",
    "name": "cafe_table_a",
    "at": [
     -2.6,
@@ -67,7 +67,7 @@
    "rot": 0
   },
   {
-   "asset": "farm_props",
+   "asset": "woodentable_01",
    "name": "cafe_table_b",
    "at": [
     -1.0,
@@ -77,7 +77,7 @@
    "rot": 20
   },
   {
-   "asset": "farm_props",
+   "asset": "woodentable_01",
    "name": "cafe_table_c",
    "at": [
     -3.4,
@@ -87,7 +87,7 @@
    "rot": -15
   },
   {
-   "asset": "farm_props",
+   "asset": "woodentable_01",
    "name": "zinc_bar",
    "at": [
     2.4,
@@ -97,7 +97,7 @@
    "rot": 0
   },
   {
-   "asset": "farm_props",
+   "asset": "woodentable_01",
    "name": "bar_shelves",
    "at": [
     2.4,

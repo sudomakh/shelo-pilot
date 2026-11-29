@@ -39,7 +39,7 @@
  "strips": [],
  "assets": [
   {
-   "asset": "farm_props",
+   "asset": "wooden_crate_01",
    "name": "trunk",
    "at": [
     0,
@@ -96,7 +96,7 @@
    "scale": 1.2
   },
   {
-   "asset": "farm_props",
+   "asset": "wooden_crate_01",
    "name": "medal_clutter",
    "at": [
     -0.9,

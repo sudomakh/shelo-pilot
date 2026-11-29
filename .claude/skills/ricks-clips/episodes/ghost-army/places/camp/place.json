@@ -246,7 +246,7 @@
    "rot": 10
   },
   {
-   "asset": "farm_props",
+   "asset": "wooden_crate_01",
    "name": "compressor_0",
    "at": [
     -4,
@@ -256,7 +256,7 @@
    "rot": 20
   },
   {
-   "asset": "farm_props",
+   "asset": "wooden_crate_01",
    "name": "compressor_1",
    "at": [
     5,
@@ -266,7 +266,7 @@
    "rot": -35
   },
   {
-   "asset": "farm_props",
+   "asset": "wooden_crate_01",
    "name": "compressor_2",
    "at": [
     -9,
