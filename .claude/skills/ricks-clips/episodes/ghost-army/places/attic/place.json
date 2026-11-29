@@ -67,11 +67,7 @@
     0.35
    ],
    "rot": 0,
-   "scale": [
-    1.0,
-    0.12,
-    1.0
-   ]
+   "scale": 0.3
   },
   {
    "asset": "barrel_01",
@@ -134,23 +130,7 @@
   ]
  },
  "animation": [],
- "fx": [
-  {
-   "type": "dust_motes",
-   "name": "attic_dust",
-   "at": [
-    -0.8,
-    1.2,
-    1.6
-   ],
-   "frames": [
-    1997,
-    2137
-   ],
-   "count": 40,
-   "seed": 9
-  }
- ],
+ "fx": [],
  "characters": {
   "lock": "out/proto_attic/lock",
   "who": [

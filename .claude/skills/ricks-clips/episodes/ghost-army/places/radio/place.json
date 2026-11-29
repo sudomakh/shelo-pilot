@@ -183,17 +183,7 @@
   ]
  },
  "animation": [],
- "fx": [
-  {
-   "type": "dust",
-   "name": "tent_dust",
-   "amount": 0.35,
-   "frames": [
-    1024,
-    1164
-   ]
-  }
- ],
+ "fx": [],
  "characters": {
   "lock": "out/proto_radio/lock",
   "who": [

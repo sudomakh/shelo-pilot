@@ -229,17 +229,7 @@
   ]
  },
  "animation": [],
- "fx": [
-  {
-   "type": "dust",
-   "name": "cafe_dust",
-   "amount": 0.25,
-   "frames": [
-    1165,
-    1403
-   ]
-  }
- ],
+ "fx": [],
  "characters": {
   "lock": "out/proto_cafe/lock",
   "who": [
