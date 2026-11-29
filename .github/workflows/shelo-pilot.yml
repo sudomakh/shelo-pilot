@@ -83,6 +83,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: shelo-build
+          include-hidden-files: true
           path: |
             *.log
             .claude/skills/ricks-clips/episodes/ghost-army/out/
@@ -129,6 +130,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: shelo-frames-${{ matrix.chunk }}
+          include-hidden-files: true
           path: |
             render_*.log
             .claude/skills/ricks-clips/episodes/ghost-army/out/frames/
