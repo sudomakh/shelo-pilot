@@ -33,6 +33,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq python3-venv python3-full > /dev/null 2>&1 || true
           python3 -m venv .venv
           .venv/bin/python -m pip install --disable-pip-version-check -r requirements-cloud.txt 2>&1 | tail -2
+          sudo apt-get install -y -qq python3-numpy > /dev/null 2>&1 || true
           blender --version | head -1
 
       - name: Bake film plan (assemble needs out/plan/camera_baked.json in this job)
@@ -53,6 +54,7 @@ jobs:
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 90
         run: |
+          export PATH="$PWD/.venv/bin:$PATH"
           mkdir -p episodes/ghost-army/out/proto_${{ matrix.place }}/lock
           for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/ghost-army/out/lock; do
             [ -d "$g" ] && cp -a "$g/." episodes/ghost-army/out/proto_${{ matrix.place }}/lock/
