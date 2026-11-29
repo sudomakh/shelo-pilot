@@ -4,7 +4,7 @@
  "episode": "episodes/ghost-army",
  "frames": [
   0,
-  150
+  385
  ],
  "palette": {
   "meadow": "#6f8a46",
@@ -1250,7 +1250,7 @@
  "camera": {
   "frames": [
    0,
-   150
+   385
   ]
  },
  "animation": [
@@ -1259,7 +1259,7 @@
    "type": "lift_set",
    "frames": [
     0,
-    150
+    341
    ],
    "at": [
     0,
@@ -1269,10 +1269,10 @@
    "rot": -20,
    "lift": [
     0,
-    60
+    71
    ],
-   "set": 103,
-   "dent": 110
+   "set": 122,
+   "dent": 130
   }
  ],
  "fx": [
@@ -1284,7 +1284,7 @@
     4,
     0
    ],
-   "frame": 103,
+   "frame": 122,
    "count": 16,
    "radius": 2.6,
    "height": 0.8,

@@ -5,7 +5,7 @@
   1080,
   1920
  ],
- "end": 2137,
+ "end": 2678,
  "kit3d": true,
  "words": "voice/words.json",
  "puppet_pkg": [
@@ -635,7 +635,7 @@
    "stations": [
     {
      "at": [
-      "café",
+      "caf\u00e9",
       1
      ],
      "pos": [
@@ -1508,7 +1508,7 @@
   {
    "who": "lou",
    "at": [
-    "café",
+    "caf\u00e9",
     1,
     -4
    ],
@@ -1527,7 +1527,7 @@
   {
    "who": "waitress",
    "at": [
-    "café",
+    "caf\u00e9",
     1,
     -4
    ],
@@ -1566,7 +1566,7 @@
   {
    "who": "spy",
    "at": [
-    "café",
+    "caf\u00e9",
     1,
     -4
    ],
@@ -1585,7 +1585,7 @@
   {
    "who": "sergeant",
    "at": [
-    "café",
+    "caf\u00e9",
     1,
     -4
    ],
@@ -2090,7 +2090,7 @@
    "subject": "radio_op"
   },
   {
-   "text": "And in the village café, they sew on fake patches and let slip fake secrets...",
+   "text": "And in the village caf\u00e9, they sew on fake patches and let slip fake secrets...",
    "words": [
     143,
     157
@@ -2378,7 +2378,7 @@
   },
   {
    "at": [
-    "café",
+    "caf\u00e9",
     1
    ],
    "look": "warm_gold"
@@ -2492,7 +2492,7 @@
   },
   {
    "at": [
-    "café",
+    "caf\u00e9",
     1
    ],
    "name": "cafe_room_accordion"

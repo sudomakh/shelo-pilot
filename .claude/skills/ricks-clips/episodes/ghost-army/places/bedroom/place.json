@@ -1,0 +1,435 @@
+{
+ "schema_version": 2,
+ "place_id": "bedroom",
+ "episode": "episodes/ghost-army",
+ "frames": [
+  2333,
+  2531
+ ],
+ "palette": {
+  "floor": "#5a4632",
+  "wall": "#46538a",
+  "rug": "#8a3a2a",
+  "_note": "night-dimmed from ghost.js bedroom: walls #7a8ab4 and floor wood #6a5a46 darkened toward the film.json night light_over blues (amb #5a6ca8)"
+ },
+ "light": {
+  "preset": "night",
+  "key_dir": [
+   0.3,
+   0.4,
+   0.8
+  ],
+  "view_transform": "Khronos PBR Neutral",
+  "exposure": 0.12,
+  "white_balance": 5800,
+  "_calibration": "moonlight through the open window (ghost.js bedroom: moon spot on the bed, blue point light outside); film.json places.bedroom light_over {si 2.0, ai 2.3, amb #5a6ca8, hor #33447a}"
+ },
+ "terrain": {
+  "size": [
+   24,
+   24
+  ],
+  "res": 48,
+  "height": 0.15,
+  "seed": 21,
+  "material": {
+   "name": "floor",
+   "color": "#5a4632"
+  }
+ },
+ "strips": [
+  {
+   "name": "rug",
+   "from": [
+    -1.6,
+    1.2
+   ],
+   "to": [
+    1.0,
+    1.2
+   ],
+   "width": 1.6,
+   "material": {
+    "name": "rug",
+    "color": "#8a3a2a"
+   }
+  }
+ ],
+ "assets": [
+  {
+   "asset": "hay_bale",
+   "name": "bed_mattress",
+   "at": [
+    -0.8,
+    2.2,
+    0
+   ],
+   "rot": 0,
+   "scale": 1.0
+  },
+  {
+   "asset": "hay_bale",
+   "name": "pillow_lump",
+   "at": [
+    -0.8,
+    3.0,
+    0.3
+   ],
+   "rot": 8,
+   "scale": 0.35
+  },
+  {
+   "asset": "painted_wooden_bench",
+   "name": "bed_frame_headboard",
+   "at": [
+    -0.8,
+    3.25,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "asset": "painted_wooden_bench",
+   "name": "nightstand",
+   "at": [
+    0.1,
+    3.0,
+    0
+   ],
+   "rot": 90
+  },
+  {
+   "asset": "lantern_01",
+   "name": "bedside_lamp",
+   "at": [
+    0.1,
+    3.0,
+    0.55
+   ],
+   "rot": 0
+  },
+  {
+   "asset": "farm_props",
+   "name": "bed_chest",
+   "at": [
+    -0.8,
+    1.0,
+    0
+   ],
+   "rot": 5
+  },
+  {
+   "asset": "farm_props",
+   "name": "chair_clutter",
+   "at": [
+    0.6,
+    2.3,
+    0
+   ],
+   "rot": -15
+  },
+  {
+   "asset": "barrel_01",
+   "name": "wardrobe",
+   "at": [
+    -2.1,
+    0.4,
+    0
+   ],
+   "rot": 0,
+   "scale": 1.3
+  }
+ ],
+ "scatter": [],
+ "camera": {
+  "frames": [
+   2333,
+   2531
+  ]
+ },
+ "animation": [],
+ "fx": [],
+ "characters": {
+  "lock": "out/proto_bedroom/lock",
+  "who": [
+   "boy"
+  ],
+  "self_lit": 0.55
+ },
+ "lookdev": {
+  "rules": {
+   "meadow": {
+    "tex": "tex_leafy_grass",
+    "tile": 2.5,
+    "contrast": 0.9,
+    "normal": 0.8,
+    "keep": 0.15,
+    "rough": [
+     0.75,
+     1.0
+    ]
+   },
+   "lane": {
+    "tex": "tex_brown_mud_02",
+    "tile": 2.5,
+    "contrast": 0.8,
+    "normal": 1.0,
+    "rough": [
+     0.6,
+     1.0
+    ]
+   },
+   "rubber_body": {
+    "proc": "rubber",
+    "contrast": 0.18,
+    "rough": [
+     0.55,
+     0.8
+    ],
+    "bump": 0.15
+   },
+   "rubber_dark": {
+    "proc": "rubber",
+    "contrast": 0.18,
+    "rough": [
+     0.55,
+     0.8
+    ]
+   },
+   "patch": {
+    "proc": "rubber",
+    "contrast": 0.22,
+    "rough": [
+     0.6,
+     0.85
+    ]
+   },
+   "seam": {
+    "proc": "rubber",
+    "rough": [
+     0.5,
+     0.8
+    ]
+   },
+   "rubber_track": {
+    "proc": "rubber",
+    "rough": [
+     0.7,
+     0.95
+    ]
+   },
+   "webbing": {
+    "proc": "grain",
+    "contrast": 0.3,
+    "rough": [
+     0.8,
+     1.0
+    ],
+    "bump": 0.3
+   },
+   "thread": {
+    "proc": "grain",
+    "contrast": 0.2
+   },
+   "canvas": {
+    "proc": "grain",
+    "contrast": 0.3,
+    "rough": [
+     0.8,
+     1.0
+    ],
+    "bump": 0.3
+   },
+   "brass": {
+    "proc": "iron",
+    "contrast": 0.2,
+    "rough": [
+     0.25,
+     0.45
+    ],
+    "metal": 0.9
+   },
+   "chrome": {
+    "proc": "iron",
+    "contrast": 0.1,
+    "rough": [
+     0.15,
+     0.3
+    ],
+    "metal": 1.0
+   },
+   "paint": {
+    "tex": "tex_rusty_painted_metal",
+    "tile": 1.2,
+    "contrast": 0.55,
+    "normal": 0.5,
+    "rough": [
+     0.45,
+     0.8
+    ]
+   },
+   "paint_worn": {
+    "tex": "tex_rusty_painted_metal",
+    "tile": 1.0,
+    "contrast": 0.7,
+    "normal": 0.6
+   },
+   "paint_dark": {
+    "tex": "tex_rusty_painted_metal",
+    "tile": 1.2,
+    "contrast": 0.5,
+    "normal": 0.5
+   },
+   "rust": {
+    "tex": "tex_rusty_painted_metal",
+    "tile": 0.8,
+    "contrast": 0.9
+   },
+   "steel_dark": {
+    "proc": "iron",
+    "contrast": 0.25,
+    "rough": [
+     0.4,
+     0.7
+    ],
+    "metal": 0.7
+   },
+   "iron": {
+    "proc": "iron",
+    "contrast": 0.3,
+    "rough": [
+     0.45,
+     0.75
+    ],
+    "metal": 0.6
+   },
+   "track": {
+    "proc": "iron",
+    "contrast": 0.3,
+    "rough": [
+     0.6,
+     0.9
+    ],
+    "metal": 0.5
+   },
+   "exhaust": {
+    "proc": "iron",
+    "contrast": 0.4,
+    "rough": [
+     0.7,
+     0.95
+    ],
+    "metal": 0.3
+   },
+   "rubber": {
+    "proc": "rubber",
+    "contrast": 0.15,
+    "rough": [
+     0.7,
+     0.95
+    ]
+   },
+   "glass": {
+    "proc": "grain",
+    "contrast": 0.05,
+    "rough": [
+     0.04,
+     0.12
+    ]
+   },
+   "wood": {
+    "tex": "tex_brown_planks_05",
+    "tile": 0.9,
+    "contrast": 0.7,
+    "normal": 0.8,
+    "rough": [
+     0.6,
+     0.9
+    ]
+   },
+   "wood_dark": {
+    "tex": "tex_brown_planks_05",
+    "tile": 0.9,
+    "contrast": 0.6,
+    "normal": 0.8
+   },
+   "wood_paint": {
+    "tex": "tex_brown_planks_05",
+    "tile": 0.9,
+    "contrast": 0.45,
+    "normal": 0.7
+   },
+   "stone": {
+    "tex": "tex_rustic_stone_wall",
+    "tile": 2.0,
+    "contrast": 0.9,
+    "normal": 1.3,
+    "rough": [
+     0.7,
+     1.0
+    ]
+   },
+   "quoin": {
+    "tex": "tex_rustic_stone_wall",
+    "tile": 1.4,
+    "contrast": 0.55,
+    "normal": 1.0
+   },
+   "roof": {
+    "tex": "tex_clay_roof_tiles",
+    "tile": 0.7,
+    "contrast": 0.6,
+    "normal": 0.8
+   },
+   "grass_medium_02": {
+    "tint": "#8fa850",
+    "amount": 0.55,
+    "mean": 0.2
+   },
+   "shrub_04": {
+    "tint": "#4d7a30",
+    "amount": 0.55,
+    "mean": 0.2
+   },
+   "shrub_03": {
+    "tint": "#5a8a36",
+    "amount": 0.55,
+    "mean": 0.2
+   },
+   "nettle_plant": {
+    "tint": "#3f6a2a",
+    "amount": 0.55,
+    "mean": 0.2
+   },
+   "island_tree_02_leaves": {
+    "tint": "#4d7a30",
+    "amount": 0.55,
+    "mean": 0.2
+   },
+   "dandelion_01": {
+    "tint": "#7a9a3e",
+    "amount": 0.55,
+    "mean": 0.2
+   },
+   "floor": {
+    "tex": "tex_brown_planks_05",
+    "tile": 0.9,
+    "contrast": 0.6,
+    "normal": 0.8,
+    "rough": [
+     0.7,
+     1.0
+    ]
+   },
+   "rug": {
+    "proc": "grain",
+    "contrast": 0.3,
+    "rough": [
+     0.9,
+     1.0
+    ],
+    "bump": 0.3
+   }
+  }
+ }
+}

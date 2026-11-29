@@ -1,0 +1,749 @@
+{
+ "schema_version": 2,
+ "place_id": "river",
+ "episode": "episodes/ghost-army",
+ "frames": [
+  1754,
+  2332
+ ],
+ "palette": {
+  "bank": "#3d4c30",
+  "river_water": "#1d3b50",
+  "mud": "#4a3e2e",
+  "_note": "night values: ghost.js river water #1a3346/#1d3b50 and mud #4a3e2e, bank grass darkened from the field meadow for the film.json night light_over (amb #5a6ca8, hor #33447a)"
+ },
+ "light": {
+  "preset": "night",
+  "key_dir": [
+   0.4,
+   -0.3,
+   0.75
+  ],
+  "view_transform": "Khronos PBR Neutral",
+  "exposure": 0.15,
+  "white_balance": 6200,
+  "_calibration": "night preset aimed at film.json places.river light_over {si 2.0, ai 2.3, amb #5a6ca8, hor #33447a}: moon key, blue ambient/horizon bias, low exposure"
+ },
+ "terrain": {
+  "size": [
+   240,
+   240
+  ],
+  "res": 120,
+  "height": 2.0,
+  "seed": 7,
+  "material": {
+   "name": "bank",
+   "color": "#3d4c30"
+  }
+ },
+ "strips": [
+  {
+   "name": "river",
+   "from": [
+    -120,
+    32
+   ],
+   "to": [
+    120,
+    32
+   ],
+   "width": 30,
+   "material": {
+    "name": "river_water",
+    "color": "#1d3b50"
+   }
+  },
+  {
+   "name": "mud_bank",
+   "from": [
+    -120,
+    15
+   ],
+   "to": [
+    120,
+    15
+   ],
+   "width": 4,
+   "material": {
+    "name": "mud",
+    "color": "#4a3e2e"
+   }
+  }
+ ],
+ "assets": [
+  {
+   "asset": "sound_halftrack",
+   "name": "truck",
+   "at": [
+    -8,
+    6,
+    0
+   ],
+   "rot": -90
+  },
+  {
+   "asset": "crawler_dozer",
+   "name": "dozer",
+   "at": [
+    14,
+    8,
+    0
+   ],
+   "rot": 20
+  },
+  {
+   "asset": "dead_tree_trunk",
+   "name": "fallen_log_bank",
+   "at": [
+    -16,
+    11,
+    0
+   ],
+   "rot": 65,
+   "scale": 1.1
+  },
+  {
+   "asset": "island_tree_02",
+   "name": "far_tree_0",
+   "at": [
+    -38,
+    76,
+    0
+   ],
+   "rot": 30,
+   "scale": 3.4
+  },
+  {
+   "asset": "island_tree_02",
+   "name": "far_tree_1",
+   "at": [
+    26,
+    80,
+    0
+   ],
+   "rot": 200,
+   "scale": 3.8
+  },
+  {
+   "asset": "island_tree_02",
+   "name": "far_tree_2",
+   "at": [
+    58,
+    74,
+    0
+   ],
+   "rot": 120,
+   "scale": 3.2
+  },
+  {
+   "asset": "inflatable_tank",
+   "name": "decoy_tank_0",
+   "at": [
+    -45,
+    55,
+    0
+   ],
+   "rot": -8
+  },
+  {
+   "asset": "inflatable_tank",
+   "name": "decoy_tank_1",
+   "at": [
+    -36,
+    55,
+    0
+   ],
+   "rot": -3
+  },
+  {
+   "asset": "inflatable_tank",
+   "name": "decoy_tank_2",
+   "at": [
+    -27,
+    55,
+    0
+   ],
+   "rot": 2
+  },
+  {
+   "asset": "inflatable_tank",
+   "name": "decoy_tank_3",
+   "at": [
+    -18,
+    55,
+    0
+   ],
+   "rot": 7
+  },
+  {
+   "asset": "inflatable_tank",
+   "name": "decoy_tank_4",
+   "at": [
+    -9,
+    55,
+    0
+   ],
+   "rot": 12
+  },
+  {
+   "asset": "inflatable_tank",
+   "name": "decoy_tank_5",
+   "at": [
+    0,
+    55,
+    0
+   ],
+   "rot": 17
+  },
+  {
+   "asset": "inflatable_tank_lod",
+   "name": "decoy_lod_0",
+   "at": [
+    -50,
+    67,
+    0
+   ],
+   "rot": -4
+  },
+  {
+   "asset": "inflatable_tank_lod",
+   "name": "decoy_lod_1",
+   "at": [
+    -40,
+    67,
+    0
+   ],
+   "rot": -1
+  },
+  {
+   "asset": "inflatable_tank_lod",
+   "name": "decoy_lod_2",
+   "at": [
+    -30,
+    67,
+    0
+   ],
+   "rot": 2
+  },
+  {
+   "asset": "inflatable_tank_lod",
+   "name": "decoy_lod_3",
+   "at": [
+    -20,
+    67,
+    0
+   ],
+   "rot": 5
+  },
+  {
+   "asset": "inflatable_tank_lod",
+   "name": "decoy_lod_4",
+   "at": [
+    -10,
+    67,
+    0
+   ],
+   "rot": 8
+  },
+  {
+   "asset": "inflatable_tank_lod",
+   "name": "decoy_lod_5",
+   "at": [
+    0,
+    67,
+    0
+   ],
+   "rot": 11
+  },
+  {
+   "asset": "inflatable_tank_lod",
+   "name": "decoy_lod_6",
+   "at": [
+    10,
+    67,
+    0
+   ],
+   "rot": 14
+  },
+  {
+   "asset": "inflatable_tank_lod",
+   "name": "decoy_lod_7",
+   "at": [
+    20,
+    67,
+    0
+   ],
+   "rot": 17
+  },
+  {
+   "asset": "inflatable_tank_lod",
+   "name": "decoy_lod_8",
+   "at": [
+    30,
+    67,
+    0
+   ],
+   "rot": 20
+  },
+  {
+   "asset": "inflatable_tank_lod",
+   "name": "decoy_lod_9",
+   "at": [
+    40,
+    67,
+    0
+   ],
+   "rot": 23
+  }
+ ],
+ "scatter": [
+  {
+   "asset": "grass_medium_02",
+   "name": "bank_grass",
+   "zone": {
+    "center": [
+     0,
+     4
+    ],
+    "radius": 22
+   },
+   "count": 2600,
+   "seed": 41,
+   "scale": [
+    1.0,
+    1.6
+   ],
+   "wind": 0.09,
+   "exclude": [
+    {
+     "center": [
+      -8,
+      6
+     ],
+     "radius": 4.0
+    },
+    {
+     "center": [
+      14,
+      8
+     ],
+     "radius": 3.4
+    }
+   ]
+  },
+  {
+   "asset": "fern_02",
+   "name": "bank_reeds",
+   "zone": {
+    "from": [
+     -90,
+     15
+    ],
+    "to": [
+     90,
+     15
+    ],
+    "width": 3.0
+   },
+   "count": 420,
+   "seed": 42,
+   "scale": [
+    0.9,
+    1.4
+   ],
+   "wind": 0.07
+  },
+  {
+   "asset": "coast_land_rocks_01",
+   "name": "bank_rocks",
+   "zone": {
+    "from": [
+     -80,
+     13
+    ],
+    "to": [
+     80,
+     13
+    ],
+    "width": 3.4
+   },
+   "count": 60,
+   "seed": 43,
+   "scale": [
+    0.4,
+    1.0
+   ]
+  },
+  {
+   "asset": "rock_064",
+   "name": "bank_stones",
+   "zone": {
+    "from": [
+     -70,
+     12
+    ],
+    "to": [
+     70,
+     12
+    ],
+    "width": 4.0
+   },
+   "count": 44,
+   "seed": 44,
+   "scale": [
+    0.3,
+    0.8
+   ]
+  },
+  {
+   "asset": "boulder_01",
+   "name": "bank_boulders",
+   "zone": {
+    "center": [
+     0,
+     10
+    ],
+    "radius": 42
+   },
+   "count": 12,
+   "seed": 45,
+   "scale": [
+    0.3,
+    0.7
+   ]
+  },
+  {
+   "asset": "shrub_04",
+   "name": "far_bank_scrub",
+   "zone": {
+    "from": [
+     -70,
+     74
+    ],
+    "to": [
+     70,
+     74
+    ],
+    "width": 4.0
+   },
+   "count": 300,
+   "seed": 46,
+   "scale": [
+    5.0,
+    8.0
+   ],
+   "wind": 0.05
+  }
+ ],
+ "camera": {
+  "frames": [
+   1754,
+   2332
+  ]
+ },
+ "animation": [],
+ "fx": [],
+ "characters": {
+  "lock": "out/proto_river/lock",
+  "who": [
+   "lou",
+   "carrier_tall",
+   "carrier_stocky",
+   "carrier_short",
+   "sergeant"
+  ],
+  "self_lit": 0.55
+ },
+ "lookdev": {
+  "rules": {
+   "meadow": {
+    "tex": "tex_leafy_grass",
+    "tile": 2.5,
+    "contrast": 0.9,
+    "normal": 0.8,
+    "keep": 0.15,
+    "rough": [
+     0.75,
+     1.0
+    ]
+   },
+   "lane": {
+    "tex": "tex_brown_mud_02",
+    "tile": 2.5,
+    "contrast": 0.8,
+    "normal": 1.0,
+    "rough": [
+     0.6,
+     1.0
+    ]
+   },
+   "rubber_body": {
+    "proc": "rubber",
+    "contrast": 0.18,
+    "rough": [
+     0.55,
+     0.8
+    ],
+    "bump": 0.15
+   },
+   "rubber_dark": {
+    "proc": "rubber",
+    "contrast": 0.18,
+    "rough": [
+     0.55,
+     0.8
+    ]
+   },
+   "patch": {
+    "proc": "rubber",
+    "contrast": 0.22,
+    "rough": [
+     0.6,
+     0.85
+    ]
+   },
+   "seam": {
+    "proc": "rubber",
+    "rough": [
+     0.5,
+     0.8
+    ]
+   },
+   "rubber_track": {
+    "proc": "rubber",
+    "rough": [
+     0.7,
+     0.95
+    ]
+   },
+   "webbing": {
+    "proc": "grain",
+    "contrast": 0.3,
+    "rough": [
+     0.8,
+     1.0
+    ],
+    "bump": 0.3
+   },
+   "thread": {
+    "proc": "grain",
+    "contrast": 0.2
+   },
+   "canvas": {
+    "proc": "grain",
+    "contrast": 0.3,
+    "rough": [
+     0.8,
+     1.0
+    ],
+    "bump": 0.3
+   },
+   "brass": {
+    "proc": "iron",
+    "contrast": 0.2,
+    "rough": [
+     0.25,
+     0.45
+    ],
+    "metal": 0.9
+   },
+   "chrome": {
+    "proc": "iron",
+    "contrast": 0.1,
+    "rough": [
+     0.15,
+     0.3
+    ],
+    "metal": 1.0
+   },
+   "paint": {
+    "tex": "tex_rusty_painted_metal",
+    "tile": 1.2,
+    "contrast": 0.55,
+    "normal": 0.5,
+    "rough": [
+     0.45,
+     0.8
+    ]
+   },
+   "paint_worn": {
+    "tex": "tex_rusty_painted_metal",
+    "tile": 1.0,
+    "contrast": 0.7,
+    "normal": 0.6
+   },
+   "paint_dark": {
+    "tex": "tex_rusty_painted_metal",
+    "tile": 1.2,
+    "contrast": 0.5,
+    "normal": 0.5
+   },
+   "rust": {
+    "tex": "tex_rusty_painted_metal",
+    "tile": 0.8,
+    "contrast": 0.9
+   },
+   "steel_dark": {
+    "proc": "iron",
+    "contrast": 0.25,
+    "rough": [
+     0.4,
+     0.7
+    ],
+    "metal": 0.7
+   },
+   "iron": {
+    "proc": "iron",
+    "contrast": 0.3,
+    "rough": [
+     0.45,
+     0.75
+    ],
+    "metal": 0.6
+   },
+   "track": {
+    "proc": "iron",
+    "contrast": 0.3,
+    "rough": [
+     0.6,
+     0.9
+    ],
+    "metal": 0.5
+   },
+   "exhaust": {
+    "proc": "iron",
+    "contrast": 0.4,
+    "rough": [
+     0.7,
+     0.95
+    ],
+    "metal": 0.3
+   },
+   "rubber": {
+    "proc": "rubber",
+    "contrast": 0.15,
+    "rough": [
+     0.7,
+     0.95
+    ]
+   },
+   "glass": {
+    "proc": "grain",
+    "contrast": 0.05,
+    "rough": [
+     0.04,
+     0.12
+    ]
+   },
+   "wood": {
+    "tex": "tex_brown_planks_05",
+    "tile": 0.9,
+    "contrast": 0.7,
+    "normal": 0.8,
+    "rough": [
+     0.6,
+     0.9
+    ]
+   },
+   "wood_dark": {
+    "tex": "tex_brown_planks_05",
+    "tile": 0.9,
+    "contrast": 0.6,
+    "normal": 0.8
+   },
+   "wood_paint": {
+    "tex": "tex_brown_planks_05",
+    "tile": 0.9,
+    "contrast": 0.45,
+    "normal": 0.7
+   },
+   "stone": {
+    "tex": "tex_rustic_stone_wall",
+    "tile": 2.0,
+    "contrast": 0.9,
+    "normal": 1.3,
+    "rough": [
+     0.7,
+     1.0
+    ]
+   },
+   "quoin": {
+    "tex": "tex_rustic_stone_wall",
+    "tile": 1.4,
+    "contrast": 0.55,
+    "normal": 1.0
+   },
+   "roof": {
+    "tex": "tex_clay_roof_tiles",
+    "tile": 0.7,
+    "contrast": 0.6,
+    "normal": 0.8
+   },
+   "grass_medium_02": {
+    "tint": "#8fa850",
+    "amount": 0.55,
+    "mean": 0.2
+   },
+   "shrub_04": {
+    "tint": "#4d7a30",
+    "amount": 0.55,
+    "mean": 0.2
+   },
+   "shrub_03": {
+    "tint": "#5a8a36",
+    "amount": 0.55,
+    "mean": 0.2
+   },
+   "nettle_plant": {
+    "tint": "#3f6a2a",
+    "amount": 0.55,
+    "mean": 0.2
+   },
+   "island_tree_02_leaves": {
+    "tint": "#4d7a30",
+    "amount": 0.55,
+    "mean": 0.2
+   },
+   "dandelion_01": {
+    "tint": "#7a9a3e",
+    "amount": 0.55,
+    "mean": 0.2
+   },
+   "bank": {
+    "tex": "tex_leafy_grass",
+    "tile": 2.5,
+    "contrast": 0.9,
+    "normal": 0.8,
+    "keep": 0.15,
+    "rough": [
+     0.8,
+     1.0
+    ]
+   },
+   "river_water": {
+    "proc": "grain",
+    "contrast": 0.05,
+    "rough": [
+     0.1,
+     0.25
+    ]
+   },
+   "mud": {
+    "tex": "tex_brown_mud_02",
+    "tile": 2.5,
+    "contrast": 0.8,
+    "normal": 1.0,
+    "rough": [
+     0.7,
+     1.0
+    ]
+   },
+   "fern_02": {
+    "tint": "#466030",
+    "amount": 0.55,
+    "mean": 0.2
+   }
+  }
+ }
+}

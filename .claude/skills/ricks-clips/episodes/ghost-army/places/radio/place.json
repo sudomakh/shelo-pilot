@@ -1,0 +1,313 @@
+{
+ "schema_version": 2,
+ "place_id": "radio",
+ "episode": "episodes/ghost-army",
+ "frames": [
+  1277,
+  1443
+ ],
+ "palette": {
+  "wood": "#6a5a44",
+  "wood_dark": "#6e5a40",
+  "canvas": "#8a8460",
+  "_note": "interior of the radio tent per sets/ghost.js zone 'radio': canvas walls #8a8460, wood floor/duckboards #6a5a44; warm lantern light"
+ },
+ "light": {
+  "preset": "interior",
+  "key_dir": [
+   0.3,
+   -0.25,
+   0.42
+  ],
+  "view_transform": "Khronos PBR Neutral",
+  "exposure": 0.3,
+  "white_balance": 6800,
+  "_note": "interior preset mirroring field's light block with a softer, lower key for the tent interior; warm balance for the hurricane-lantern practical (ghost.js lamp #ffd08a at [0.8,1.4,2.4]); film.json places.radio light=interior, backdrop 8, post dust 0.35"
+ },
+ "terrain": {
+  "size": [
+   24,
+   24
+  ],
+  "res": 48,
+  "height": 0,
+  "seed": 41,
+  "material": {
+   "name": "wood",
+   "color": "#6a5a44"
+  }
+ },
+ "strips": [
+  {
+   "name": "duckboards",
+   "from": [
+    -2.8,
+    1.0
+   ],
+   "to": [
+    2.8,
+    1.0
+   ],
+   "width": 1.2,
+   "material": {
+    "name": "wood_dark",
+    "color": "#6e5a40"
+   }
+  }
+ ],
+ "assets": [
+  {
+   "asset": "farm_props",
+   "name": "radio_desk",
+   "at": [
+    0,
+    1.6,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "asset": "field_radio",
+   "name": "field_radio",
+   "at": [
+    0.3,
+    1.7,
+    0.8
+   ],
+   "rot": -90
+  },
+  {
+   "asset": "morse_key",
+   "name": "morse_key",
+   "at": [
+    -0.5,
+    1.4,
+    0.8
+   ],
+   "rot": 0
+  },
+  {
+   "asset": "signals_props",
+   "name": "desk_signals_kit",
+   "at": [
+    1.15,
+    1.55,
+    0.8
+   ],
+   "rot": -15
+  },
+  {
+   "asset": "signals_props",
+   "name": "supply_crates",
+   "at": [
+    2.25,
+    3.35,
+    0
+   ],
+   "rot": 10
+  },
+  {
+   "asset": "farm_props",
+   "name": "cot_kit",
+   "at": [
+    -2.35,
+    2.6,
+    0
+   ],
+   "rot": 90
+  },
+  {
+   "asset": "lantern_01",
+   "name": "hurricane_lantern",
+   "at": [
+    -0.9,
+    1.0,
+    2.3
+   ],
+   "rot": 15,
+   "on_ground": false
+  },
+  {
+   "asset": "barrel_01",
+   "name": "tent_barrel",
+   "at": [
+    -2.6,
+    3.55,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "asset": "metal_jerrycan",
+   "name": "fuel_can",
+   "at": [
+    2.65,
+    2.1,
+    0
+   ],
+   "rot": 30
+  }
+ ],
+ "scatter": [
+  {
+   "asset": "metal_jerrycan",
+   "name": "spare_cans",
+   "zone": {
+    "center": [
+     2.3,
+     2.9
+    ],
+    "radius": 1.4
+   },
+   "count": 5,
+   "seed": 401,
+   "scale": [
+    0.9,
+    1.1
+   ],
+   "exclude": [
+    {
+     "center": [
+      0,
+      1.6
+     ],
+     "radius": 1.6
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "frames": [
+   1277,
+   1443
+  ]
+ },
+ "animation": [],
+ "fx": [
+  {
+   "type": "dust",
+   "name": "tent_dust",
+   "amount": 0.35,
+   "frames": [
+    1024,
+    1164
+   ]
+  }
+ ],
+ "characters": {
+  "lock": "out/proto_radio/lock",
+  "who": [
+   "radio_op",
+   "lou"
+  ],
+  "self_lit": 0.55
+ },
+ "lookdev": {
+  "rules": {
+   "wood": {
+    "tex": "tex_brown_planks_05",
+    "tile": 0.9,
+    "contrast": 0.7,
+    "normal": 0.8,
+    "rough": [
+     0.6,
+     0.9
+    ]
+   },
+   "wood_dark": {
+    "tex": "tex_brown_planks_05",
+    "tile": 0.9,
+    "contrast": 0.6,
+    "normal": 0.8
+   },
+   "wood_paint": {
+    "tex": "tex_brown_planks_05",
+    "tile": 0.9,
+    "contrast": 0.45,
+    "normal": 0.7
+   },
+   "canvas": {
+    "proc": "grain",
+    "contrast": 0.3,
+    "rough": [
+     0.8,
+     1.0
+    ],
+    "bump": 0.3
+   },
+   "webbing": {
+    "proc": "grain",
+    "contrast": 0.3,
+    "rough": [
+     0.8,
+     1.0
+    ],
+    "bump": 0.3
+   },
+   "thread": {
+    "proc": "grain",
+    "contrast": 0.2
+   },
+   "brass": {
+    "proc": "iron",
+    "contrast": 0.2,
+    "rough": [
+     0.25,
+     0.45
+    ],
+    "metal": 0.9
+   },
+   "chrome": {
+    "proc": "iron",
+    "contrast": 0.1,
+    "rough": [
+     0.15,
+     0.3
+    ],
+    "metal": 1.0
+   },
+   "iron": {
+    "proc": "iron",
+    "contrast": 0.3,
+    "rough": [
+     0.45,
+     0.75
+    ],
+    "metal": 0.6
+   },
+   "steel_dark": {
+    "proc": "iron",
+    "contrast": 0.25,
+    "rough": [
+     0.4,
+     0.7
+    ],
+    "metal": 0.7
+   },
+   "paint": {
+    "tex": "tex_rusty_painted_metal",
+    "tile": 1.2,
+    "contrast": 0.55,
+    "normal": 0.5,
+    "rough": [
+     0.45,
+     0.8
+    ]
+   },
+   "paint_dark": {
+    "tex": "tex_rusty_painted_metal",
+    "tile": 1.2,
+    "contrast": 0.5,
+    "normal": 0.5
+   },
+   "glass": {
+    "proc": "grain",
+    "contrast": 0.05,
+    "rough": [
+     0.04,
+     0.12
+    ]
+   }
+  }
+ }
+}
