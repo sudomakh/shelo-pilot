@@ -1,0 +1,186 @@
+name: Shelo Build+Render — Ghost Army (from export run)
+
+on:
+  workflow_dispatch:
+    inputs:
+      export_run_id:
+        description: "Run id that produced the lock-* artifacts"
+        required: true
+        default: "46261802645"
+
+env:
+  SKILL: .claude/skills/ricks-clips
+  EP: .claude/skills/ricks-clips/episodes/ghost-army
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash --noprofile --norc -eo pipefail {0}
+    strategy:
+      fail-fast: false
+      matrix:
+        place: [field, camp, road, radio, cafe, river, photo, bedroom, attic]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Blender + python venv
+        working-directory: ${{ env.SKILL }}
+        run: |
+          sudo bash scripts/cloud_environment_setup.sh 2>&1 | tail -2
+          sudo apt-get update -qq && sudo apt-get install -y -qq python3-venv python3-full > /dev/null 2>&1 || true
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --disable-pip-version-check -r requirements-cloud.txt 2>&1 | tail -2
+          blender --version | head -1
+
+      - name: Bake film plan (assemble needs out/plan/camera_baked.json in this job)
+        working-directory: ${{ env.SKILL }}
+        continue-on-error: true
+        run: .venv/bin/python tools/film_plan.py check episodes/ghost-army/film.json 2>&1 | tail -2
+
+      - name: Merge all lock groups (from export run ${{ inputs.export_run_id }})
+        uses: actions/download-artifact@v4
+        with:
+          pattern: lock-*
+          path: locks_dl
+          merge-multiple: false
+          run-id: ${{ inputs.export_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Assemble ${{ matrix.place }}
+        working-directory: ${{ env.SKILL }}
+        timeout-minutes: 90
+        run: |
+          mkdir -p episodes/ghost-army/out/proto_${{ matrix.place }}/lock
+          for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/ghost-army/out/lock; do
+            [ -d "$g" ] && cp -a "$g/." episodes/ghost-army/out/proto_${{ matrix.place }}/lock/
+          done
+          ls episodes/ghost-army/out/proto_${{ matrix.place }}/lock/cards | wc -l
+          blender -b --factory-startup --python blender/rc/cli.py -- assemble \
+            episodes/ghost-army/places/${{ matrix.place }}/place.json \
+            episodes/ghost-army/out/${{ matrix.place }}.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble_${{ matrix.place }}.log"
+          ls -lh episodes/ghost-army/out/${{ matrix.place }}.blend
+
+      - name: Upload place ${{ matrix.place }}
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: place-${{ matrix.place }}
+          include-hidden-files: true
+          path: |
+            assemble_*.log
+            .claude/skills/ricks-clips/episodes/ghost-army/out/${{ matrix.place }}.blend
+            .claude/skills/ricks-clips/episodes/ghost-army/out/proto_${{ matrix.place }}/
+          if-no-files-found: warn
+          retention-days: 7
+
+  render:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    defaults:
+      run:
+        shell: bash --noprofile --norc -eo pipefail {0}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { place: field,   range: "0-170" }
+          - { place: field,   range: "171-341" }
+          - { place: field,   range: "342-385" }
+          - { place: camp,    range: "386-550" }
+          - { place: camp,    range: "551-715" }
+          - { place: camp,    range: "716-880" }
+          - { place: camp,    range: "881-978" }
+          - { place: road,    range: "979-1150" }
+          - { place: road,    range: "1151-1276" }
+          - { place: radio,   range: "1277-1443" }
+          - { place: cafe,    range: "1444-1600" }
+          - { place: cafe,    range: "1601-1753" }
+          - { place: river,   range: "1754-1920" }
+          - { place: river,   range: "1921-2087" }
+          - { place: river,   range: "2088-2254" }
+          - { place: river,   range: "2255-2332" }
+          - { place: photo,   range: "2012-2202" }
+          - { place: bedroom, range: "2333-2531" }
+          - { place: attic,   range: "2532-2678" }
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Blender only
+        run: |
+          sudo bash "$SKILL/scripts/cloud_environment_setup.sh" 2>&1 | tail -2
+          blender --version | head -1
+
+      - name: Download place ${{ matrix.place }}
+        uses: actions/download-artifact@v4
+        with:
+          name: place-${{ matrix.place }}
+          path: place_dl
+
+      - name: Render ${{ matrix.place }} ${{ matrix.range }}
+        working-directory: ${{ env.SKILL }}
+        timeout-minutes: 300
+        run: |
+          cp -a "$GITHUB_WORKSPACE/place_dl/.claude/skills/ricks-clips/episodes/ghost-army/out/." episodes/ghost-army/out/
+          ls -lh episodes/ghost-army/out/${{ matrix.place }}.blend
+          time blender -b --python blender/rc/cli.py -- render \
+            episodes/ghost-army/out/${{ matrix.place }}.blend episodes/ghost-army/out/frames_${{ matrix.place }} "${{ matrix.range }}" \
+            --engine CYCLES --res 540x960 --samples 32 2>&1 | tee "$GITHUB_WORKSPACE/render_${{ matrix.place }}_${{ matrix.range }}.log"
+          ls episodes/ghost-army/out/frames_${{ matrix.place }} | wc -l
+
+      - name: Upload frames ${{ matrix.place }} ${{ matrix.range }}
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.place }}-${{ matrix.range }}
+          include-hidden-files: true
+          path: |
+            render_*.log
+            .claude/skills/ricks-clips/episodes/ghost-army/out/frames_${{ matrix.place }}/
+          if-no-files-found: warn
+          retention-days: 7
+
+  finish:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash --noprofile --norc -eo pipefail {0}
+    steps:
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null 2>&1; ffmpeg -version | head -1
+
+      - name: Collect all frames
+        uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: dl
+          merge-multiple: false
+
+      - name: Encode per-place segments + full silent cut
+        run: |
+          mkdir -p seg
+          for p in field camp road radio cafe river photo bedroom attic; do
+            mkdir -p frames_$p
+            find dl -path "*frames-$p-*/frames_$p/f*.png" -exec cp {} frames_$p/ \; 2>/dev/null || true
+            n=$(ls frames_$p | wc -l); echo "$p: $n frames"
+            if [ "$n" -gt 0 ]; then
+              first=$(ls frames_$p | head -1); start=$(echo "$first" | sed 's/f0*\([0-9]*\)\.png/\1/'); [ -z "$start" ] && start=0
+              ffmpeg -y -v error -framerate 30 -start_number "$start" -i frames_$p/f%05d.png -c:v libx264 -pix_fmt yuv420p -crf 17 seg/$p.mp4
+            fi
+          done
+          ls -lh seg/
+          ffprobe -v error -show_entries format=duration -of csv=p=0 seg/field.mp4 || true
+
+      - name: Upload segments
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode-segments
+          path: seg/
+          if-no-files-found: warn
+          retention-days: 14
