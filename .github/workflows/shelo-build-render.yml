@@ -35,6 +35,16 @@ jobs:
           .venv/bin/python -m pip install --disable-pip-version-check -r requirements-cloud.txt 2>&1 | tail -2
           sudo apt-get install -y -qq python3-numpy > /dev/null 2>&1 || true
           blender --version | head -1
+          if ! blender --version 2>/dev/null | grep -q '5\.2'; then
+            echo "Official Blender 5.2 missing (distro fallback?) - installing tarball directly"
+            wget -q https://download.blender.org/release/Blender5.2/blender-5.2.2-linux-x64.tar.xz -O /tmp/blender.tar.xz
+            sudo tar -xJf /tmp/blender.tar.xz -C /opt
+            sudo ln -sf /opt/blender-5.2.2-linux-x64/blender /usr/local/bin/blender
+            hash -r
+          fi
+          blender --version | grep -q '5\.2' || { echo "Blender 5.2 still not active"; exit 1; }
+          blender --version | head -1
+          blender --version | head -1
 
       - name: Bake film plan (assemble needs out/plan/camera_baked.json in this job)
         working-directory: ${{ env.SKILL }}
@@ -114,6 +124,15 @@ jobs:
       - name: Install Blender only
         run: |
           sudo bash "$SKILL/scripts/cloud_environment_setup.sh" 2>&1 | tail -2
+          blender --version | head -1
+          if ! blender --version 2>/dev/null | grep -q '5\.2'; then
+            echo "Official Blender 5.2 missing (distro fallback?) - installing tarball directly"
+            wget -q https://download.blender.org/release/Blender5.2/blender-5.2.2-linux-x64.tar.xz -O /tmp/blender.tar.xz
+            sudo tar -xJf /tmp/blender.tar.xz -C /opt
+            sudo ln -sf /opt/blender-5.2.2-linux-x64/blender /usr/local/bin/blender
+            hash -r
+          fi
+          blender --version | grep -q '5\.2' || { echo "Blender 5.2 still not active"; exit 1; }
           blender --version | head -1
 
       - name: Download place ${{ matrix.place }}
