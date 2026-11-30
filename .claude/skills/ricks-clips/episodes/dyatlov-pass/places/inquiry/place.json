@@ -1,0 +1,207 @@
+{
+ "schema_version": 2,
+ "place_id": "inquiry",
+ "episode": "episodes/dyatlov-pass",
+ "frames": [
+  1011,
+  1474
+ ],
+ "palette": {
+  "stone": "#b8a88a"
+ },
+ "light": {
+  "preset": "interior",
+  "key_dir": [
+   0.35,
+   -0.3,
+   0.4
+  ],
+  "view_transform": "Khronos PBR Neutral",
+  "exposure": 0.32,
+  "white_balance": 6200,
+  "_note": "interior preset mirroring field's light block with a softer key; warmest balance of the three interiors for the cafe lamps (ghost.js lamps #ffc884); film.json places.cafe light=interior, backdrop 8, post dust 0.25"
+ },
+ "terrain": {
+  "size": [
+   32,
+   32
+  ],
+  "res": 64,
+  "height": 0,
+  "seed": 42,
+  "material": {
+   "name": "stone",
+   "color": "#b8a88a"
+  }
+ },
+ "assets": [
+  {
+   "asset": "woodentable_01",
+   "name": "evidence_table",
+   "at": [
+    0,
+    1.2,
+    0
+   ]
+  },
+  {
+   "asset": "woodenchair_01",
+   "name": "chair",
+   "at": [
+    1.5,
+    2.5,
+    0
+   ],
+   "rot": 90
+  },
+  {
+   "asset": "light_table",
+   "name": "light_table",
+   "at": [
+    -0.5,
+    1.0,
+    0
+   ]
+  },
+  {
+   "asset": "lantern_01",
+   "name": "lamp",
+   "at": [
+    0.3,
+    1.0,
+    0
+   ]
+  },
+  {
+   "asset": "wooden_crate_01",
+   "name": "case_files",
+   "at": [
+    2.5,
+    3.5,
+    0
+   ]
+  },
+  {
+   "asset": "field_radio",
+   "name": "radio",
+   "at": [
+    -1.5,
+    2.0,
+    0
+   ]
+  },
+  {
+   "asset": "morse_key",
+   "name": "morse",
+   "at": [
+    -1.0,
+    1.5,
+    0
+   ]
+  }
+ ],
+ "scatter": [],
+ "camera": {
+  "frames": [
+   1011,
+   1474
+  ]
+ },
+ "fx": [],
+ "characters": {
+  "lock": "out/proto_inquiry/lock",
+  "who": [
+   "spy",
+   "interpreter"
+  ],
+  "self_lit": 0.55
+ },
+ "lookdev": {
+  "rules": {
+   "wood": {
+    "tex": "tex_brown_planks_05",
+    "tile": 0.9,
+    "contrast": 0.7,
+    "normal": 0.8,
+    "rough": [
+     0.6,
+     0.9
+    ]
+   },
+   "wood_dark": {
+    "tex": "tex_brown_planks_05",
+    "tile": 0.9,
+    "contrast": 0.6,
+    "normal": 0.8
+   },
+   "wood_paint": {
+    "tex": "tex_brown_planks_05",
+    "tile": 0.9,
+    "contrast": 0.45,
+    "normal": 0.7
+   },
+   "stone": {
+    "tex": "tex_rustic_stone_wall",
+    "tile": 2.0,
+    "contrast": 0.9,
+    "normal": 1.3,
+    "rough": [
+     0.7,
+     1.0
+    ]
+   },
+   "glass": {
+    "proc": "grain",
+    "contrast": 0.05,
+    "rough": [
+     0.04,
+     0.12
+    ]
+   },
+   "paint": {
+    "tex": "tex_rusty_painted_metal",
+    "tile": 1.2,
+    "contrast": 0.55,
+    "normal": 0.5,
+    "rough": [
+     0.45,
+     0.8
+    ]
+   },
+   "paint_worn": {
+    "tex": "tex_rusty_painted_metal",
+    "tile": 1.0,
+    "contrast": 0.7,
+    "normal": 0.6
+   },
+   "canvas": {
+    "proc": "grain",
+    "contrast": 0.3,
+    "rough": [
+     0.8,
+     1.0
+    ],
+    "bump": 0.3
+   },
+   "iron": {
+    "proc": "iron",
+    "contrast": 0.3,
+    "rough": [
+     0.45,
+     0.75
+    ],
+    "metal": 0.6
+   },
+   "floor_worn": {
+    "tex": "tex_rustic_stone_wall",
+    "tile": 2.0,
+    "contrast": 0.9,
+    "normal": 1.3,
+    "rough": [
+     0.7,
+     1.0
+    ]
+   }
+  }
+ }
+}

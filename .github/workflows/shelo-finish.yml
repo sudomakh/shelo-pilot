@@ -1,4 +1,4 @@
-name: Shelo Finish — Ghost Army segments (from render run)
+name: Shelo Finish — Dyatlov Pass segments (from render run) segments (from render run)
 
 on:
   workflow_dispatch:
@@ -6,7 +6,7 @@ on:
       render_run_id:
         description: "Run id that produced the frames-* artifacts"
         required: true
-        default: "46270476735"
+        default: ""
 
 jobs:
   finish:
@@ -31,7 +31,7 @@ jobs:
       - name: Encode per-place segments
         run: |
           mkdir -p seg
-          for p in field camp road radio cafe river photo bedroom attic; do
+          for p in slope forest search inquiry; do
             mkdir -p frames_$p
             find dl -path "*frames-$p-*/frames_$p/f*.png" -exec cp {} frames_$p/ \; 2>/dev/null || true
             n=$(ls frames_$p | wc -l); echo "$p: $n frames"
