@@ -179,6 +179,19 @@ jobs:
         run: |
           sudo bash "$SKILL/scripts/cloud_environment_setup.sh" 2>&1 | tail -2
           blender --version | head -1
+          if ! blender --version 2>/dev/null | grep -q '5\.2'; then
+            echo "Official Blender 5.2 missing (distro fallback?) - installing tarball with mirror retries"
+            ok=0
+            for base in https://download.blender.org/release/Blender5.2 https://mirrors.dotsrc.org/blender/blender-release/Blender5.2 https://ftp.nluug.nl/pub/graphics/blender/release/Blender5.2 https://mirror.clarkson.edu/blender/release/Blender5.2; do
+              if curl -fsSL --retry 3 --retry-delay 5 -o /tmp/blender.tar.xz "$base/blender-5.2.2-linux-x64.tar.xz"; then ok=1; echo "got tarball from $base"; break; fi
+            done
+            [ "$ok" = 1 ] || { echo "all Blender mirrors failed"; exit 1; }
+            sudo tar -xJf /tmp/blender.tar.xz -C /opt
+            sudo ln -sf /opt/blender-5.2.2-linux-x64/blender /usr/local/bin/blender
+            hash -r
+          fi
+          blender --version | grep -q '5\.2' || { echo "Blender 5.2 still not active"; exit 1; }
+          blender --version | head -1
 
       - name: Download place ${{ matrix.place }}
         uses: actions/download-artifact@v4
