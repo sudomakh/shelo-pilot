@@ -248,7 +248,8 @@ jobs:
             find dl -path "*frames-$p-*/frames_$p/f*.png" -exec cp {} frames_$p/ \; 2>/dev/null || true
             n=$(ls frames_$p | wc -l); echo "$p: $n frames"
             if [ "$n" -gt 0 ]; then
-              first=$(ls frames_$p | head -1); start=$(echo "$first" | sed 's/f0*\([0-9]*\)\.png/\1/'); [ -z "$start" ] && start=0
+              first=""; for f in frames_$p/*.png; do first=$(basename "$f"); break; done
+              start=$(echo "$first" | sed 's/f0*\([0-9]*\)\.png/\1/'); [ -z "$start" ] && start=0
               ffmpeg -y -v error -framerate 30 -start_number "$start" -i frames_$p/f%05d.png -c:v libx264 -pix_fmt yuv420p -crf 17 seg/$p.mp4
             fi
           done
