@@ -1,4 +1,4 @@
-name: Shelo Build+Render — Dyatlov Pass (from export run) (from export run)
+name: Shelo Build+Render — Dancing Plague (from export run)
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ on:
 
 env:
   SKILL: .claude/skills/ricks-clips
-  EP: .claude/skills/ricks-clips/episodes/dyatlov-pass
+  EP: .claude/skills/ricks-clips/episodes/dancing-plague
 
 jobs:
   build:
@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        place: [slope, forest, search, inquiry]
+        place: [street, hall, square, shrine]
     steps:
       - uses: actions/checkout@v4
 
@@ -53,7 +53,7 @@ jobs:
       - name: Bake film plan (assemble needs out/plan/camera_baked.json in this job)
         working-directory: ${{ env.SKILL }}
         continue-on-error: true
-        run: .venv/bin/python tools/film_plan.py check episodes/dyatlov-pass/film.json 2>&1 | tail -2
+        run: .venv/bin/python tools/film_plan.py check episodes/dancing-plague/film.json 2>&1 | tail -2
 
       - name: Merge all lock groups (from export run ${{ inputs.export_run_id }})
         uses: actions/download-artifact@v4
@@ -69,15 +69,15 @@ jobs:
         timeout-minutes: 90
         run: |
           export PATH="$PWD/.venv/bin:$PATH"
-          mkdir -p episodes/dyatlov-pass/out/proto_${{ matrix.place }}/lock
-          for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/dyatlov-pass/out/lock; do
-            [ -d "$g" ] && cp -a "$g/." episodes/dyatlov-pass/out/proto_${{ matrix.place }}/lock/
+          mkdir -p episodes/dancing-plague/out/proto_${{ matrix.place }}/lock
+          for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/dancing-plague/out/lock; do
+            [ -d "$g" ] && cp -a "$g/." episodes/dancing-plague/out/proto_${{ matrix.place }}/lock/
           done
-          ls episodes/dyatlov-pass/out/proto_${{ matrix.place }}/lock/cards | wc -l
+          ls episodes/dancing-plague/out/proto_${{ matrix.place }}/lock/cards | wc -l
           blender -b --factory-startup --python blender/rc/cli.py -- assemble \
-            episodes/dyatlov-pass/places/${{ matrix.place }}/place.json \
-            episodes/dyatlov-pass/out/${{ matrix.place }}.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble_${{ matrix.place }}.log"
-          ls -lh episodes/dyatlov-pass/out/${{ matrix.place }}.blend
+            episodes/dancing-plague/places/${{ matrix.place }}/place.json \
+            episodes/dancing-plague/out/${{ matrix.place }}.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble_${{ matrix.place }}.log"
+          ls -lh episodes/dancing-plague/out/${{ matrix.place }}.blend
 
       - name: Upload place ${{ matrix.place }}
         if: always()
@@ -87,8 +87,8 @@ jobs:
           include-hidden-files: true
           path: |
             assemble_*.log
-            .claude/skills/ricks-clips/episodes/dyatlov-pass/out/${{ matrix.place }}.blend
-            .claude/skills/ricks-clips/episodes/dyatlov-pass/out/proto_${{ matrix.place }}/
+            .claude/skills/ricks-clips/episodes/dancing-plague/out/${{ matrix.place }}.blend
+            .claude/skills/ricks-clips/episodes/dancing-plague/out/proto_${{ matrix.place }}/
           if-no-files-found: warn
           retention-days: 7
 
@@ -103,16 +103,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { place: slope,   range: "0-170" }
-          - { place: slope,   range: "171-341" }
-          - { place: slope,   range: "342-492" }
-          - { place: forest,  range: "493-610" }
-          - { place: forest,  range: "611-727" }
-          - { place: search,  range: "728-880" }
-          - { place: search,  range: "881-1010" }
-          - { place: inquiry, range: "1011-1170" }
-          - { place: inquiry, range: "1171-1330" }
-          - { place: inquiry, range: "1331-1474" }
+          - { place: street,  range: "0-199" }
+          - { place: street,  range: "200-399" }
+          - { place: street,  range: "400-599" }
+          - { place: street,  range: "600-798" }
+          - { place: hall,    range: "799-930" }
+          - { place: square,  range: "931-1100" }
+          - { place: square,  range: "1101-1300" }
+          - { place: shrine,  range: "1301-1430" }
+          - { place: shrine,  range: "1431-1556" }
     steps:
       - uses: actions/checkout@v4
 
@@ -144,12 +143,12 @@ jobs:
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 300
         run: |
-          cp -a "$GITHUB_WORKSPACE/place_dl/.claude/skills/ricks-clips/episodes/dyatlov-pass/out/." episodes/dyatlov-pass/out/
-          ls -lh episodes/dyatlov-pass/out/${{ matrix.place }}.blend
+          cp -a "$GITHUB_WORKSPACE/place_dl/.claude/skills/ricks-clips/episodes/dancing-plague/out/." episodes/dancing-plague/out/
+          ls -lh episodes/dancing-plague/out/${{ matrix.place }}.blend
           time blender -b --python blender/rc/cli.py -- render \
-            episodes/dyatlov-pass/out/${{ matrix.place }}.blend episodes/dyatlov-pass/out/frames_${{ matrix.place }} "${{ matrix.range }}" \
+            episodes/dancing-plague/out/${{ matrix.place }}.blend episodes/dancing-plague/out/frames_${{ matrix.place }} "${{ matrix.range }}" \
             --engine CYCLES --res 540x960 --samples 32 2>&1 | tee "$GITHUB_WORKSPACE/render_${{ matrix.place }}_${{ matrix.range }}.log"
-          ls episodes/dyatlov-pass/out/frames_${{ matrix.place }} | wc -l
+          ls episodes/dancing-plague/out/frames_${{ matrix.place }} | wc -l
 
       - name: Upload frames ${{ matrix.place }} ${{ matrix.range }}
         if: always()
@@ -159,7 +158,7 @@ jobs:
           include-hidden-files: true
           path: |
             render_*.log
-            .claude/skills/ricks-clips/episodes/dyatlov-pass/out/frames_${{ matrix.place }}/
+            .claude/skills/ricks-clips/episodes/dancing-plague/out/frames_${{ matrix.place }}/
           if-no-files-found: warn
           retention-days: 7
 
@@ -184,7 +183,7 @@ jobs:
       - name: Encode per-place segments + full silent cut
         run: |
           mkdir -p seg
-          for p in slope forest search inquiry; do
+          for p in street hall square shrine; do
             mkdir -p frames_$p
             find dl -path "*frames-$p-*/frames_$p/f*.png" -exec cp {} frames_$p/ \; 2>/dev/null || true
             n=$(ls frames_$p | wc -l); echo "$p: $n frames"

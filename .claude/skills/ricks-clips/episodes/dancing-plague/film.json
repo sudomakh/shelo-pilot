@@ -1,0 +1,1253 @@
+{
+ "title": "THE DANCING PLAGUE",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "end": 1556,
+ "kit3d": true,
+ "words": "voice/words.json",
+ "puppet_pkg": [
+  "cast",
+  "../../templates/vector2d_characters/code"
+ ],
+ "post": {
+  "dof": 0
+ },
+ "camera_idea": {
+  "name": "The dance is the loop",
+  "why": "The film opens on one woman dancing alone in a street and closes on the same street, empty: one pair of red shoes left behind.",
+  "signature": "On \"curse\" the camera settles on the empty street, red shoes in the dust."
+ },
+ "cast": {
+  "lou": {
+   "puppet": "cast:lou",
+   "height": 1.78,
+   "heads_tall": 2.9
+  },
+  "carrier_tall": {
+   "puppet": "cast:carrier_tall",
+   "height": 1.9,
+   "heads_tall": 3.0
+  },
+  "carrier_stocky": {
+   "puppet": "cast:carrier_stocky",
+   "height": 1.72,
+   "heads_tall": 2.8
+  },
+  "carrier_short": {
+   "puppet": "cast:carrier_short",
+   "height": 1.65,
+   "heads_tall": 2.8
+  },
+  "boy": {
+   "puppet": "cast:boy",
+   "height": 1.2,
+   "heads_tall": 2.3
+  },
+  "farmer": {
+   "puppet": "cast:farmer",
+   "height": 1.7,
+   "heads_tall": 2.9
+  },
+  "sergeant": {
+   "puppet": "cast:sergeant",
+   "height": 1.75,
+   "heads_tall": 2.8
+  },
+  "spy": {
+   "puppet": "cast:spy",
+   "height": 1.82,
+   "heads_tall": 3.0
+  },
+  "interpreter": {
+   "puppet": "cast:interpreter",
+   "height": 1.78,
+   "heads_tall": 2.9
+  },
+  "waitress": {
+   "puppet": "cast:waitress",
+   "height": 1.7,
+   "heads_tall": 2.9
+  }
+ },
+ "places": {
+  "street": {
+   "set": "ghost",
+   "zone": "street",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "dance": 53,
+    "fall": 722
+   },
+   "post": {
+    "dust": 0.3
+   }
+  },
+  "hall": {
+   "set": "ghost",
+   "zone": "hall",
+   "light": "interior",
+   "backdrop": 8,
+   "events": {},
+   "post": {
+    "dust": 0.3
+   }
+  },
+  "square": {
+   "set": "ghost",
+   "zone": "square",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "stage": 963
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "shrine": {
+   "set": "ghost",
+   "zone": "shrine",
+   "light": "day",
+   "backdrop": 40,
+   "events": {},
+   "post": {
+    "dust": 0.1
+   }
+  }
+ },
+ "props": {
+  "well": {
+   "pos": [
+    0,
+    4,
+    0
+   ]
+  },
+  "stage": {
+   "pos": [
+    0,
+    4,
+    0
+   ]
+  },
+  "shoes": {
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "takes": [
+  {
+   "id": "t_street",
+   "place": "street",
+   "stations": [
+    {
+     "at": 0,
+     "pos": [
+      5.0,
+      -3.6,
+      0.9
+     ],
+     "aim": [
+      0.0,
+      4.0,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "waitress",
+     "framing": "W",
+     "shows": [
+      "well"
+     ],
+     "hold": 0.0
+    },
+    {
+     "at": [
+      "dancing",
+      1
+     ],
+     "pos": [
+      5.2,
+      -2.6,
+      1.6
+     ],
+     "aim": [
+      1.6,
+      1.6,
+      1.5
+     ],
+     "lens": 30,
+     "subject": "waitress",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.3,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "celebrating",
+      1
+     ],
+     "pos": [
+      8.0,
+      -7.0,
+      1.3
+     ],
+     "aim": [
+      4.0,
+      -3.0,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "waitress",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.3,
+     "travel": 1.0
+    },
+    {
+     "at": [
+      "stop",
+      2
+     ],
+     "pos": [
+      4.0,
+      4.0,
+      1.45
+     ],
+     "aim": [
+      2.5,
+      6.5,
+      1.4
+     ],
+     "lens": 35,
+     "subject": "lou",
+     "framing": "C",
+     "lead": 3,
+     "hold": 0.4,
+     "travel": 1.0,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "thirty",
+      1
+     ],
+     "pos": [
+      2.5,
+      1.0,
+      2.0
+     ],
+     "aim": [
+      0.0,
+      4.0,
+      1.2
+     ],
+     "lens": 50,
+     "subject": "waitress",
+     "framing": "O",
+     "lead": 3,
+     "travel": 1.5,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "fall",
+      1
+     ],
+     "pos": [
+      3.0,
+      -1.0,
+      1.8
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "waitress",
+     "framing": "M",
+     "lead": 3,
+     "travel": 1.0,
+     "dof": 0.35
+    }
+   ],
+   "join_out": "push"
+  },
+  {
+   "id": "t_hall",
+   "place": "hall",
+   "join_in": "push",
+   "join_in_frames": 6,
+   "stations": [
+    {
+     "at": [
+      "council",
+      1
+     ],
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "interpreter",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "cure",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9
+    }
+   ]
+  },
+  {
+   "id": "t_square",
+   "place": "square",
+   "join_in": "push",
+   "join_in_frames": 6,
+   "stations": [
+    {
+     "at": [
+      "market",
+      1
+     ],
+     "pos": [
+      -1.2,
+      -2.4,
+      1.4
+     ],
+     "aim": [
+      1.4,
+      4.2,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "waitress",
+     "framing": "W",
+     "lead": 4,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "stage",
+      1
+     ],
+     "pos": [
+      -3.0,
+      -3.0,
+      2.5
+     ],
+     "aim": [
+      0.5,
+      4.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "waitress",
+     "framing": "P",
+     "lead": 6,
+     "hold": 0.3,
+     "travel": 0.8,
+     "drift": [
+      0.12,
+      0.08,
+      0.0
+     ]
+    },
+    {
+     "at": [
+      "backfires",
+      1
+     ],
+     "pos": [
+      -1.0,
+      -1.0,
+      1.8
+     ],
+     "aim": [
+      -1.0,
+      2.5,
+      1.0
+     ],
+     "lens": 35,
+     "subject": "carrier_short",
+     "framing": "M",
+     "lead": 3,
+     "travel": 1.0,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "hearts",
+      1
+     ],
+     "pos": [
+      1.8,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      -0.2,
+      1.2,
+      1.1
+     ],
+     "lens": 24,
+     "subject": "sergeant",
+     "framing": "M",
+     "lead": 9,
+     "hold": 0.3
+    }
+   ]
+  },
+  {
+   "id": "t_shrine",
+   "place": "shrine",
+   "join_in": "push",
+   "join_in_frames": 4,
+   "stations": [
+    {
+     "at": [
+      "march",
+      1
+     ],
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "waitress",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "shoes",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "waitress",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "curse",
+      1
+     ],
+     "pos": [
+      3.0,
+      0.5,
+      1.3
+     ],
+     "aim": [
+      1.5,
+      2.5,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "interpreter",
+     "framing": "M",
+     "lead": 3,
+     "travel": 1.0
+    }
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "who": "waitress",
+   "at": 0,
+   "pos": [
+    0.99,
+    1.45,
+    0
+   ],
+   "place": "street",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "lou",
+   "at": 0,
+   "pos": [
+    -1.4,
+    2.2,
+    0
+   ],
+   "place": "street",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": 0,
+   "pos": [
+    -1.06,
+    6.36,
+    0
+   ],
+   "place": "street",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_stocky",
+   "at": 0,
+   "pos": [
+    1.4,
+    5.8,
+    0
+   ],
+   "place": "street",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/C",
+   "face": "k:sleepy",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": 0,
+   "pos": [
+    2.5,
+    6.5,
+    0
+   ],
+   "place": "street",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": 0,
+   "pos": [
+    -3.0,
+    4.0,
+    0
+   ],
+   "place": "street",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "boy",
+   "at": 0,
+   "pos": [
+    3.5,
+    7.5,
+    0
+   ],
+   "place": "street",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:happy",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "dancing",
+    1
+   ],
+   "pose": "m:walk/C",
+   "face": "k:happy"
+  },
+  {
+   "who": "lou",
+   "at": [
+    "stop",
+    2
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "stop",
+    2
+   ],
+   "face": "k:concentrate"
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "thirty",
+    1
+   ],
+   "pose": "m:walk/C",
+   "face": "k:happy"
+  },
+  {
+   "who": "carrier_stocky",
+   "at": [
+    "thirty",
+    1
+   ],
+   "pose": "m:walk/B",
+   "face": "k:happy"
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "thirty",
+    1
+   ],
+   "pose": "m:walk/C",
+   "face": "k:happy"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "thirty",
+    1
+   ],
+   "pose": "m:walk/B"
+  },
+  {
+   "who": "boy",
+   "at": [
+    "thirty",
+    1
+   ],
+   "pose": "m:walk/A",
+   "face": "k:surprised"
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "fall",
+    1
+   ],
+   "pose": "m:idle/C",
+   "face": "k:sleepy"
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "fall",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "lou",
+   "at": [
+    "fall",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "council",
+    1,
+    -4
+   ],
+   "pos": [
+    1.5,
+    2.5,
+    0
+   ],
+   "place": "hall",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/B",
+   "face": "k:skeptical",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "council",
+    1,
+    -4
+   ],
+   "pos": [
+    -0.4,
+    0.35,
+    0
+   ],
+   "place": "hall",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:inspect/A",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "council",
+    1,
+    -4
+   ],
+   "pos": [
+    -2.0,
+    2.0,
+    0
+   ],
+   "place": "hall",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "cure",
+    1
+   ],
+   "face": "k:smug",
+   "pose": "m:board/A"
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "cure",
+    1
+   ],
+   "face": "k:think"
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "market",
+    1,
+    -4
+   ],
+   "pos": [
+    2.0,
+    3.4,
+    0
+   ],
+   "place": "square",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "market",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.0,
+    4.0,
+    0
+   ],
+   "place": "square",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/C",
+   "face": "k:sleepy",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "stage",
+    1
+   ],
+   "pose": "m:walk/C",
+   "face": "k:happy"
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "stage",
+    1
+   ],
+   "pose": "m:walk/C",
+   "face": "k:happy"
+  },
+  {
+   "who": "carrier_stocky",
+   "at": [
+    "stage",
+    1
+   ],
+   "pose": "m:walk/B"
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "backfires",
+    1
+   ],
+   "pose": "m:walk/C",
+   "face": "k:shocked"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "hearts",
+    1
+   ],
+   "pose": "m:inspect/A",
+   "face": "k:shocked"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "hearts",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "march",
+    1,
+    -4
+   ],
+   "pos": [
+    1.3,
+    3.5,
+    0
+   ],
+   "place": "shrine",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:walk/B",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "lou",
+   "at": [
+    "march",
+    1,
+    -4
+   ],
+   "pos": [
+    -2.6,
+    1.15,
+    0
+   ],
+   "place": "shrine",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:walk/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "shoes",
+    1
+   ],
+   "pose": "m:idle/A",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "curse",
+    1
+   ],
+   "face": "k:slyWink",
+   "pose": "m:whisper/A"
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "curse",
+    1
+   ],
+   "face": "k:think"
+  }
+ ],
+ "sentences": [
+  {
+   "text": "One woman steps into the street and starts dancing...",
+   "words": [
+    0,
+    8
+   ],
+   "subject": "waitress"
+  },
+  {
+   "text": "and she cannot stop for six days.",
+   "words": [
+    9,
+    15
+   ],
+   "subject": "waitress"
+  },
+  {
+   "text": "You see, she is not celebrating.",
+   "words": [
+    16,
+    21
+   ],
+   "subject": "waitress"
+  },
+  {
+   "text": "No music.",
+   "words": [
+    22,
+    23
+   ],
+   "subject": "waitress"
+  },
+  {
+   "text": "Just feet, moving alone.",
+   "words": [
+    24,
+    27
+   ],
+   "subject": "waitress"
+  },
+  {
+   "text": "Husband begs her to stop.",
+   "words": [
+    28,
+    32
+   ],
+   "subject": "lou"
+  },
+  {
+   "text": "She dances all night, collapses — then wakes and dances.",
+   "words": [
+    33,
+    42
+   ],
+   "subject": "lou"
+  },
+  {
+   "text": "By day three, the street is full: hawkers, porters, priests — thirty people, all dancing.",
+   "words": [
+    43,
+    57
+   ],
+   "subject": "waitress"
+  },
+  {
+   "text": "Feet bleed.",
+   "words": [
+    58,
+    59
+   ],
+   "subject": "waitress"
+  },
+  {
+   "text": "Bodies give out.",
+   "words": [
+    60,
+    62
+   ],
+   "subject": "waitress"
+  },
+  {
+   "text": "Some fall — and still, they dance.",
+   "words": [
+    63,
+    69
+   ],
+   "subject": "waitress"
+  },
+  {
+   "text": "The council meets.",
+   "words": [
+    70,
+    72
+   ],
+   "subject": "interpreter"
+  },
+  {
+   "text": "The doctors have a cure: more dancing.",
+   "words": [
+    73,
+    79
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "They clear the market, build a stage, hire musicians with pipes and drums.",
+   "words": [
+    80,
+    92
+   ],
+   "subject": "waitress"
+  },
+  {
+   "text": "It backfires.",
+   "words": [
+    93,
+    94
+   ],
+   "subject": "carrier_short"
+  },
+  {
+   "text": "Within a month, four hundred people dance in the streets.",
+   "words": [
+    95,
+    104
+   ],
+   "subject": "carrier_short"
+  },
+  {
+   "text": "Some dance until their hearts stop.",
+   "words": [
+    105,
+    110
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "The city bans dancing and begs the saint.",
+   "words": [
+    111,
+    118
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "Dancers march to Saint Vitus — red shoes, crosses in hand — to pray.",
+   "words": [
+    119,
+    132
+   ],
+   "subject": "waitress"
+  },
+  {
+   "text": "The strangest part?",
+   "words": [
+    133,
+    135
+   ],
+   "subject": "waitress"
+  },
+  {
+   "text": "Nobody learned why it started — only that the cure fed the curse.",
+   "words": [
+    136,
+    148
+   ],
+   "subject": "interpreter"
+  }
+ ],
+ "kicks": [
+  {
+   "at": [
+    "fall",
+    1
+   ],
+   "amp": 0.3
+  }
+ ],
+ "fx": [
+  {
+   "at": [
+    "dancing",
+    1
+   ],
+   "kind": "dust",
+   "pos": [
+    3.0,
+    1.3,
+    0.3
+   ]
+  },
+  {
+   "at": [
+    "stage",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    2.0,
+    3.4,
+    1.6
+   ]
+  },
+  {
+   "at": [
+    "backfires",
+    1
+   ],
+   "kind": "spark",
+   "pos": [
+    -0.5,
+    1.4,
+    0.9
+   ]
+  },
+  {
+   "at": [
+    "curse",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    1.5,
+    2.5,
+    1.8
+   ]
+  }
+ ],
+ "moods": [
+  {
+   "at": [
+    "dancing",
+    1
+   ],
+   "look": "warm_gold"
+  },
+  {
+   "at": [
+    "stage",
+    1
+   ],
+   "look": "warm_gold"
+  },
+  {
+   "at": [
+    "hearts",
+    1
+   ],
+   "look": "spot_dark"
+  },
+  {
+   "at": [
+    "march",
+    1
+   ],
+   "look": "warm_up"
+  },
+  {
+   "at": [
+    "curse",
+    1
+   ],
+   "look": "warm_gold"
+  }
+ ],
+ "camera_standard": "fortress",
+ "camera_life": {
+  "rest_mult": 3.0,
+  "push": 0.0022
+ },
+ "joins": [
+  {
+   "take": "t_hall",
+   "kind": "dissolve",
+   "frames": 6,
+   "why": "street to council chamber: the authorities decide"
+  },
+  {
+   "take": "t_square",
+   "kind": "dissolve",
+   "frames": 6,
+   "why": "chamber to market square: the cure in action"
+  },
+  {
+   "take": "t_shrine",
+   "kind": "dissolve",
+   "frames": 4,
+   "why": "from the square to the shrine road: the march"
+  }
+ ],
+ "tween": {
+  "ones": true,
+  "face_frames": 0,
+  "move_blend": 6
+ },
+ "motion_polish": {
+  "enabled": true,
+  "head_follow": 0.14,
+  "hand_follow": 0.08,
+  "breath": 0.55,
+  "breath_rate": 2.15,
+  "auto_blink": true
+ },
+ "variants": {
+  "enrich": {
+   "post": {
+    "ao": 1.5,
+    "ao_r1": 0.5,
+    "ao_r2": 3.0,
+    "shadow_follow": 55,
+    "env": 0.2
+   },
+   "set_detail": true
+  }
+ }
+}
