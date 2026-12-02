@@ -1,0 +1,548 @@
+{
+ "schema_version": 2,
+ "place_id": "sky",
+ "episode": "episodes/db-cooper",
+ "frames": [
+  659,
+  858
+ ],
+ "palette": {
+  "meadow": "#3d5230",
+  "leaf": "#2e4a24"
+ },
+ "light": {
+  "preset": "night",
+  "key_dir": [
+   -0.4,
+   -0.6,
+   0.55
+  ],
+  "view_transform": "Khronos PBR Neutral",
+  "exposure": -0.35,
+  "white_balance": 6500,
+  "sun_intensity": 2.0,
+  "ambient_intensity": 2.3,
+  "ambient": "#5a6ca8",
+  "horizon": "#33447a"
+ },
+ "terrain": {
+  "size": [
+   240,
+   240
+  ],
+  "res": 120,
+  "height": 2.0,
+  "seed": 5,
+  "material": {
+   "name": "meadow",
+   "color": "#3d5230"
+  }
+ },
+ "assets": [
+  {
+   "asset": "dead_tree_trunk",
+   "name": "cedar",
+   "at": [
+    0,
+    7,
+    0
+   ],
+   "rot": 10,
+   "scale": 2.2
+  },
+  {
+   "asset": "dead_tree_trunk",
+   "name": "bare_0",
+   "at": [
+    -8,
+    12,
+    0
+   ],
+   "rot": 40,
+   "scale": 1.6
+  },
+  {
+   "asset": "dead_tree_trunk",
+   "name": "bare_1",
+   "at": [
+    10,
+    14,
+    0
+   ],
+   "rot": 120,
+   "scale": 1.8
+  },
+  {
+   "asset": "tree_stump_01",
+   "name": "stump",
+   "at": [
+    3,
+    9,
+    0
+   ]
+  },
+  {
+   "asset": "boulder_01",
+   "name": "rock_0",
+   "at": [
+    -5,
+    -4,
+    0
+   ],
+   "scale": 1.0
+  },
+  {
+   "asset": "rock064",
+   "name": "rock_1",
+   "at": [
+    8,
+    -6,
+    0
+   ],
+   "scale": 0.9
+  },
+  {
+   "asset": "lantern_01",
+   "name": "lantern",
+   "at": [
+    1.0,
+    3.0,
+    0
+   ]
+  },
+  {
+   "asset": "wooden_crate_01",
+   "name": "pack",
+   "at": [
+    -2,
+    5,
+    0
+   ]
+  },
+  {
+   "asset": "wooden_crate_01",
+   "name": "stair_crates",
+   "at": [
+    1.3,
+    4.6,
+    0
+   ]
+  },
+  {
+   "asset": "wooden_crate_02",
+   "name": "stair_crates_2",
+   "at": [
+    2.1,
+    4.8,
+    0
+   ]
+  },
+  {
+   "asset": "wooden_ladder",
+   "name": "airstair",
+   "at": [
+    0.6,
+    4.4,
+    0
+   ],
+   "rot": 20
+  }
+ ],
+ "scatter": [
+  {
+   "asset": "boulder_01",
+   "name": "forest_stones",
+   "zone": {
+    "center": [
+     0,
+     10
+    ],
+    "radius": 40
+   },
+   "count": 8,
+   "seed": 15,
+   "scale": [
+    0.25,
+    0.6
+   ],
+   "exclude": [
+    {
+     "center": [
+      0,
+      7
+     ],
+     "radius": 2.0
+    },
+    {
+     "center": [
+      2.0,
+      3.4
+     ],
+     "radius": 0.7
+    },
+    {
+     "center": [
+      -1.0,
+      4.0
+     ],
+     "radius": 0.7
+    }
+   ]
+  },
+  {
+   "asset": "dead_tree_trunk",
+   "name": "bare_trees",
+   "zone": {
+    "center": [
+     0,
+     20
+    ],
+    "radius": 45
+   },
+   "count": 8,
+   "seed": 22,
+   "scale": [
+    0.8,
+    1.6
+   ],
+   "exclude": [
+    {
+     "center": [
+      0,
+      7
+     ],
+     "radius": 3.0
+    },
+    {
+     "center": [
+      2.0,
+      3.4
+     ],
+     "radius": 1.0
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "frames": [
+   659,
+   858
+  ]
+ },
+ "fx": [
+  {
+   "type": "rain",
+   "name": "storm_rain",
+   "area": [
+    0,
+    0,
+    30,
+    30
+   ],
+   "height": 12.0,
+   "count": 1500,
+   "speed": 3.0,
+   "seed": 11
+  },
+  {
+   "type": "haze",
+   "name": "day_haze",
+   "center": [
+    0,
+    0,
+    10
+   ],
+   "size": [
+    200,
+    200,
+    20
+   ],
+   "color": [
+    0.4,
+    0.45,
+    0.6
+   ],
+   "density": 0.006
+  }
+ ],
+ "characters": {
+  "lock": "out/proto_sky/lock",
+  "who": [
+   "spy"
+  ],
+  "self_lit": 0.55
+ },
+ "lookdev": {
+  "rules": {
+   "meadow": {
+    "tex": "tex_leafy_grass",
+    "tile": 2.5,
+    "contrast": 0.9,
+    "normal": 0.8,
+    "keep": 0.15,
+    "rough": [
+     0.75,
+     1.0
+    ]
+   },
+   "lane": {
+    "tex": "tex_brown_mud_02",
+    "tile": 2.5,
+    "contrast": 0.8,
+    "normal": 1.0,
+    "rough": [
+     0.6,
+     1.0
+    ]
+   },
+   "rubber_body": {
+    "proc": "rubber",
+    "contrast": 0.18,
+    "rough": [
+     0.55,
+     0.8
+    ],
+    "bump": 0.15
+   },
+   "rubber_dark": {
+    "proc": "rubber",
+    "contrast": 0.18,
+    "rough": [
+     0.55,
+     0.8
+    ]
+   },
+   "patch": {
+    "proc": "rubber",
+    "contrast": 0.22,
+    "rough": [
+     0.6,
+     0.85
+    ]
+   },
+   "seam": {
+    "proc": "rubber",
+    "rough": [
+     0.5,
+     0.8
+    ]
+   },
+   "rubber_track": {
+    "proc": "rubber",
+    "rough": [
+     0.7,
+     0.95
+    ]
+   },
+   "webbing": {
+    "proc": "grain",
+    "contrast": 0.3,
+    "rough": [
+     0.8,
+     1.0
+    ],
+    "bump": 0.3
+   },
+   "thread": {
+    "proc": "grain",
+    "contrast": 0.2
+   },
+   "canvas": {
+    "proc": "grain",
+    "contrast": 0.3,
+    "rough": [
+     0.8,
+     1.0
+    ],
+    "bump": 0.3
+   },
+   "brass": {
+    "proc": "iron",
+    "contrast": 0.2,
+    "rough": [
+     0.25,
+     0.45
+    ],
+    "metal": 0.9
+   },
+   "chrome": {
+    "proc": "iron",
+    "contrast": 0.1,
+    "rough": [
+     0.15,
+     0.3
+    ],
+    "metal": 1.0
+   },
+   "paint": {
+    "tex": "tex_rusty_painted_metal",
+    "tile": 1.2,
+    "contrast": 0.55,
+    "normal": 0.5,
+    "rough": [
+     0.45,
+     0.8
+    ]
+   },
+   "paint_worn": {
+    "tex": "tex_rusty_painted_metal",
+    "tile": 1.0,
+    "contrast": 0.7,
+    "normal": 0.6
+   },
+   "paint_dark": {
+    "tex": "tex_rusty_painted_metal",
+    "tile": 1.2,
+    "contrast": 0.5,
+    "normal": 0.5
+   },
+   "rust": {
+    "tex": "tex_rusty_painted_metal",
+    "tile": 0.8,
+    "contrast": 0.9
+   },
+   "steel_dark": {
+    "proc": "iron",
+    "contrast": 0.25,
+    "rough": [
+     0.4,
+     0.7
+    ],
+    "metal": 0.7
+   },
+   "iron": {
+    "proc": "iron",
+    "contrast": 0.3,
+    "rough": [
+     0.45,
+     0.75
+    ],
+    "metal": 0.6
+   },
+   "track": {
+    "proc": "iron",
+    "contrast": 0.3,
+    "rough": [
+     0.6,
+     0.9
+    ],
+    "metal": 0.5
+   },
+   "exhaust": {
+    "proc": "iron",
+    "contrast": 0.4,
+    "rough": [
+     0.7,
+     0.95
+    ],
+    "metal": 0.3
+   },
+   "rubber": {
+    "proc": "rubber",
+    "contrast": 0.15,
+    "rough": [
+     0.7,
+     0.95
+    ]
+   },
+   "glass": {
+    "proc": "grain",
+    "contrast": 0.05,
+    "rough": [
+     0.04,
+     0.12
+    ]
+   },
+   "wood": {
+    "tex": "tex_brown_planks_05",
+    "tile": 0.9,
+    "contrast": 0.7,
+    "normal": 0.8,
+    "rough": [
+     0.6,
+     0.9
+    ]
+   },
+   "wood_dark": {
+    "tex": "tex_brown_planks_05",
+    "tile": 0.9,
+    "contrast": 0.6,
+    "normal": 0.8
+   },
+   "wood_paint": {
+    "tex": "tex_brown_planks_05",
+    "tile": 0.9,
+    "contrast": 0.45,
+    "normal": 0.7
+   },
+   "stone": {
+    "tex": "tex_rustic_stone_wall",
+    "tile": 2.0,
+    "contrast": 0.9,
+    "normal": 1.3,
+    "rough": [
+     0.7,
+     1.0
+    ]
+   },
+   "quoin": {
+    "tex": "tex_rustic_stone_wall",
+    "tile": 1.4,
+    "contrast": 0.55,
+    "normal": 1.0
+   },
+   "roof": {
+    "tex": "tex_clay_roof_tiles",
+    "tile": 0.7,
+    "contrast": 0.6,
+    "normal": 0.8
+   },
+   "grass_medium_02": {
+    "tint": "#8fa850",
+    "amount": 0.55,
+    "mean": 0.2
+   },
+   "shrub_04": {
+    "tint": "#4d7a30",
+    "amount": 0.55,
+    "mean": 0.2
+   },
+   "shrub_03": {
+    "tint": "#5a8a36",
+    "amount": 0.55,
+    "mean": 0.2
+   },
+   "nettle_plant": {
+    "tint": "#3f6a2a",
+    "amount": 0.55,
+    "mean": 0.2
+   },
+   "island_tree_02_leaves": {
+    "tint": "#55604e",
+    "amount": 0.4,
+    "mean": 0.2
+   },
+   "dandelion_01": {
+    "tint": "#7a9a3e",
+    "amount": 0.55,
+    "mean": 0.2
+   },
+   "snow": {
+    "proc": "grain",
+    "contrast": 0.05,
+    "rough": [
+     0.9,
+     1.0
+    ]
+   },
+   "snow_trail": {
+    "proc": "grain",
+    "contrast": 0.08,
+    "rough": [
+     0.9,
+     1.0
+    ]
+   }
+  }
+ }
+}

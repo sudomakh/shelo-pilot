@@ -1,0 +1,1338 @@
+{
+ "title": "D.B. COOPER",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "end": 1423,
+ "kit3d": true,
+ "words": "voice/words.json",
+ "puppet_pkg": [
+  "cast",
+  "../../templates/vector2d_characters/code"
+ ],
+ "post": {
+  "dof": 0
+ },
+ "camera_idea": {
+  "name": "The vanishing is the loop",
+  "why": "The film opens in a bright cabin on a calm man with a briefcase and closes on a bright riverbank where everything he left behind is laid out — except him.",
+  "signature": "On \"vanished\" the camera settles on the empty riverbank, three bundles in the sand."
+ },
+ "cast": {
+  "lou": {
+   "puppet": "cast:lou",
+   "height": 1.78,
+   "heads_tall": 2.9
+  },
+  "carrier_tall": {
+   "puppet": "cast:carrier_tall",
+   "height": 1.9,
+   "heads_tall": 3.0
+  },
+  "carrier_stocky": {
+   "puppet": "cast:carrier_stocky",
+   "height": 1.72,
+   "heads_tall": 2.8
+  },
+  "carrier_short": {
+   "puppet": "cast:carrier_short",
+   "height": 1.65,
+   "heads_tall": 2.8
+  },
+  "boy": {
+   "puppet": "cast:boy",
+   "height": 1.2,
+   "heads_tall": 2.3
+  },
+  "farmer": {
+   "puppet": "cast:farmer",
+   "height": 1.7,
+   "heads_tall": 2.9
+  },
+  "sergeant": {
+   "puppet": "cast:sergeant",
+   "height": 1.75,
+   "heads_tall": 2.8
+  },
+  "spy": {
+   "puppet": "cast:spy",
+   "height": 1.82,
+   "heads_tall": 3.0
+  },
+  "interpreter": {
+   "puppet": "cast:interpreter",
+   "height": 1.78,
+   "heads_tall": 2.9
+  },
+  "waitress": {
+   "puppet": "cast:waitress",
+   "height": 1.7,
+   "heads_tall": 2.9
+  }
+ },
+ "places": {
+  "cabin": {
+   "set": "ghost",
+   "zone": "cabin",
+   "light": "interior",
+   "backdrop": 8,
+   "post": {
+    "dust": 0.3
+   }
+  },
+  "tarmac": {
+   "set": "ghost",
+   "zone": "tarmac",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "money": 418
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "sky": {
+   "set": "ghost",
+   "zone": "sky",
+   "light": "night",
+   "backdrop": 40,
+   "events": {
+    "jump": 714
+   },
+   "post": {
+    "dust": 0.1
+   },
+   "light_over": {
+    "si": 2.0,
+    "ai": 2.3,
+    "amb": "#5a6ca8",
+    "hor": "#33447a"
+   }
+  },
+  "riverbank": {
+   "set": "ghost",
+   "zone": "riverbank",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "bundles": 1043
+   },
+   "post": {
+    "dust": 0.2
+   }
+  }
+ },
+ "props": {
+  "crates": {
+   "pos": [
+    0,
+    4,
+    0
+   ]
+  },
+  "dozer": {
+   "pos": [
+    5,
+    3,
+    0
+   ]
+  },
+  "basket": {
+   "pos": [
+    1.3,
+    4.2,
+    0
+   ]
+  }
+ },
+ "takes": [
+  {
+   "id": "t_cabin",
+   "place": "cabin",
+   "stations": [
+    {
+     "at": 0,
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "spy",
+     "framing": "W",
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "bourbon",
+      1
+     ],
+     "pos": [
+      1.8,
+      -0.6,
+      1.5
+     ],
+     "aim": [
+      -0.3,
+      0.5,
+      1.25
+     ],
+     "lens": 35,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.3,
+     "travel": 0.8,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "stewardess",
+      1
+     ],
+     "pos": [
+      -2.2,
+      0.8,
+      1.5
+     ],
+     "aim": [
+      1.0,
+      1.8,
+      1.3
+     ],
+     "lens": 35,
+     "subject": "waitress",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9
+    },
+    {
+     "at": [
+      "parachutes",
+      1
+     ],
+     "pos": [
+      1.6,
+      -1.2,
+      1.4
+     ],
+     "aim": [
+      -0.3,
+      0.5,
+      1.2
+     ],
+     "lens": 40,
+     "subject": "spy",
+     "framing": "C",
+     "lead": 3,
+     "hold": 0.3,
+     "dof": 0.35
+    }
+   ],
+   "join_out": "push"
+  },
+  {
+   "id": "t_tarmac",
+   "place": "tarmac",
+   "join_in": "push",
+   "join_in_frames": 6,
+   "stations": [
+    {
+     "at": [
+      "lands",
+      1
+     ],
+     "pos": [
+      -1.2,
+      -2.4,
+      1.4
+     ],
+     "aim": [
+      1.4,
+      4.2,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "waitress",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "money",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "sergeant",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9
+    },
+    {
+     "at": [
+      "passengers",
+      1
+     ],
+     "pos": [
+      -3.0,
+      -3.0,
+      2.5
+     ],
+     "aim": [
+      0.5,
+      4.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "lou",
+     "framing": "P",
+     "lead": 6,
+     "hold": 0.3,
+     "travel": 0.8,
+     "drift": [
+      0.12,
+      0.08,
+      0.0
+     ]
+    },
+    {
+     "at": [
+      "crew",
+      1
+     ],
+     "pos": [
+      1.8,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      -0.2,
+      1.2,
+      1.1
+     ],
+     "lens": 24,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 9,
+     "hold": 0.3
+    }
+   ]
+  },
+  {
+   "id": "t_sky",
+   "place": "sky",
+   "join_in": "push",
+   "join_in_frames": 6,
+   "stations": [
+    {
+     "at": [
+      "stairs",
+      1
+     ],
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "spy",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "jumps",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "strapped",
+      1
+     ],
+     "pos": [
+      3.0,
+      -1.0,
+      1.8
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "travel": 1.0,
+     "dof": 0.35
+    }
+   ]
+  },
+  {
+   "id": "t_riverbank",
+   "place": "riverbank",
+   "join_in": "push",
+   "join_in_frames": 4,
+   "stations": [
+    {
+     "at": [
+      "searches",
+      1
+     ],
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "sergeant",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "tie",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "boy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "real",
+      1
+     ],
+     "pos": [
+      1.8,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      -0.2,
+      1.2,
+      1.1
+     ],
+     "lens": 35,
+     "subject": "interpreter",
+     "framing": "M",
+     "lead": 3,
+     "travel": 1.0,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "vanished",
+      1
+     ],
+     "pos": [
+      -3.0,
+      -3.0,
+      2.5
+     ],
+     "aim": [
+      0.5,
+      4.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "interpreter",
+     "framing": "P",
+     "lead": 6,
+     "hold": 0.4,
+     "travel": 0.8,
+     "drift": [
+      0.12,
+      0.08,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "who": "spy",
+   "at": 0,
+   "pos": [
+    -0.4,
+    0.35,
+    0
+   ],
+   "place": "cabin",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": 0,
+   "pos": [
+    1.2,
+    2.2,
+    0
+   ],
+   "place": "cabin",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "lou",
+   "at": 0,
+   "pos": [
+    2.2,
+    0.2,
+    0
+   ],
+   "place": "cabin",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": 0,
+   "pos": [
+    -2.0,
+    2.0,
+    0
+   ],
+   "place": "cabin",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "bourbon",
+    1
+   ],
+   "face": "k:smug"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "wires",
+    1
+   ],
+   "pose": "m:inspect/A"
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "wires",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "parachutes",
+    1
+   ],
+   "face": "k:concentrate"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "lands",
+    1,
+    -4
+   ],
+   "pos": [
+    0.0,
+    1.2,
+    0
+   ],
+   "place": "tarmac",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "lands",
+    1,
+    -4
+   ],
+   "pos": [
+    0.8,
+    1.8,
+    0
+   ],
+   "place": "tarmac",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "lands",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.5,
+    4.5,
+    0
+   ],
+   "place": "tarmac",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "lands",
+    1,
+    -4
+   ],
+   "pos": [
+    -2.6,
+    3.8,
+    0
+   ],
+   "place": "tarmac",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:skeptical",
+   "move_s": 0.01
+  },
+  {
+   "who": "lou",
+   "at": [
+    "lands",
+    1,
+    -4
+   ],
+   "pos": [
+    2.0,
+    3.4,
+    0
+   ],
+   "place": "tarmac",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "lands",
+    1,
+    -4
+   ],
+   "pos": [
+    3.2,
+    4.2,
+    0
+   ],
+   "place": "tarmac",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_stocky",
+   "at": [
+    "lands",
+    1,
+    -4
+   ],
+   "pos": [
+    1.0,
+    4.6,
+    0
+   ],
+   "place": "tarmac",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/C",
+   "face": "k:sleepy",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "lands",
+    1,
+    -4
+   ],
+   "pos": [
+    -0.2,
+    3.8,
+    0
+   ],
+   "place": "tarmac",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "lands",
+    1,
+    -4
+   ],
+   "pos": [
+    4.2,
+    3.0,
+    0
+   ],
+   "place": "tarmac",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "boy",
+   "at": [
+    "lands",
+    1,
+    -4
+   ],
+   "pos": [
+    2.8,
+    5.2,
+    0
+   ],
+   "place": "tarmac",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:happy",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "money",
+    1
+   ],
+   "pose": "m:inspect/A"
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "money",
+    1
+   ],
+   "face": "k:concentrate"
+  },
+  {
+   "who": "lou",
+   "at": [
+    "passengers",
+    1
+   ],
+   "pose": "m:walk/A"
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "passengers",
+    1
+   ],
+   "pose": "m:walk/C"
+  },
+  {
+   "who": "carrier_stocky",
+   "at": [
+    "passengers",
+    1
+   ],
+   "pose": "m:walk/B"
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "passengers",
+    1
+   ],
+   "pose": "m:walk/C"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "passengers",
+    1
+   ],
+   "pose": "m:walk/B"
+  },
+  {
+   "who": "boy",
+   "at": [
+    "passengers",
+    1
+   ],
+   "pose": "m:walk/A",
+   "face": "k:happy"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "crew",
+    1
+   ],
+   "pose": "m:board/A",
+   "face": "k:smug"
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "crew",
+    1
+   ],
+   "face": "k:concentrate"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "stairs",
+    1,
+    -4
+   ],
+   "pos": [
+    1.3,
+    3.5,
+    0
+   ],
+   "place": "sky",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "jumps",
+    1
+   ],
+   "pose": "m:walk/C",
+   "face": "k:shocked"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "strapped",
+    1
+   ],
+   "pos": [
+    2.6,
+    6.2,
+    0
+   ],
+   "pose": "m:idle/C",
+   "face": "k:sleepy"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "searches",
+    1,
+    -4
+   ],
+   "pos": [
+    2.0,
+    3.4,
+    0
+   ],
+   "place": "riverbank",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "searches",
+    1,
+    -4
+   ],
+   "pos": [
+    -2.5,
+    1.2,
+    0
+   ],
+   "place": "riverbank",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:skeptical",
+   "move_s": 0.01
+  },
+  {
+   "who": "lou",
+   "at": [
+    "searches",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.0,
+    4.0,
+    0
+   ],
+   "place": "riverbank",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "searches",
+    1,
+    -4
+   ],
+   "pos": [
+    3.5,
+    5.5,
+    0
+   ],
+   "place": "riverbank",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/C",
+   "face": "k:sleepy",
+   "move_s": 0.01
+  },
+  {
+   "who": "boy",
+   "at": [
+    "searches",
+    1,
+    -4
+   ],
+   "pos": [
+    1.3,
+    3.5,
+    0
+   ],
+   "place": "riverbank",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:happy",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "searches",
+    1
+   ],
+   "pose": "m:inspect/A"
+  },
+  {
+   "who": "lou",
+   "at": [
+    "searches",
+    1
+   ],
+   "pose": "m:walk/A"
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "searches",
+    1
+   ],
+   "pose": "m:walk/B"
+  },
+  {
+   "who": "boy",
+   "at": [
+    "tie",
+    1
+   ],
+   "pose": "m:inspect/A",
+   "face": "k:surprised"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "tie",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "real",
+    1
+   ],
+   "pose": "m:whisper/A",
+   "face": "k:slyWink"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "real",
+    1
+   ],
+   "face": "k:think"
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "vanished",
+    1
+   ],
+   "face": "k:think"
+  }
+ ],
+ "sentences": [
+  {
+   "text": "A man in a suit boards a plane with a bomb in his briefcase — and orders a bourbon.",
+   "words": [
+    0,
+    18
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "He shows the stewardess the wires and asks for two hundred thousand dollars.",
+   "words": [
+    19,
+    31
+   ],
+   "subject": "waitress"
+  },
+  {
+   "text": "He wants four parachutes, a fuel truck, and no funny business.",
+   "words": [
+    32,
+    42
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "The plane lands in Seattle, the money arrives, the passengers walk off free.",
+   "words": [
+    43,
+    55
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "He keeps the crew on board and orders the plane back into the sky.",
+   "words": [
+    56,
+    69
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "Somewhere over the forests of Washington, the rear stairs drop open.",
+   "words": [
+    70,
+    80
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "He jumps into the night, into the rain, with twenty pounds of cash strapped to his body.",
+   "words": [
+    81,
+    97
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "The FBI searches for fifty years and finds almost nothing.",
+   "words": [
+    98,
+    107
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "They find a clip-on tie, and twenty years later, three bundles of rotting bills on a riverbank.",
+   "words": [
+    108,
+    124
+   ],
+   "subject": "boy"
+  },
+  {
+   "text": "The money is real, the man is not.",
+   "words": [
+    125,
+    132
+   ],
+   "subject": "interpreter"
+  },
+  {
+   "text": "And fifty years later, the FBI closes the case — D.B.",
+   "words": [
+    133,
+    143
+   ],
+   "subject": "interpreter"
+  },
+  {
+   "text": "Cooper is still the only man who ever robbed a plane and vanished into thin air.",
+   "words": [
+    144,
+    159
+   ],
+   "subject": "interpreter"
+  }
+ ],
+ "kicks": [
+  {
+   "at": [
+    "jumps",
+    1
+   ],
+   "amp": 0.3
+  }
+ ],
+ "fx": [
+  {
+   "at": [
+    "dollars",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    -0.4,
+    0.35,
+    1.2
+   ]
+  },
+  {
+   "at": [
+    "jumps",
+    1
+   ],
+   "kind": "spark",
+   "pos": [
+    1.3,
+    3.5,
+    1.8
+   ]
+  },
+  {
+   "at": [
+    "bundles",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    1.3,
+    3.5,
+    0.6
+   ]
+  },
+  {
+   "at": [
+    "vanished",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    0.5,
+    3.0,
+    1.6
+   ]
+  }
+ ],
+ "moods": [
+  {
+   "at": [
+    "bourbon",
+    1
+   ],
+   "look": "warm_gold"
+  },
+  {
+   "at": [
+    "lands",
+    1
+   ],
+   "look": "warm_up"
+  },
+  {
+   "at": [
+    "stairs",
+    1
+   ],
+   "look": "cold_blue"
+  },
+  {
+   "at": [
+    "jumps",
+    1
+   ],
+   "look": "spot_dark"
+  },
+  {
+   "at": [
+    "searches",
+    1
+   ],
+   "look": "warm_up"
+  },
+  {
+   "at": [
+    "vanished",
+    1
+   ],
+   "look": "cold_blue"
+  }
+ ],
+ "camera_standard": "fortress",
+ "camera_life": {
+  "rest_mult": 3.0,
+  "push": 0.0022
+ },
+ "joins": [
+  {
+   "take": "t_tarmac",
+   "kind": "dissolve",
+   "frames": 6,
+   "why": "cabin to tarmac: the exchange"
+  },
+  {
+   "take": "t_sky",
+   "kind": "dissolve",
+   "frames": 6,
+   "why": "tarmac to the night sky: the jump"
+  },
+  {
+   "take": "t_riverbank",
+   "kind": "dissolve",
+   "frames": 4,
+   "why": "the sky to the riverbank: the search"
+  }
+ ],
+ "tween": {
+  "ones": true,
+  "face_frames": 0,
+  "move_blend": 6
+ },
+ "motion_polish": {
+  "enabled": true,
+  "head_follow": 0.14,
+  "hand_follow": 0.08,
+  "breath": 0.55,
+  "breath_rate": 2.15,
+  "auto_blink": true
+ },
+ "variants": {
+  "enrich": {
+   "post": {
+    "ao": 1.5,
+    "ao_r1": 0.5,
+    "ao_r2": 3.0,
+    "shadow_follow": 55,
+    "env": 0.2
+   },
+   "set_detail": true
+  }
+ }
+}

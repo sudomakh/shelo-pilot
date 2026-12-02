@@ -1,4 +1,4 @@
-name: Shelo Finish — Dancing Plague segments (from render run)
+name: Shelo Finish — D.B. Cooper segments (from render run)
 
 on:
   workflow_dispatch:
@@ -31,7 +31,7 @@ jobs:
       - name: Encode per-place segments
         run: |
           mkdir -p seg
-          for p in street hall square shrine; do
+          for p in cabin tarmac sky riverbank; do
             mkdir -p frames_$p
             find dl -path "*frames-$p-*/frames_$p/f*.png" -exec cp {} frames_$p/ \; 2>/dev/null || true
             n=$(ls frames_$p | wc -l); echo "$p: $n frames"
