@@ -1,11 +1,11 @@
-name: Shelo Production — D.B. Cooper full episode
+name: Shelo Production — Mary Celeste full episode
 
 on:
   workflow_dispatch:
 
 env:
   SKILL: .claude/skills/ricks-clips
-  EP: .claude/skills/ricks-clips/episodes/db-cooper
+  EP: .claude/skills/ricks-clips/episodes/mary-celeste
 
 jobs:
   export:
@@ -51,16 +51,16 @@ jobs:
       - name: film_plan check — bakes out/plan (required by export-lock; 1 style FAIL on travel length is accepted)
         working-directory: ${{ env.SKILL }}
         continue-on-error: true
-        run: .venv/bin/python tools/film_plan.py check episodes/db-cooper/film.json 2>&1 | tee "$GITHUB_WORKSPACE/plan_check_${{ matrix.group }}.log"
+        run: .venv/bin/python tools/film_plan.py check episodes/mary-celeste/film.json 2>&1 | tee "$GITHUB_WORKSPACE/plan_check_${{ matrix.group }}.log"
 
       - name: export-lock ${{ matrix.group }}
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 300
         run: |
-          node templates/threejs_film/render_gpu.mjs episodes/db-cooper/film.json --export-lock --cards-only \
+          node templates/threejs_film/render_gpu.mjs episodes/mary-celeste/film.json --export-lock --cards-only \
             --who ${{ matrix.who }} \
-            --cards-frames 0-1423 --scale 0.25 --software 2>&1 | tee "$GITHUB_WORKSPACE/export_${{ matrix.group }}.log"
-          du -sh episodes/db-cooper/out/lock; ls episodes/db-cooper/out/lock/cards
+            --cards-frames 0-1328 --scale 0.25 --software 2>&1 | tee "$GITHUB_WORKSPACE/export_${{ matrix.group }}.log"
+          du -sh episodes/mary-celeste/out/lock; ls episodes/mary-celeste/out/lock/cards
 
       - name: Upload lock ${{ matrix.group }}
         if: always()
@@ -71,7 +71,7 @@ jobs:
           path: |
             export_*.log
             plan_check_*.log
-            .claude/skills/ricks-clips/episodes/db-cooper/out/lock/
+            .claude/skills/ricks-clips/episodes/mary-celeste/out/lock/
           if-no-files-found: warn
           retention-days: 7
 
@@ -85,7 +85,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        place: [cabin, tarmac, sky, riverbank]
+        place: [deck, cabin, sea, shore]
     steps:
       - uses: actions/checkout@v4
 
@@ -115,7 +115,7 @@ jobs:
       - name: Bake film plan (assemble needs out/plan/camera_baked.json in this job)
         working-directory: ${{ env.SKILL }}
         continue-on-error: true
-        run: .venv/bin/python tools/film_plan.py check episodes/db-cooper/film.json 2>&1 | tail -2
+        run: .venv/bin/python tools/film_plan.py check episodes/mary-celeste/film.json 2>&1 | tail -2
 
       - name: Merge all lock groups
         uses: actions/download-artifact@v4
@@ -128,16 +128,16 @@ jobs:
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 90
         run: |
-          mkdir -p episodes/db-cooper/out/proto_${{ matrix.place }}
-          for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/db-cooper/out/lock; do
-            [ -d "$g" ] && cp -a "$g/." episodes/db-cooper/out/proto_${{ matrix.place }}/lock/ 2>/dev/null || true
+          mkdir -p episodes/mary-celeste/out/proto_${{ matrix.place }}
+          for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/mary-celeste/out/lock; do
+            [ -d "$g" ] && cp -a "$g/." episodes/mary-celeste/out/proto_${{ matrix.place }}/lock/ 2>/dev/null || true
           done
           # the loop above copies into lock/ only if it exists; ensure structure
-          ls episodes/db-cooper/out/proto_${{ matrix.place }}/lock/cards | head -20
+          ls episodes/mary-celeste/out/proto_${{ matrix.place }}/lock/cards | head -20
           blender -b --factory-startup --python blender/rc/cli.py -- assemble \
-            episodes/db-cooper/places/${{ matrix.place }}/place.json \
-            episodes/db-cooper/out/${{ matrix.place }}.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble_${{ matrix.place }}.log"
-          ls -lh episodes/db-cooper/out/${{ matrix.place }}.blend
+            episodes/mary-celeste/places/${{ matrix.place }}/place.json \
+            episodes/mary-celeste/out/${{ matrix.place }}.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble_${{ matrix.place }}.log"
+          ls -lh episodes/mary-celeste/out/${{ matrix.place }}.blend
 
       - name: Upload place ${{ matrix.place }}
         if: always()
@@ -147,8 +147,8 @@ jobs:
           include-hidden-files: true
           path: |
             assemble_*.log
-            .claude/skills/ricks-clips/episodes/db-cooper/out/${{ matrix.place }}.blend
-            .claude/skills/ricks-clips/episodes/db-cooper/out/proto_${{ matrix.place }}/
+            .claude/skills/ricks-clips/episodes/mary-celeste/out/${{ matrix.place }}.blend
+            .claude/skills/ricks-clips/episodes/mary-celeste/out/proto_${{ matrix.place }}/
           if-no-files-found: warn
           retention-days: 7
 
@@ -163,14 +163,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { place: cabin,     range: "0-199" }
-          - { place: cabin,     range: "200-373" }
-          - { place: tarmac,    range: "374-573" }
-          - { place: tarmac,    range: "574-658" }
-          - { place: sky,       range: "659-858" }
-          - { place: riverbank, range: "859-1058" }
-          - { place: riverbank, range: "1059-1258" }
-          - { place: riverbank, range: "1259-1423" }
+          - { place: deck,      range: "0-199" }
+          - { place: deck,      range: "200-399" }
+          - { place: deck,      range: "400-478" }
+          - { place: cabin,     range: "479-678" }
+          - { place: cabin,     range: "679-727" }
+          - { place: sea,       range: "728-922" }
+          - { place: shore,     range: "923-1122" }
+          - { place: shore,     range: "1123-1328" }
     steps:
       - uses: actions/checkout@v4
 
@@ -202,12 +202,12 @@ jobs:
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 300
         run: |
-          cp -a "$GITHUB_WORKSPACE/place_dl/.claude/skills/ricks-clips/episodes/db-cooper/out/." episodes/db-cooper/out/
-          ls -lh episodes/db-cooper/out/${{ matrix.place }}.blend
+          cp -a "$GITHUB_WORKSPACE/place_dl/.claude/skills/ricks-clips/episodes/mary-celeste/out/." episodes/mary-celeste/out/
+          ls -lh episodes/mary-celeste/out/${{ matrix.place }}.blend
           time blender -b --python blender/rc/cli.py -- render \
-            episodes/db-cooper/out/${{ matrix.place }}.blend episodes/db-cooper/out/frames_${{ matrix.place }} "${{ matrix.range }}" \
+            episodes/mary-celeste/out/${{ matrix.place }}.blend episodes/mary-celeste/out/frames_${{ matrix.place }} "${{ matrix.range }}" \
             --engine CYCLES --res 540x960 --samples 32 2>&1 | tee "$GITHUB_WORKSPACE/render_${{ matrix.place }}_${{ matrix.range }}.log"
-          ls episodes/db-cooper/out/frames_${{ matrix.place }} | wc -l
+          ls episodes/mary-celeste/out/frames_${{ matrix.place }} | wc -l
 
       - name: Upload frames ${{ matrix.place }} ${{ matrix.range }}
         if: always()
@@ -217,7 +217,7 @@ jobs:
           include-hidden-files: true
           path: |
             render_*.log
-            .claude/skills/ricks-clips/episodes/db-cooper/out/frames_${{ matrix.place }}/
+            .claude/skills/ricks-clips/episodes/mary-celeste/out/frames_${{ matrix.place }}/
           if-no-files-found: warn
           retention-days: 7
 
@@ -242,7 +242,7 @@ jobs:
       - name: Encode per-place segments + full silent cut
         run: |
           mkdir -p seg
-          for p in cabin tarmac sky riverbank; do
+          for p in deck cabin sea shore; do
             mkdir -p frames_$p
             find dl -path "*frames-$p-*/frames_$p/f*.png" -exec cp {} frames_$p/ \; 2>/dev/null || true
             n=$(ls frames_$p | wc -l); echo "$p: $n frames"

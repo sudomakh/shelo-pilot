@@ -1,0 +1,1185 @@
+{
+ "title": "MARY CELESTE",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "end": 1328,
+ "kit3d": true,
+ "words": "voice/words.json",
+ "puppet_pkg": [
+  "cast",
+  "../../templates/vector2d_characters/code"
+ ],
+ "post": {
+  "dof": 0
+ },
+ "camera_idea": {
+  "name": "The vanishing is the loop",
+  "why": "The film opens on a bright empty deck — a ship sailing herself — and closes on a bright shore where the search finds everything except the people.",
+  "signature": "On \"back\" the camera settles on the empty sea, the ship gone from the frame."
+ },
+ "cast": {
+  "lou": {
+   "puppet": "cast:lou",
+   "height": 1.78,
+   "heads_tall": 2.9
+  },
+  "carrier_tall": {
+   "puppet": "cast:carrier_tall",
+   "height": 1.9,
+   "heads_tall": 3.0
+  },
+  "carrier_stocky": {
+   "puppet": "cast:carrier_stocky",
+   "height": 1.72,
+   "heads_tall": 2.8
+  },
+  "carrier_short": {
+   "puppet": "cast:carrier_short",
+   "height": 1.65,
+   "heads_tall": 2.8
+  },
+  "boy": {
+   "puppet": "cast:boy",
+   "height": 1.2,
+   "heads_tall": 2.3
+  },
+  "farmer": {
+   "puppet": "cast:farmer",
+   "height": 1.7,
+   "heads_tall": 2.9
+  },
+  "sergeant": {
+   "puppet": "cast:sergeant",
+   "height": 1.75,
+   "heads_tall": 2.8
+  },
+  "spy": {
+   "puppet": "cast:spy",
+   "height": 1.82,
+   "heads_tall": 3.0
+  },
+  "interpreter": {
+   "puppet": "cast:interpreter",
+   "height": 1.78,
+   "heads_tall": 2.9
+  },
+  "waitress": {
+   "puppet": "cast:waitress",
+   "height": 1.7,
+   "heads_tall": 2.9
+  }
+ },
+ "places": {
+  "deck": {
+   "set": "ghost",
+   "zone": "deck",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "barrels": 376
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "cabin": {
+   "set": "ghost",
+   "zone": "cabin",
+   "light": "interior",
+   "backdrop": 8,
+   "events": {
+    "log": 488
+   },
+   "post": {
+    "dust": 0.3
+   }
+  },
+  "sea": {
+   "set": "ghost",
+   "zone": "sea",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "finds": 838
+   },
+   "post": {
+    "dust": 0.1
+   }
+  },
+  "shore": {
+   "set": "ghost",
+   "zone": "shore",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "search": 932
+   },
+   "post": {
+    "dust": 0.2
+   }
+  }
+ },
+ "props": {
+  "barrels": {
+   "pos": [
+    0,
+    4,
+    0
+   ]
+  },
+  "table": {
+   "pos": [
+    0,
+    2,
+    0
+   ]
+  },
+  "basket": {
+   "pos": [
+    1.3,
+    4.2,
+    0
+   ]
+  }
+ },
+ "takes": [
+  {
+   "id": "t_deck",
+   "place": "deck",
+   "stations": [
+    {
+     "at": 0,
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "sergeant",
+     "framing": "W",
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "lifeboat",
+      1
+     ],
+     "pos": [
+      1.8,
+      -0.6,
+      1.5
+     ],
+     "aim": [
+      -0.3,
+      0.5,
+      1.25
+     ],
+     "lens": 35,
+     "subject": "sergeant",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.3,
+     "travel": 0.8,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "vanish",
+      1
+     ],
+     "pos": [
+      -2.2,
+      0.8,
+      1.5
+     ],
+     "aim": [
+      1.0,
+      1.8,
+      1.3
+     ],
+     "lens": 35,
+     "subject": "waitress",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9
+    },
+    {
+     "at": [
+      "barrels",
+      1
+     ],
+     "pos": [
+      1.6,
+      -1.2,
+      1.4
+     ],
+     "aim": [
+      -0.3,
+      0.5,
+      1.2
+     ],
+     "lens": 40,
+     "subject": "spy",
+     "framing": "C",
+     "lead": 3,
+     "hold": 0.3,
+     "dof": 0.35
+    }
+   ],
+   "join_out": "push"
+  },
+  {
+   "id": "t_cabin",
+   "place": "cabin",
+   "join_in": "push",
+   "join_in_frames": 6,
+   "stations": [
+    {
+     "at": [
+      "log",
+      2
+     ],
+     "pos": [
+      -1.2,
+      -2.4,
+      1.4
+     ],
+     "aim": [
+      1.4,
+      4.2,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "sergeant",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "floats",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "sergeant",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9
+    },
+    {
+     "at": [
+      "seaworthy",
+      1
+     ],
+     "pos": [
+      -3.0,
+      -3.0,
+      2.5
+     ],
+     "aim": [
+      0.5,
+      4.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "waitress",
+     "framing": "P",
+     "lead": 6,
+     "hold": 0.3,
+     "travel": 0.8,
+     "drift": [
+      0.12,
+      0.08,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t_sea",
+   "place": "sea",
+   "join_in": "push",
+   "join_in_frames": 6,
+   "stations": [
+    {
+     "at": [
+      "water",
+      1
+     ],
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "farmer",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "finds",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "farmer",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "boards",
+      1
+     ],
+     "pos": [
+      3.0,
+      -1.0,
+      1.8
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "travel": 1.0,
+     "dof": 0.35
+    }
+   ]
+  },
+  {
+   "id": "t_shore",
+   "place": "shore",
+   "join_in": "push",
+   "join_in_frames": 4,
+   "stations": [
+    {
+     "at": [
+      "search",
+      1
+     ],
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "interpreter",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "blood",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "boy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "secret",
+      1
+     ],
+     "pos": [
+      1.8,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      -0.2,
+      1.2,
+      1.1
+     ],
+     "lens": 35,
+     "subject": "interpreter",
+     "framing": "M",
+     "lead": 3,
+     "travel": 1.0,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "back",
+      1
+     ],
+     "pos": [
+      -3.0,
+      -3.0,
+      2.5
+     ],
+     "aim": [
+      0.5,
+      4.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "interpreter",
+     "framing": "P",
+     "lead": 6,
+     "hold": 0.4,
+     "travel": 0.8,
+     "drift": [
+      0.12,
+      0.08,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "who": "sergeant",
+   "at": 0,
+   "pos": [
+    -0.4,
+    0.35,
+    0
+   ],
+   "place": "deck",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": 0,
+   "pos": [
+    1.2,
+    2.2,
+    0
+   ],
+   "place": "deck",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "boy",
+   "at": 0,
+   "pos": [
+    2.2,
+    0.2,
+    0
+   ],
+   "place": "deck",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "lou",
+   "at": 0,
+   "pos": [
+    -2.0,
+    2.0,
+    0
+   ],
+   "place": "deck",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": 0,
+   "pos": [
+    0.9,
+    3.4,
+    0
+   ],
+   "place": "deck",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "lifeboat",
+    1
+   ],
+   "face": "k:concentrate"
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "vanish",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "lou",
+   "at": [
+    "belongings",
+    1
+   ],
+   "face": "k:think"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "barrels",
+    1
+   ],
+   "pose": "m:inspect/A"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "log",
+    2,
+    -4
+   ],
+   "pos": [
+    0.0,
+    1.2,
+    0
+   ],
+   "place": "cabin",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "log",
+    2,
+    -4
+   ],
+   "pos": [
+    0.8,
+    1.8,
+    0
+   ],
+   "place": "cabin",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "log",
+    2,
+    -4
+   ],
+   "pos": [
+    -1.5,
+    4.5,
+    0
+   ],
+   "place": "cabin",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "log",
+    2
+   ],
+   "pose": "m:inspect/A"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "floats",
+    1
+   ],
+   "face": "k:think"
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "seaworthy",
+    1
+   ],
+   "face": "k:concentrate"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "water",
+    1,
+    -4
+   ],
+   "pos": [
+    1.3,
+    3.5,
+    0
+   ],
+   "place": "sea",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "water",
+    1,
+    -4
+   ],
+   "pos": [
+    0.0,
+    1.2,
+    0
+   ],
+   "place": "sea",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "lou",
+   "at": [
+    "water",
+    1,
+    -4
+   ],
+   "pos": [
+    2.0,
+    3.4,
+    0
+   ],
+   "place": "sea",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "water",
+    1,
+    -4
+   ],
+   "pos": [
+    3.2,
+    4.2,
+    0
+   ],
+   "place": "sea",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "finds",
+    1
+   ],
+   "pose": "m:inspect/A"
+  },
+  {
+   "who": "lou",
+   "at": [
+    "finds",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "boards",
+    1
+   ],
+   "pose": "m:walk/A",
+   "face": "k:shocked"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "boards",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "search",
+    1,
+    -4
+   ],
+   "pos": [
+    2.0,
+    3.4,
+    0
+   ],
+   "place": "shore",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:skeptical",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "search",
+    1,
+    -4
+   ],
+   "pos": [
+    -2.5,
+    1.2,
+    0
+   ],
+   "place": "shore",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "lou",
+   "at": [
+    "search",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.0,
+    4.0,
+    0
+   ],
+   "place": "shore",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "search",
+    1,
+    -4
+   ],
+   "pos": [
+    3.5,
+    5.5,
+    0
+   ],
+   "place": "shore",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/C",
+   "face": "k:sleepy",
+   "move_s": 0.01
+  },
+  {
+   "who": "boy",
+   "at": [
+    "search",
+    1,
+    -4
+   ],
+   "pos": [
+    1.3,
+    3.5,
+    0
+   ],
+   "place": "shore",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:happy",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "search",
+    1
+   ],
+   "pose": "m:inspect/A"
+  },
+  {
+   "who": "lou",
+   "at": [
+    "search",
+    1
+   ],
+   "pose": "m:walk/A"
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "search",
+    1
+   ],
+   "pose": "m:walk/B"
+  },
+  {
+   "who": "boy",
+   "at": [
+    "blood",
+    1
+   ],
+   "pose": "m:inspect/A",
+   "face": "k:surprised"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "blood",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "secret",
+    1
+   ],
+   "pose": "m:whisper/A",
+   "face": "k:slyWink"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "secret",
+    1
+   ],
+   "face": "k:think"
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "back",
+    1
+   ],
+   "face": "k:think"
+  }
+ ],
+ "sentences": [
+  {
+   "text": "A ship sails the Atlantic with her lifeboat gone and her crew gone with it — and not a soul aboard.",
+   "words": [
+    0,
+    20
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "Ten people vanish between one log entry and the next.",
+   "words": [
+    21,
+    30
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "The crew's belongings lie untouched in their quarters below.",
+   "words": [
+    31,
+    39
+   ],
+   "subject": "waitress"
+  },
+  {
+   "text": "Seventeen hundred barrels of alcohol sit below deck, all but untouched.",
+   "words": [
+    40,
+    50
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "The captain's log ends nine days earlier, with nothing strange in it.",
+   "words": [
+    51,
+    62
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "She still floats, sound and seaworthy, waiting for her crew.",
+   "words": [
+    63,
+    72
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "Three feet of water slosh in the hold, and nobody minds it.",
+   "words": [
+    73,
+    84
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "Another ship finds her drifting, boards her, and finds no one.",
+   "words": [
+    85,
+    95
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "They search every cabin, every hold, every inch of deck.",
+   "words": [
+    96,
+    105
+   ],
+   "subject": "interpreter"
+  },
+  {
+   "text": "No blood, no struggle, no farewell, no trace at all.",
+   "words": [
+    106,
+    115
+   ],
+   "subject": "boy"
+  },
+  {
+   "text": "And to this day, the sea keeps its secret — ten people step off a perfect ship, and nobody ever comes back.",
+   "words": [
+    116,
+    137
+   ],
+   "subject": "interpreter"
+  }
+ ],
+ "kicks": [
+  {
+   "at": [
+    "boards",
+    1
+   ],
+   "amp": 0.3
+  }
+ ],
+ "fx": [
+  {
+   "at": [
+    "lifeboat",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    -0.4,
+    0.35,
+    1.2
+   ]
+  },
+  {
+   "at": [
+    "finds",
+    1
+   ],
+   "kind": "spark",
+   "pos": [
+    1.3,
+    3.5,
+    1.8
+   ]
+  },
+  {
+   "at": [
+    "secret",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    0.5,
+    3.0,
+    1.6
+   ]
+  }
+ ],
+ "moods": [
+  {
+   "at": [
+    "lifeboat",
+    1
+   ],
+   "look": "warm_gold"
+  },
+  {
+   "at": [
+    "log",
+    2
+   ],
+   "look": "warm_up"
+  },
+  {
+   "at": [
+    "water",
+    1
+   ],
+   "look": "cold_blue"
+  },
+  {
+   "at": [
+    "finds",
+    1
+   ],
+   "look": "spot_dark"
+  },
+  {
+   "at": [
+    "search",
+    1
+   ],
+   "look": "warm_up"
+  },
+  {
+   "at": [
+    "secret",
+    1
+   ],
+   "look": "cold_blue"
+  }
+ ],
+ "camera_standard": "fortress",
+ "camera_life": {
+  "rest_mult": 3.0,
+  "push": 0.0022
+ },
+ "joins": [
+  {
+   "take": "t_cabin",
+   "kind": "dissolve",
+   "frames": 6,
+   "why": "deck to cabin: the log"
+  },
+  {
+   "take": "t_sea",
+   "kind": "dissolve",
+   "frames": 6,
+   "why": "cabin to the open sea: the boarding"
+  },
+  {
+   "take": "t_shore",
+   "kind": "dissolve",
+   "frames": 4,
+   "why": "the sea to the shore: the search"
+  }
+ ],
+ "tween": {
+  "ones": true,
+  "face_frames": 0,
+  "move_blend": 6
+ },
+ "motion_polish": {
+  "enabled": true,
+  "head_follow": 0.14,
+  "hand_follow": 0.08,
+  "breath": 0.55,
+  "breath_rate": 2.15,
+  "auto_blink": true
+ },
+ "variants": {
+  "enrich": {
+   "post": {
+    "ao": 1.5,
+    "ao_r1": 0.5,
+    "ao_r2": 3.0,
+    "shadow_follow": 55,
+    "env": 0.2
+   },
+   "set_detail": true
+  }
+ }
+}
