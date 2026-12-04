@@ -52,9 +52,11 @@ act('waitress', 0, pos=[1.2, 2.2, 0], place='field', view='34', dir=-1, pose='m:
 act('farmer', 0, pos=[2.2, 0.2, 0], place='field', view='34', dir=-1, pose='m:idle/A', face='k:standard')
 act('lou', 0, pos=[-2.0, 2.0, 0], place='field', view='34', dir=1, pose='m:idle/A', face='k:standard')
 act('spy', 0, pos=[0.9, 3.4, 0], place='field', view='34', dir=-1, pose='m:idle/A', face='k:standard')
+act('carrier_stocky', 0, pos=[3.2, 4.2, 0], place='field', view='34', dir=-1, pose='m:idle/A', face='k:standard')
 act('waitress', ['green', 1], face='k:shocked')                     # their skin is green
 act('farmer', ['harvesters', 1], pose='m:inspect/A')                # harvesters find them
 act('boy', ['harvesters', 1], face='k:surprised')
+act('carrier_stocky', ['harvesters', 1], face='k:surprised')
 act('boy', ['beans', 1], pose='m:inspect/A')                        # they eat only raw broad beans
 act('waitress', ['beans', 1], face='k:think')
 # --- village (day): Woolpit village — taken in, baptised, the boy dies
@@ -63,7 +65,9 @@ act('waitress', ['villagers', 1, -4], pos=[0.8, 1.8, 0], place='village', view='
 act('boy', ['villagers', 1, -4], pos=[-1.5, 4.5, 0], place='village', view='34', dir=1, pose='m:idle/A', face='k:standard')
 act('interpreter', ['villagers', 1, -4], pos=[2.0, 3.4, 0], place='village', view='34', dir=-1, pose='m:idle/A', face='k:standard')
 act('lou', ['villagers', 1, -4], pos=[-2.5, 1.2, 0], place='village', view='34', dir=1, pose='m:idle/A', face='k:standard')
+act('carrier_short', ['villagers', 1, -4], pos=[3.5, 5.5, 0], place='village', view='34', dir=-1, pose='m:idle/C', face='k:sleepy')
 act('sergeant', ['villagers', 1], pose='m:inspect/A')               # the villagers take them in
+act('carrier_short', ['villagers', 1], pose='m:walk/A')
 act('boy', ['dies', 1], face='k:surprised')                         # the boy sickens and dies
 act('waitress', ['dies', 1], face='k:shocked')
 act('interpreter', ['green', 2], pose='m:whisper/A', face='k:slyWink')  # still green, still silent
@@ -81,8 +85,10 @@ act('waitress', ['there', 1, -4], pos=[2.0, 3.4, 0], place='greenland', view='34
 act('boy', ['there', 1, -4], pos=[-2.5, 1.2, 0], place='greenland', view='34', dir=1, pose='m:idle/B', face='k:standard')
 act('interpreter', ['there', 1, -4], pos=[-1.0, 4.0, 0], place='greenland', view='34', dir=1, pose='m:idle/A', face='k:standard')
 act('farmer', ['there', 1, -4], pos=[3.5, 5.5, 0], place='greenland', view='34', dir=-1, pose='m:idle/C', face='k:sleepy')
+act('carrier_tall', ['there', 1, -4], pos=[3.2, 4.2, 0], place='greenland', view='34', dir=-1, pose='m:idle/A', face='k:standard')
 act('waitress', ['there', 1], pose='m:inspect/A')                   # everything is green
 act('boy', ['bells', 1], pose='m:inspect/A', face='k:surprised')    # they hear bells
+act('carrier_tall', ['bells', 1], face='k:surprised')
 act('interpreter', ['bells', 1], face='k:shocked')
 act('waitress', ['step', 1], pose='m:walk/A', face='k:think')       # they step toward the sound
 act('boy', ['step', 1], pose='m:walk/A')

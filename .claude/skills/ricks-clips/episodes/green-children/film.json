@@ -568,6 +568,21 @@
    "move_s": 0.01
   },
   {
+   "who": "carrier_stocky",
+   "at": 0,
+   "pos": [
+    3.2,
+    4.2,
+    0
+   ],
+   "place": "field",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
    "who": "waitress",
    "at": [
     "green",
@@ -585,6 +600,14 @@
   },
   {
    "who": "boy",
+   "at": [
+    "harvesters",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "carrier_stocky",
    "at": [
     "harvesters",
     1
@@ -703,12 +726,39 @@
    "move_s": 0.01
   },
   {
+   "who": "carrier_short",
+   "at": [
+    "villagers",
+    1,
+    -4
+   ],
+   "pos": [
+    3.5,
+    5.5,
+    0
+   ],
+   "place": "village",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/C",
+   "face": "k:sleepy",
+   "move_s": 0.01
+  },
+  {
    "who": "sergeant",
    "at": [
     "villagers",
     1
    ],
    "pose": "m:inspect/A"
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "villagers",
+    1
+   ],
+   "pose": "m:walk/A"
   },
   {
    "who": "boy",
@@ -910,6 +960,25 @@
    "move_s": 0.01
   },
   {
+   "who": "carrier_tall",
+   "at": [
+    "there",
+    1,
+    -4
+   ],
+   "pos": [
+    3.2,
+    4.2,
+    0
+   ],
+   "place": "greenland",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
    "who": "waitress",
    "at": [
     "there",
@@ -924,6 +993,14 @@
     1
    ],
    "pose": "m:inspect/A",
+   "face": "k:surprised"
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "bells",
+    1
+   ],
    "face": "k:surprised"
   },
   {
