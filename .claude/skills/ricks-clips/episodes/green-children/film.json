@@ -1,0 +1,1202 @@
+{
+ "title": "GREEN CHILDREN OF WOOLPIT",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "end": 1353,
+ "kit3d": true,
+ "words": "voice/words.json",
+ "puppet_pkg": [
+  "cast",
+  "../../templates/vector2d_characters/code"
+ ],
+ "post": {
+  "dof": 0
+ },
+ "camera_idea": {
+  "name": "The crossing is the loop",
+  "why": "The film opens on a bright harvest field where two green children walk out of a pit — and closes on a bright green land where the same children step out of their world into ours.",
+  "signature": "On \"ours\" the camera settles on the empty green field, the children gone from the frame."
+ },
+ "cast": {
+  "lou": {
+   "puppet": "cast:lou",
+   "height": 1.78,
+   "heads_tall": 2.9
+  },
+  "carrier_tall": {
+   "puppet": "cast:carrier_tall",
+   "height": 1.9,
+   "heads_tall": 3.0
+  },
+  "carrier_stocky": {
+   "puppet": "cast:carrier_stocky",
+   "height": 1.72,
+   "heads_tall": 2.8
+  },
+  "carrier_short": {
+   "puppet": "cast:carrier_short",
+   "height": 1.65,
+   "heads_tall": 2.8
+  },
+  "boy": {
+   "puppet": "cast:boy",
+   "height": 1.2,
+   "heads_tall": 2.3
+  },
+  "farmer": {
+   "puppet": "cast:farmer",
+   "height": 1.7,
+   "heads_tall": 2.9
+  },
+  "sergeant": {
+   "puppet": "cast:sergeant",
+   "height": 1.75,
+   "heads_tall": 2.8
+  },
+  "spy": {
+   "puppet": "cast:spy",
+   "height": 1.82,
+   "heads_tall": 3.0
+  },
+  "interpreter": {
+   "puppet": "cast:interpreter",
+   "height": 1.78,
+   "heads_tall": 2.9
+  },
+  "waitress": {
+   "puppet": "cast:waitress",
+   "height": 1.7,
+   "heads_tall": 2.9
+  }
+ },
+ "places": {
+  "field": {
+   "set": "ghost",
+   "zone": "field",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "green": 107
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "village": {
+   "set": "ghost",
+   "zone": "village",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "villagers": 493
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "cottage": {
+   "set": "ghost",
+   "zone": "cottage",
+   "light": "interior",
+   "backdrop": 8,
+   "events": {
+    "girl": 730
+   },
+   "post": {
+    "dust": 0.3
+   }
+  },
+  "greenland": {
+   "set": "ghost",
+   "zone": "greenland",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "bells": 1189
+   },
+   "post": {
+    "dust": 0.2
+   }
+  }
+ },
+ "props": {
+  "basket": {
+   "pos": [
+    1.3,
+    4.2,
+    0
+   ]
+  },
+  "table": {
+   "pos": [
+    0,
+    2,
+    0
+   ]
+  },
+  "hay": {
+   "pos": [
+    0,
+    4,
+    0
+   ]
+  }
+ },
+ "takes": [
+  {
+   "id": "t_field",
+   "place": "field",
+   "stations": [
+    {
+     "at": 0,
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "boy",
+     "framing": "W",
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "green",
+      1
+     ],
+     "pos": [
+      1.8,
+      -0.6,
+      1.5
+     ],
+     "aim": [
+      -0.3,
+      0.5,
+      1.25
+     ],
+     "lens": 35,
+     "subject": "waitress",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.3,
+     "travel": 0.8,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "harvesters",
+      1
+     ],
+     "pos": [
+      -2.2,
+      0.8,
+      1.5
+     ],
+     "aim": [
+      1.0,
+      1.8,
+      1.3
+     ],
+     "lens": 35,
+     "subject": "farmer",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9
+    },
+    {
+     "at": [
+      "beans",
+      1
+     ],
+     "pos": [
+      1.6,
+      -1.2,
+      1.4
+     ],
+     "aim": [
+      -0.3,
+      0.5,
+      1.2
+     ],
+     "lens": 40,
+     "subject": "boy",
+     "framing": "C",
+     "lead": 3,
+     "hold": 0.3,
+     "dof": 0.35
+    }
+   ],
+   "join_out": "push"
+  },
+  {
+   "id": "t_village",
+   "place": "village",
+   "join_in": "push",
+   "join_in_frames": 6,
+   "stations": [
+    {
+     "at": [
+      "villagers",
+      1
+     ],
+     "pos": [
+      -1.2,
+      -2.4,
+      1.4
+     ],
+     "aim": [
+      1.4,
+      4.2,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "sergeant",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "dies",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "boy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9
+    },
+    {
+     "at": [
+      "green",
+      2
+     ],
+     "pos": [
+      -3.0,
+      -3.0,
+      2.5
+     ],
+     "aim": [
+      0.5,
+      4.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "waitress",
+     "framing": "P",
+     "lead": 6,
+     "hold": 0.3,
+     "travel": 0.8,
+     "drift": [
+      0.12,
+      0.08,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t_cottage",
+   "place": "cottage",
+   "join_in": "push",
+   "join_in_frames": 6,
+   "stations": [
+    {
+     "at": [
+      "girl",
+      2
+     ],
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "waitress",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "speak",
+      2
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "interpreter",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "sun",
+      1
+     ],
+     "pos": [
+      3.0,
+      -1.0,
+      1.8
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "travel": 1.0,
+     "dof": 0.35
+    }
+   ]
+  },
+  {
+   "id": "t_green",
+   "place": "greenland",
+   "join_in": "push",
+   "join_in_frames": 4,
+   "stations": [
+    {
+     "at": [
+      "there",
+      1
+     ],
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "waitress",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "bells",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "boy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "step",
+      1
+     ],
+     "pos": [
+      1.8,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      -0.2,
+      1.2,
+      1.1
+     ],
+     "lens": 35,
+     "subject": "interpreter",
+     "framing": "M",
+     "lead": 3,
+     "travel": 1.0,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "ours",
+      1
+     ],
+     "pos": [
+      -3.0,
+      -3.0,
+      2.5
+     ],
+     "aim": [
+      0.5,
+      4.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "waitress",
+     "framing": "P",
+     "lead": 6,
+     "hold": 0.4,
+     "travel": 0.8,
+     "drift": [
+      0.12,
+      0.08,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "who": "boy",
+   "at": 0,
+   "pos": [
+    -0.4,
+    0.35,
+    0
+   ],
+   "place": "field",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": 0,
+   "pos": [
+    1.2,
+    2.2,
+    0
+   ],
+   "place": "field",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": 0,
+   "pos": [
+    2.2,
+    0.2,
+    0
+   ],
+   "place": "field",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "lou",
+   "at": 0,
+   "pos": [
+    -2.0,
+    2.0,
+    0
+   ],
+   "place": "field",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": 0,
+   "pos": [
+    0.9,
+    3.4,
+    0
+   ],
+   "place": "field",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "green",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "harvesters",
+    1
+   ],
+   "pose": "m:inspect/A"
+  },
+  {
+   "who": "boy",
+   "at": [
+    "harvesters",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "boy",
+   "at": [
+    "beans",
+    1
+   ],
+   "pose": "m:inspect/A"
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "beans",
+    1
+   ],
+   "face": "k:think"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "villagers",
+    1,
+    -4
+   ],
+   "pos": [
+    0.0,
+    1.2,
+    0
+   ],
+   "place": "village",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "villagers",
+    1,
+    -4
+   ],
+   "pos": [
+    0.8,
+    1.8,
+    0
+   ],
+   "place": "village",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "boy",
+   "at": [
+    "villagers",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.5,
+    4.5,
+    0
+   ],
+   "place": "village",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "villagers",
+    1,
+    -4
+   ],
+   "pos": [
+    2.0,
+    3.4,
+    0
+   ],
+   "place": "village",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "lou",
+   "at": [
+    "villagers",
+    1,
+    -4
+   ],
+   "pos": [
+    -2.5,
+    1.2,
+    0
+   ],
+   "place": "village",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "villagers",
+    1
+   ],
+   "pose": "m:inspect/A"
+  },
+  {
+   "who": "boy",
+   "at": [
+    "dies",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "dies",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "green",
+    2
+   ],
+   "pose": "m:whisper/A",
+   "face": "k:slyWink"
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "girl",
+    2,
+    -4
+   ],
+   "pos": [
+    1.3,
+    3.5,
+    0
+   ],
+   "place": "cottage",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "girl",
+    2,
+    -4
+   ],
+   "pos": [
+    0.0,
+    1.2,
+    0
+   ],
+   "place": "cottage",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "girl",
+    2,
+    -4
+   ],
+   "pos": [
+    2.0,
+    3.4,
+    0
+   ],
+   "place": "cottage",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "girl",
+    2
+   ],
+   "face": "k:concentrate"
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "speak",
+    2
+   ],
+   "pose": "m:inspect/A"
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "speak",
+    2
+   ],
+   "face": "k:standard"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "sun",
+    1
+   ],
+   "pose": "m:whisper/A",
+   "face": "k:slyWink"
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "sun",
+    1
+   ],
+   "face": "k:think"
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "there",
+    1,
+    -4
+   ],
+   "pos": [
+    2.0,
+    3.4,
+    0
+   ],
+   "place": "greenland",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:skeptical",
+   "move_s": 0.01
+  },
+  {
+   "who": "boy",
+   "at": [
+    "there",
+    1,
+    -4
+   ],
+   "pos": [
+    -2.5,
+    1.2,
+    0
+   ],
+   "place": "greenland",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "there",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.0,
+    4.0,
+    0
+   ],
+   "place": "greenland",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "there",
+    1,
+    -4
+   ],
+   "pos": [
+    3.5,
+    5.5,
+    0
+   ],
+   "place": "greenland",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/C",
+   "face": "k:sleepy",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "there",
+    1
+   ],
+   "pose": "m:inspect/A"
+  },
+  {
+   "who": "boy",
+   "at": [
+    "bells",
+    1
+   ],
+   "pose": "m:inspect/A",
+   "face": "k:surprised"
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "bells",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "step",
+    1
+   ],
+   "pose": "m:walk/A",
+   "face": "k:think"
+  },
+  {
+   "who": "boy",
+   "at": [
+    "step",
+    1
+   ],
+   "pose": "m:walk/A"
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "ours",
+    1
+   ],
+   "face": "k:think"
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "ours",
+    1
+   ],
+   "face": "k:think"
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Two children walk out of a wolf pit in Suffolk — and their skin is green.",
+   "words": [
+    0,
+    15
+   ],
+   "subject": "waitress"
+  },
+  {
+   "text": "Harvesters find them near Woolpit, in the reign of King Stephen.",
+   "words": [
+    16,
+    26
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "The boy and the girl speak no English, no Latin, no language anyone knows.",
+   "words": [
+    27,
+    40
+   ],
+   "subject": "interpreter"
+  },
+  {
+   "text": "They refuse bread, meat, and milk — they eat only raw broad beans.",
+   "words": [
+    41,
+    53
+   ],
+   "subject": "boy"
+  },
+  {
+   "text": "The villagers take them in, baptise them, and teach them English.",
+   "words": [
+    54,
+    64
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "The boy sickens and dies within the year, still green, still silent.",
+   "words": [
+    65,
+    76
+   ],
+   "subject": "boy"
+  },
+  {
+   "text": "The girl survives, her green fades, and at last she learns to speak.",
+   "words": [
+    77,
+    89
+   ],
+   "subject": "interpreter"
+  },
+  {
+   "text": "She says they came from St Martin's Land, where the sun never shines.",
+   "words": [
+    90,
+    102
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "There, she says, everything is green — the fields, the rivers, the light.",
+   "words": [
+    103,
+    115
+   ],
+   "subject": "waitress"
+  },
+  {
+   "text": "One day they follow their father's cattle into a cave — and hear bells.",
+   "words": [
+    116,
+    129
+   ],
+   "subject": "boy"
+  },
+  {
+   "text": "They step toward the sound — and step out of their world into ours.",
+   "words": [
+    130,
+    143
+   ],
+   "subject": "interpreter"
+  }
+ ],
+ "kicks": [
+  {
+   "at": [
+    "bells",
+    1
+   ],
+   "amp": 0.3
+  }
+ ],
+ "fx": [
+  {
+   "at": [
+    "green",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    -0.4,
+    0.35,
+    1.2
+   ]
+  },
+  {
+   "at": [
+    "beans",
+    1
+   ],
+   "kind": "spark",
+   "pos": [
+    1.3,
+    3.5,
+    1.8
+   ]
+  },
+  {
+   "at": [
+    "ours",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    0.5,
+    3.0,
+    1.6
+   ]
+  }
+ ],
+ "moods": [
+  {
+   "at": [
+    "green",
+    1
+   ],
+   "look": "warm_gold"
+  },
+  {
+   "at": [
+    "villagers",
+    1
+   ],
+   "look": "warm_up"
+  },
+  {
+   "at": [
+    "girl",
+    2
+   ],
+   "look": "warm_up"
+  },
+  {
+   "at": [
+    "sun",
+    1
+   ],
+   "look": "cold_blue"
+  },
+  {
+   "at": [
+    "there",
+    1
+   ],
+   "look": "warm_up"
+  },
+  {
+   "at": [
+    "ours",
+    1
+   ],
+   "look": "cold_blue"
+  }
+ ],
+ "camera_standard": "fortress",
+ "camera_life": {
+  "rest_mult": 3.0,
+  "push": 0.0022
+ },
+ "joins": [
+  {
+   "take": "t_village",
+   "kind": "dissolve",
+   "frames": 6,
+   "why": "field to village: taken in"
+  },
+  {
+   "take": "t_cottage",
+   "kind": "dissolve",
+   "frames": 6,
+   "why": "village to cottage: she learns to speak"
+  },
+  {
+   "take": "t_green",
+   "kind": "dissolve",
+   "frames": 4,
+   "why": "cottage to St Martin's Land: the crossing"
+  }
+ ],
+ "tween": {
+  "ones": true,
+  "face_frames": 0,
+  "move_blend": 6
+ },
+ "motion_polish": {
+  "enabled": true,
+  "head_follow": 0.14,
+  "hand_follow": 0.08,
+  "breath": 0.55,
+  "breath_rate": 2.15,
+  "auto_blink": true
+ },
+ "variants": {
+  "enrich": {
+   "post": {
+    "ao": 1.5,
+    "ao_r1": 0.5,
+    "ao_r2": 3.0,
+    "shadow_follow": 55,
+    "env": 0.2
+   },
+   "set_detail": true
+  }
+ }
+}

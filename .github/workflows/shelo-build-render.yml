@@ -1,4 +1,4 @@
-name: Shelo Build+Render — Mary Celeste (from export run)
+name: Shelo Build+Render — Green Children of Woolpit (from export run)
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ on:
 
 env:
   SKILL: .claude/skills/ricks-clips
-  EP: .claude/skills/ricks-clips/episodes/mary-celeste
+  EP: .claude/skills/ricks-clips/episodes/green-children
 
 jobs:
   build:
@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        place: [deck, cabin, sea, shore]
+        place: [field, village, cottage, greenland]
     steps:
       - uses: actions/checkout@v4
 
@@ -53,7 +53,7 @@ jobs:
       - name: Bake film plan (assemble needs out/plan/camera_baked.json in this job)
         working-directory: ${{ env.SKILL }}
         continue-on-error: true
-        run: .venv/bin/python tools/film_plan.py check episodes/mary-celeste/film.json 2>&1 | tail -2
+        run: .venv/bin/python tools/film_plan.py check episodes/green-children/film.json 2>&1 | tail -2
 
       - name: Merge all lock groups (from export run ${{ inputs.export_run_id }})
         uses: actions/download-artifact@v4
@@ -69,15 +69,15 @@ jobs:
         timeout-minutes: 90
         run: |
           export PATH="$PWD/.venv/bin:$PATH"
-          mkdir -p episodes/mary-celeste/out/proto_${{ matrix.place }}/lock
-          for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/mary-celeste/out/lock; do
-            [ -d "$g" ] && cp -a "$g/." episodes/mary-celeste/out/proto_${{ matrix.place }}/lock/
+          mkdir -p episodes/green-children/out/proto_${{ matrix.place }}/lock
+          for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/green-children/out/lock; do
+            [ -d "$g" ] && cp -a "$g/." episodes/green-children/out/proto_${{ matrix.place }}/lock/
           done
-          ls episodes/mary-celeste/out/proto_${{ matrix.place }}/lock/cards | wc -l
+          ls episodes/green-children/out/proto_${{ matrix.place }}/lock/cards | wc -l
           blender -b --factory-startup --python blender/rc/cli.py -- assemble \
-            episodes/mary-celeste/places/${{ matrix.place }}/place.json \
-            episodes/mary-celeste/out/${{ matrix.place }}.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble_${{ matrix.place }}.log"
-          ls -lh episodes/mary-celeste/out/${{ matrix.place }}.blend
+            episodes/green-children/places/${{ matrix.place }}/place.json \
+            episodes/green-children/out/${{ matrix.place }}.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble_${{ matrix.place }}.log"
+          ls -lh episodes/green-children/out/${{ matrix.place }}.blend
 
       - name: Upload place ${{ matrix.place }}
         if: always()
@@ -87,8 +87,8 @@ jobs:
           include-hidden-files: true
           path: |
             assemble_*.log
-            .claude/skills/ricks-clips/episodes/mary-celeste/out/${{ matrix.place }}.blend
-            .claude/skills/ricks-clips/episodes/mary-celeste/out/proto_${{ matrix.place }}/
+            .claude/skills/ricks-clips/episodes/green-children/out/${{ matrix.place }}.blend
+            .claude/skills/ricks-clips/episodes/green-children/out/proto_${{ matrix.place }}/
           if-no-files-found: warn
           retention-days: 7
 
@@ -103,14 +103,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { place: deck,      range: "0-199" }
-          - { place: deck,      range: "200-399" }
-          - { place: deck,      range: "400-478" }
-          - { place: cabin,     range: "479-678" }
-          - { place: cabin,     range: "679-727" }
-          - { place: sea,       range: "728-922" }
-          - { place: shore,     range: "923-1122" }
-          - { place: shore,     range: "1123-1328" }
+          - { place: field,     range: "0-199" }
+          - { place: field,     range: "200-399" }
+          - { place: field,     range: "400-483" }
+          - { place: village,   range: "484-683" }
+          - { place: village,   range: "684-720" }
+          - { place: cottage,   range: "721-920" }
+          - { place: cottage,   range: "921-926" }
+          - { place: greenland, range: "927-1126" }
+          - { place: greenland, range: "1127-1353" }
     steps:
       - uses: actions/checkout@v4
 
@@ -142,12 +143,12 @@ jobs:
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 300
         run: |
-          cp -a "$GITHUB_WORKSPACE/place_dl/.claude/skills/ricks-clips/episodes/mary-celeste/out/." episodes/mary-celeste/out/
-          ls -lh episodes/mary-celeste/out/${{ matrix.place }}.blend
+          cp -a "$GITHUB_WORKSPACE/place_dl/.claude/skills/ricks-clips/episodes/green-children/out/." episodes/green-children/out/
+          ls -lh episodes/green-children/out/${{ matrix.place }}.blend
           time blender -b --python blender/rc/cli.py -- render \
-            episodes/mary-celeste/out/${{ matrix.place }}.blend episodes/mary-celeste/out/frames_${{ matrix.place }} "${{ matrix.range }}" \
+            episodes/green-children/out/${{ matrix.place }}.blend episodes/green-children/out/frames_${{ matrix.place }} "${{ matrix.range }}" \
             --engine CYCLES --res 540x960 --samples 32 2>&1 | tee "$GITHUB_WORKSPACE/render_${{ matrix.place }}_${{ matrix.range }}.log"
-          ls episodes/mary-celeste/out/frames_${{ matrix.place }} | wc -l
+          ls episodes/green-children/out/frames_${{ matrix.place }} | wc -l
 
       - name: Upload frames ${{ matrix.place }} ${{ matrix.range }}
         if: always()
@@ -157,7 +158,7 @@ jobs:
           include-hidden-files: true
           path: |
             render_*.log
-            .claude/skills/ricks-clips/episodes/mary-celeste/out/frames_${{ matrix.place }}/
+            .claude/skills/ricks-clips/episodes/green-children/out/frames_${{ matrix.place }}/
           if-no-files-found: warn
           retention-days: 7
 
@@ -182,7 +183,7 @@ jobs:
       - name: Encode per-place segments + full silent cut
         run: |
           mkdir -p seg
-          for p in deck cabin sea shore; do
+          for p in field village cottage greenland; do
             mkdir -p frames_$p
             find dl -path "*frames-$p-*/frames_$p/f*.png" -exec cp {} frames_$p/ \; 2>/dev/null || true
             n=$(ls frames_$p | wc -l); echo "$p: $n frames"
