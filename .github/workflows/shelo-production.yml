@@ -1,11 +1,11 @@
-name: Shelo Production — Green Children of Woolpit full episode
+name: Shelo Production — The Tunguska Explosion full episode
 
 on:
   workflow_dispatch:
 
 env:
   SKILL: .claude/skills/ricks-clips
-  EP: .claude/skills/ricks-clips/episodes/green-children
+  EP: .claude/skills/ricks-clips/episodes/tunguska
 
 jobs:
   export:
@@ -51,16 +51,16 @@ jobs:
       - name: film_plan check — bakes out/plan (required by export-lock; 1 style FAIL on travel length is accepted)
         working-directory: ${{ env.SKILL }}
         continue-on-error: true
-        run: .venv/bin/python tools/film_plan.py check episodes/green-children/film.json 2>&1 | tee "$GITHUB_WORKSPACE/plan_check_${{ matrix.group }}.log"
+        run: .venv/bin/python tools/film_plan.py check episodes/tunguska/film.json 2>&1 | tee "$GITHUB_WORKSPACE/plan_check_${{ matrix.group }}.log"
 
       - name: export-lock ${{ matrix.group }}
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 300
         run: |
-          node templates/threejs_film/render_gpu.mjs episodes/green-children/film.json --export-lock --cards-only \
+          node templates/threejs_film/render_gpu.mjs episodes/tunguska/film.json --export-lock --cards-only \
             --who ${{ matrix.who }} \
-            --cards-frames 0-1328 --scale 0.25 --software 2>&1 | tee "$GITHUB_WORKSPACE/export_${{ matrix.group }}.log"
-          du -sh episodes/green-children/out/lock; ls episodes/green-children/out/lock/cards
+            --cards-frames 0-1472 --scale 0.25 --software 2>&1 | tee "$GITHUB_WORKSPACE/export_${{ matrix.group }}.log"
+          du -sh episodes/tunguska/out/lock; ls episodes/tunguska/out/lock/cards
 
       - name: Upload lock ${{ matrix.group }}
         if: always()
@@ -71,7 +71,7 @@ jobs:
           path: |
             export_*.log
             plan_check_*.log
-            .claude/skills/ricks-clips/episodes/green-children/out/lock/
+            .claude/skills/ricks-clips/episodes/tunguska/out/lock/
           if-no-files-found: warn
           retention-days: 7
 
@@ -85,7 +85,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        place: [field, village, cottage, greenland]
+        place: [taiga, village, blast, camp]
     steps:
       - uses: actions/checkout@v4
 
@@ -115,7 +115,7 @@ jobs:
       - name: Bake film plan (assemble needs out/plan/camera_baked.json in this job)
         working-directory: ${{ env.SKILL }}
         continue-on-error: true
-        run: .venv/bin/python tools/film_plan.py check episodes/green-children/film.json 2>&1 | tail -2
+        run: .venv/bin/python tools/film_plan.py check episodes/tunguska/film.json 2>&1 | tail -2
 
       - name: Merge all lock groups
         uses: actions/download-artifact@v4
@@ -128,16 +128,16 @@ jobs:
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 90
         run: |
-          mkdir -p episodes/green-children/out/proto_${{ matrix.place }}
-          for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/green-children/out/lock; do
-            [ -d "$g" ] && cp -a "$g/." episodes/green-children/out/proto_${{ matrix.place }}/lock/ 2>/dev/null || true
+          mkdir -p episodes/tunguska/out/proto_${{ matrix.place }}
+          for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/tunguska/out/lock; do
+            [ -d "$g" ] && cp -a "$g/." episodes/tunguska/out/proto_${{ matrix.place }}/lock/ 2>/dev/null || true
           done
           # the loop above copies into lock/ only if it exists; ensure structure
-          ls episodes/green-children/out/proto_${{ matrix.place }}/lock/cards | head -20
+          ls episodes/tunguska/out/proto_${{ matrix.place }}/lock/cards | head -20
           blender -b --factory-startup --python blender/rc/cli.py -- assemble \
-            episodes/green-children/places/${{ matrix.place }}/place.json \
-            episodes/green-children/out/${{ matrix.place }}.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble_${{ matrix.place }}.log"
-          ls -lh episodes/green-children/out/${{ matrix.place }}.blend
+            episodes/tunguska/places/${{ matrix.place }}/place.json \
+            episodes/tunguska/out/${{ matrix.place }}.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble_${{ matrix.place }}.log"
+          ls -lh episodes/tunguska/out/${{ matrix.place }}.blend
 
       - name: Upload place ${{ matrix.place }}
         if: always()
@@ -147,8 +147,8 @@ jobs:
           include-hidden-files: true
           path: |
             assemble_*.log
-            .claude/skills/ricks-clips/episodes/green-children/out/${{ matrix.place }}.blend
-            .claude/skills/ricks-clips/episodes/green-children/out/proto_${{ matrix.place }}/
+            .claude/skills/ricks-clips/episodes/tunguska/out/${{ matrix.place }}.blend
+            .claude/skills/ricks-clips/episodes/tunguska/out/proto_${{ matrix.place }}/
           if-no-files-found: warn
           retention-days: 7
 
@@ -163,15 +163,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { place: field,     range: "0-199" }
-          - { place: field,     range: "200-399" }
-          - { place: field,     range: "400-483" }
-          - { place: village,   range: "484-683" }
-          - { place: village,   range: "684-720" }
-          - { place: cottage,   range: "721-920" }
-          - { place: cottage,   range: "921-926" }
-          - { place: greenland, range: "927-1126" }
-          - { place: greenland, range: "1127-1353" }
+          - { place: taiga,     range: "0-199" }
+          - { place: taiga,     range: "200-399" }
+          - { place: taiga,     range: "400-457" }
+          - { place: village,   range: "458-657" }
+          - { place: village,   range: "658-771" }
+          - { place: blast,     range: "772-971" }
+          - { place: blast,     range: "972-1171" }
+          - { place: blast,     range: "1172-1178" }
+          - { place: camp,      range: "1179-1378" }
+          - { place: camp,      range: "1379-1472" }
     steps:
       - uses: actions/checkout@v4
 
@@ -203,12 +204,12 @@ jobs:
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 300
         run: |
-          cp -a "$GITHUB_WORKSPACE/place_dl/.claude/skills/ricks-clips/episodes/green-children/out/." episodes/green-children/out/
-          ls -lh episodes/green-children/out/${{ matrix.place }}.blend
+          cp -a "$GITHUB_WORKSPACE/place_dl/.claude/skills/ricks-clips/episodes/tunguska/out/." episodes/tunguska/out/
+          ls -lh episodes/tunguska/out/${{ matrix.place }}.blend
           time blender -b --python blender/rc/cli.py -- render \
-            episodes/green-children/out/${{ matrix.place }}.blend episodes/green-children/out/frames_${{ matrix.place }} "${{ matrix.range }}" \
+            episodes/tunguska/out/${{ matrix.place }}.blend episodes/tunguska/out/frames_${{ matrix.place }} "${{ matrix.range }}" \
             --engine CYCLES --res 540x960 --samples 32 2>&1 | tee "$GITHUB_WORKSPACE/render_${{ matrix.place }}_${{ matrix.range }}.log"
-          ls episodes/green-children/out/frames_${{ matrix.place }} | wc -l
+          ls episodes/tunguska/out/frames_${{ matrix.place }} | wc -l
 
       - name: Upload frames ${{ matrix.place }} ${{ matrix.range }}
         if: always()
@@ -218,7 +219,7 @@ jobs:
           include-hidden-files: true
           path: |
             render_*.log
-            .claude/skills/ricks-clips/episodes/green-children/out/frames_${{ matrix.place }}/
+            .claude/skills/ricks-clips/episodes/tunguska/out/frames_${{ matrix.place }}/
           if-no-files-found: warn
           retention-days: 7
 
@@ -243,7 +244,7 @@ jobs:
       - name: Encode per-place segments + full silent cut
         run: |
           mkdir -p seg
-          for p in field village cottage greenland; do
+          for p in taiga village blast camp; do
             mkdir -p frames_$p
             find dl -path "*frames-$p-*/frames_$p/f*.png" -exec cp {} frames_$p/ \; 2>/dev/null || true
             n=$(ls frames_$p | wc -l); echo "$p: $n frames"
