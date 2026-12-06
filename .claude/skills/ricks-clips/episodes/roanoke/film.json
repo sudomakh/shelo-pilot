@@ -1,0 +1,1172 @@
+{
+ "title": "THE LOST COLONY OF ROANOKE",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "end": 1335,
+ "kit3d": true,
+ "words": "voice/words.json",
+ "puppet_pkg": [
+  "cast",
+  "../../templates/vector2d_characters/code"
+ ],
+ "post": {
+  "dof": 0
+ },
+ "camera_idea": {
+  "name": "The word outlives the people",
+  "why": "The film opens on a bright Carolina shore where 115 settlers come ashore — and closes on an empty village where one carved word is all that is left of them.",
+  "signature": "On \"gone\" the camera settles on the empty shore, the fence post standing alone, the word still carved in the wood."
+ },
+ "cast": {
+  "lou": {
+   "puppet": "cast:lou",
+   "height": 1.78,
+   "heads_tall": 2.9
+  },
+  "carrier_tall": {
+   "puppet": "cast:carrier_tall",
+   "height": 1.9,
+   "heads_tall": 3.0
+  },
+  "carrier_stocky": {
+   "puppet": "cast:carrier_stocky",
+   "height": 1.72,
+   "heads_tall": 2.8
+  },
+  "carrier_short": {
+   "puppet": "cast:carrier_short",
+   "height": 1.65,
+   "heads_tall": 2.8
+  },
+  "boy": {
+   "puppet": "cast:boy",
+   "height": 1.2,
+   "heads_tall": 2.3
+  },
+  "farmer": {
+   "puppet": "cast:farmer",
+   "height": 1.7,
+   "heads_tall": 2.9
+  },
+  "sergeant": {
+   "puppet": "cast:sergeant",
+   "height": 1.75,
+   "heads_tall": 2.8
+  },
+  "spy": {
+   "puppet": "cast:spy",
+   "height": 1.82,
+   "heads_tall": 3.0
+  },
+  "interpreter": {
+   "puppet": "cast:interpreter",
+   "height": 1.78,
+   "heads_tall": 2.9
+  },
+  "waitress": {
+   "puppet": "cast:waitress",
+   "height": 1.7,
+   "heads_tall": 2.9
+  }
+ },
+ "places": {
+  "shore": {
+   "set": "ghost",
+   "zone": "field",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "vanish": 41
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "village": {
+   "set": "ghost",
+   "zone": "village",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "sails": 397
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "empty": {
+   "set": "ghost",
+   "zone": "greenland",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "clue": 878
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "search": {
+   "set": "ghost",
+   "zone": "cottage",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "storm": 1060
+   },
+   "post": {
+    "dust": 0.2
+   }
+  }
+ },
+ "props": {
+  "basket": {
+   "pos": [
+    1.3,
+    4.2,
+    0
+   ]
+  },
+  "table": {
+   "pos": [
+    0,
+    2,
+    0
+   ]
+  },
+  "hay": {
+   "pos": [
+    0,
+    4,
+    0
+   ]
+  }
+ },
+ "takes": [
+  {
+   "id": "t_shore",
+   "place": "shore",
+   "stations": [
+    {
+     "at": 0,
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "boy",
+     "framing": "W",
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "leads",
+      1
+     ],
+     "pos": [
+      1.8,
+      -0.6,
+      1.5
+     ],
+     "aim": [
+      -0.3,
+      0.5,
+      1.25
+     ],
+     "lens": 35,
+     "subject": "sergeant",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.3,
+     "travel": 0.8,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "build",
+      1
+     ],
+     "pos": [
+      -2.2,
+      0.8,
+      1.5
+     ],
+     "aim": [
+      1.0,
+      1.8,
+      1.3
+     ],
+     "lens": 35,
+     "subject": "farmer",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9
+    }
+   ],
+   "join_out": "push"
+  },
+  {
+   "id": "t_village",
+   "place": "village",
+   "join_in": "push",
+   "join_in_frames": 6,
+   "stations": [
+    {
+     "at": [
+      "sails",
+      1
+     ],
+     "pos": [
+      -1.2,
+      -2.4,
+      1.4
+     ],
+     "aim": [
+      1.4,
+      4.2,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "sergeant",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "three",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "farmer",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9
+    },
+    {
+     "at": [
+      "returns",
+      1
+     ],
+     "pos": [
+      -3.0,
+      -3.0,
+      2.5
+     ],
+     "aim": [
+      0.5,
+      4.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "waitress",
+     "framing": "P",
+     "lead": 6,
+     "hold": 0.3,
+     "travel": 0.8,
+     "drift": [
+      0.12,
+      0.08,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t_empty",
+   "place": "empty",
+   "join_in": "push",
+   "join_in_frames": 6,
+   "stations": [
+    {
+     "at": [
+      "village",
+      1
+     ],
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "sergeant",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "bodies",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "clue",
+      1
+     ],
+     "pos": [
+      3.0,
+      -1.0,
+      1.8
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "interpreter",
+     "framing": "M",
+     "lead": 3,
+     "travel": 1.0,
+     "dof": 0.35
+    }
+   ]
+  },
+  {
+   "id": "t_search",
+   "place": "search",
+   "join_in": "push",
+   "join_in_frames": 4,
+   "stations": [
+    {
+     "at": [
+      "names",
+      1
+     ],
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "sergeant",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "never",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "centuries",
+      1
+     ],
+     "pos": [
+      -3.0,
+      -3.0,
+      2.5
+     ],
+     "aim": [
+      0.5,
+      4.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "sergeant",
+     "framing": "P",
+     "lead": 6,
+     "hold": 0.4,
+     "travel": 0.8,
+     "drift": [
+      0.12,
+      0.08,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "who": "boy",
+   "at": 0,
+   "pos": [
+    -0.4,
+    0.35,
+    0
+   ],
+   "place": "shore",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": 0,
+   "pos": [
+    1.2,
+    2.2,
+    0
+   ],
+   "place": "shore",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": 0,
+   "pos": [
+    2.2,
+    0.2,
+    0
+   ],
+   "place": "shore",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "lou",
+   "at": 0,
+   "pos": [
+    -2.0,
+    2.0,
+    0
+   ],
+   "place": "shore",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_stocky",
+   "at": 0,
+   "pos": [
+    3.2,
+    4.2,
+    0
+   ],
+   "place": "shore",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "boy",
+   "at": [
+    "vanish",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "leads",
+    1
+   ],
+   "pose": "m:inspect/A"
+  },
+  {
+   "who": "carrier_stocky",
+   "at": [
+    "leads",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "build",
+    1
+   ],
+   "face": "k:think"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "sails",
+    1,
+    -4
+   ],
+   "pos": [
+    0.0,
+    1.2,
+    0
+   ],
+   "place": "village",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "sails",
+    1,
+    -4
+   ],
+   "pos": [
+    0.8,
+    1.8,
+    0
+   ],
+   "place": "village",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "boy",
+   "at": [
+    "sails",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.5,
+    4.5,
+    0
+   ],
+   "place": "village",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "lou",
+   "at": [
+    "sails",
+    1,
+    -4
+   ],
+   "pos": [
+    2.0,
+    3.4,
+    0
+   ],
+   "place": "village",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "sails",
+    1,
+    -4
+   ],
+   "pos": [
+    3.5,
+    5.5,
+    0
+   ],
+   "place": "village",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/C",
+   "face": "k:sleepy",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "sails",
+    1
+   ],
+   "pose": "m:inspect/A"
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "sails",
+    1
+   ],
+   "pose": "m:walk/A"
+  },
+  {
+   "who": "boy",
+   "at": [
+    "three",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "three",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "lou",
+   "at": [
+    "returns",
+    1
+   ],
+   "pose": "m:whisper/A",
+   "face": "k:slyWink"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "village",
+    1,
+    -4
+   ],
+   "pos": [
+    1.3,
+    3.5,
+    0
+   ],
+   "place": "empty",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "village",
+    1,
+    -4
+   ],
+   "pos": [
+    0.0,
+    1.2,
+    0
+   ],
+   "place": "empty",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "village",
+    1,
+    -4
+   ],
+   "pos": [
+    2.0,
+    3.4,
+    0
+   ],
+   "place": "empty",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "lou",
+   "at": [
+    "village",
+    1,
+    -4
+   ],
+   "pos": [
+    -2.5,
+    1.2,
+    0
+   ],
+   "place": "empty",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "village",
+    1,
+    -4
+   ],
+   "pos": [
+    3.2,
+    4.2,
+    0
+   ],
+   "place": "empty",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "village",
+    1
+   ],
+   "face": "k:concentrate"
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "bodies",
+    1
+   ],
+   "pose": "m:inspect/A"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "bodies",
+    1
+   ],
+   "face": "k:standard"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "clue",
+    1
+   ],
+   "pose": "m:whisper/A",
+   "face": "k:slyWink"
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "clue",
+    1
+   ],
+   "face": "k:think"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "names",
+    1,
+    -4
+   ],
+   "pos": [
+    2.0,
+    3.4,
+    0
+   ],
+   "place": "search",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:skeptical",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "names",
+    1,
+    -4
+   ],
+   "pos": [
+    -2.5,
+    1.2,
+    0
+   ],
+   "place": "search",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "names",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.0,
+    4.0,
+    0
+   ],
+   "place": "search",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "names",
+    1,
+    -4
+   ],
+   "pos": [
+    3.5,
+    5.5,
+    0
+   ],
+   "place": "search",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/C",
+   "face": "k:sleepy",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "names",
+    1
+   ],
+   "pose": "m:inspect/A"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "never",
+    1
+   ],
+   "pose": "m:inspect/A",
+   "face": "k:surprised"
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "never",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "centuries",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "centuries",
+    1
+   ],
+   "face": "k:think"
+  }
+ ],
+ "sentences": [
+  {
+   "text": "One hundred and fifteen settlers vanish from an island — and leave behind a single word carved into a fence.",
+   "words": [
+    0,
+    19
+   ],
+   "subject": "boy"
+  },
+  {
+   "text": "In 1587, John White leads their families ashore on Roanoke Island.",
+   "words": [
+    20,
+    30
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "They build houses, plant crops, and call the place home.",
+   "words": [
+    31,
+    40
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "White sails back to England for supplies — and war with Spain traps him there.",
+   "words": [
+    41,
+    55
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "Three years pass before his ship returns, on the eighteenth of August, 1590.",
+   "words": [
+    56,
+    68
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "The village stands empty — the houses taken down, the fences still standing.",
+   "words": [
+    69,
+    81
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "No bodies, no blood, no sign of a fight anywhere.",
+   "words": [
+    82,
+    91
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "One clue survives: CROATOAN, carved deep into a wooden post.",
+   "words": [
+    92,
+    101
+   ],
+   "subject": "interpreter"
+  },
+  {
+   "text": "It names a friendly island nearby — but a storm drives White's ship away.",
+   "words": [
+    102,
+    115
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "He never comes back, and no settler is ever seen again.",
+   "words": [
+    116,
+    126
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "Four centuries later, the word is still there — and the people are still gone.",
+   "words": [
+    127,
+    141
+   ],
+   "subject": "waitress"
+  }
+ ],
+ "kicks": [
+  {
+   "at": [
+    "storm",
+    1
+   ],
+   "amp": 0.3
+  }
+ ],
+ "fx": [
+  {
+   "at": [
+    "vanish",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    -0.4,
+    0.35,
+    1.2
+   ]
+  },
+  {
+   "at": [
+    "storm",
+    1
+   ],
+   "kind": "spark",
+   "pos": [
+    1.3,
+    3.5,
+    1.8
+   ]
+  },
+  {
+   "at": [
+    "gone",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    0.5,
+    3.0,
+    1.6
+   ]
+  }
+ ],
+ "moods": [
+  {
+   "at": [
+    "vanish",
+    1
+   ],
+   "look": "warm_gold"
+  },
+  {
+   "at": [
+    "sails",
+    1
+   ],
+   "look": "warm_up"
+  },
+  {
+   "at": [
+    "clue",
+    1
+   ],
+   "look": "warm_up"
+  },
+  {
+   "at": [
+    "storm",
+    1
+   ],
+   "look": "cold_blue"
+  },
+  {
+   "at": [
+    "gone",
+    1
+   ],
+   "look": "cold_blue"
+  }
+ ],
+ "camera_standard": "fortress",
+ "camera_life": {
+  "rest_mult": 3.0,
+  "push": 0.0022
+ },
+ "joins": [
+  {
+   "take": "t_village",
+   "kind": "dissolve",
+   "frames": 6,
+   "why": "shore to colony: White sails away"
+  },
+  {
+   "take": "t_empty",
+   "kind": "dissolve",
+   "frames": 6,
+   "why": "colony to empty village: three years later"
+  },
+  {
+   "take": "t_search",
+   "kind": "dissolve",
+   "frames": 4,
+   "why": "empty village to the storm search: the clue names an island"
+  }
+ ],
+ "tween": {
+  "ones": true,
+  "face_frames": 0,
+  "move_blend": 6
+ },
+ "motion_polish": {
+  "enabled": true,
+  "head_follow": 0.14,
+  "hand_follow": 0.08,
+  "breath": 0.55,
+  "breath_rate": 2.15,
+  "auto_blink": true
+ },
+ "variants": {
+  "enrich": {
+   "post": {
+    "ao": 1.5,
+    "ao_r1": 0.5,
+    "ao_r2": 3.0,
+    "shadow_follow": 55,
+    "env": 0.2
+   },
+   "set_detail": true
+  }
+ }
+}
