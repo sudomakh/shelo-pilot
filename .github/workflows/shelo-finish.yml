@@ -1,4 +1,4 @@
-name: Shelo Finish — The Lost Colony of Roanoke segments (from render run)
+name: Shelo Finish — The Max Headroom Broadcast Hijack (1987) segments (from render run)
 
 on:
   workflow_dispatch:
@@ -31,7 +31,7 @@ jobs:
       - name: Encode per-place segments
         run: |
           mkdir -p seg
-          for p in shore village empty search; do
+          for p in livingroom studio rooftop control; do
             mkdir -p frames_$p
             find dl -path "*frames-$p-*/frames_$p/f*.png" -exec cp {} frames_$p/ \; 2>/dev/null || true
             n=$(ls frames_$p | wc -l); echo "$p: $n frames"

@@ -1,11 +1,11 @@
-name: Shelo Production — The Lost Colony of Roanoke full episode
+name: Shelo Production — The Max Headroom Broadcast Hijack (1987) full episode
 
 on:
   workflow_dispatch:
 
 env:
   SKILL: .claude/skills/ricks-clips
-  EP: .claude/skills/ricks-clips/episodes/roanoke
+  EP: .claude/skills/ricks-clips/episodes/maxheadroom
 
 jobs:
   export:
@@ -51,16 +51,16 @@ jobs:
       - name: film_plan check — bakes out/plan (required by export-lock; 1 style FAIL on travel length is accepted)
         working-directory: ${{ env.SKILL }}
         continue-on-error: true
-        run: .venv/bin/python tools/film_plan.py check episodes/roanoke/film.json 2>&1 | tee "$GITHUB_WORKSPACE/plan_check_${{ matrix.group }}.log"
+        run: .venv/bin/python tools/film_plan.py check episodes/maxheadroom/film.json 2>&1 | tee "$GITHUB_WORKSPACE/plan_check_${{ matrix.group }}.log"
 
       - name: export-lock ${{ matrix.group }}
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 300
         run: |
-          node templates/threejs_film/render_gpu.mjs episodes/roanoke/film.json --export-lock --cards-only \
+          node templates/threejs_film/render_gpu.mjs episodes/maxheadroom/film.json --export-lock --cards-only \
             --who ${{ matrix.who }} \
-            --cards-frames 0-1334 --scale 0.25 --software 2>&1 | tee "$GITHUB_WORKSPACE/export_${{ matrix.group }}.log"
-          du -sh episodes/roanoke/out/lock; ls episodes/roanoke/out/lock/cards
+            --cards-frames 0-1428 --scale 0.25 --software 2>&1 | tee "$GITHUB_WORKSPACE/export_${{ matrix.group }}.log"
+          du -sh episodes/maxheadroom/out/lock; ls episodes/maxheadroom/out/lock/cards
 
       - name: Upload lock ${{ matrix.group }}
         if: always()
@@ -71,7 +71,7 @@ jobs:
           path: |
             export_*.log
             plan_check_*.log
-            .claude/skills/ricks-clips/episodes/roanoke/out/lock/
+            .claude/skills/ricks-clips/episodes/maxheadroom/out/lock/
           if-no-files-found: warn
           retention-days: 7
 
@@ -85,7 +85,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        place: [shore, village, empty, search]
+        place: [livingroom, studio, rooftop, control]
     steps:
       - uses: actions/checkout@v4
 
@@ -115,7 +115,7 @@ jobs:
       - name: Bake film plan (assemble needs out/plan/camera_baked.json in this job)
         working-directory: ${{ env.SKILL }}
         continue-on-error: true
-        run: .venv/bin/python tools/film_plan.py check episodes/roanoke/film.json 2>&1 | tail -2
+        run: .venv/bin/python tools/film_plan.py check episodes/maxheadroom/film.json 2>&1 | tail -2
 
       - name: Merge all lock groups
         uses: actions/download-artifact@v4
@@ -128,16 +128,16 @@ jobs:
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 90
         run: |
-          mkdir -p episodes/roanoke/out/proto_${{ matrix.place }}
-          for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/roanoke/out/lock; do
-            [ -d "$g" ] && cp -a "$g/." episodes/roanoke/out/proto_${{ matrix.place }}/lock/ 2>/dev/null || true
+          mkdir -p episodes/maxheadroom/out/proto_${{ matrix.place }}
+          for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/maxheadroom/out/lock; do
+            [ -d "$g" ] && cp -a "$g/." episodes/maxheadroom/out/proto_${{ matrix.place }}/lock/ 2>/dev/null || true
           done
           # the loop above copies into lock/ only if it exists; ensure structure
-          ls episodes/roanoke/out/proto_${{ matrix.place }}/lock/cards | head -20
+          ls episodes/maxheadroom/out/proto_${{ matrix.place }}/lock/cards | head -20
           blender -b --factory-startup --python blender/rc/cli.py -- assemble \
-            episodes/roanoke/places/${{ matrix.place }}/place.json \
-            episodes/roanoke/out/${{ matrix.place }}.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble_${{ matrix.place }}.log"
-          ls -lh episodes/roanoke/out/${{ matrix.place }}.blend
+            episodes/maxheadroom/places/${{ matrix.place }}/place.json \
+            episodes/maxheadroom/out/${{ matrix.place }}.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble_${{ matrix.place }}.log"
+          ls -lh episodes/maxheadroom/out/${{ matrix.place }}.blend
 
       - name: Upload place ${{ matrix.place }}
         if: always()
@@ -147,8 +147,8 @@ jobs:
           include-hidden-files: true
           path: |
             assemble_*.log
-            .claude/skills/ricks-clips/episodes/roanoke/out/${{ matrix.place }}.blend
-            .claude/skills/ricks-clips/episodes/roanoke/out/proto_${{ matrix.place }}/
+            .claude/skills/ricks-clips/episodes/maxheadroom/out/${{ matrix.place }}.blend
+            .claude/skills/ricks-clips/episodes/maxheadroom/out/proto_${{ matrix.place }}/
           if-no-files-found: warn
           retention-days: 7
 
@@ -163,14 +163,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { place: shore,    range: "0-199" }
-          - { place: shore,    range: "200-387" }
-          - { place: village,  range: "388-587" }
-          - { place: village,  range: "588-652" }
-          - { place: empty,    range: "653-852" }
-          - { place: empty,    range: "853-992" }
-          - { place: search,   range: "993-1192" }
-          - { place: search,   range: "1193-1334" }
+          - { place: livingroom, range: "0-204" }
+          - { place: livingroom, range: "205-409" }
+          - { place: studio,   range: "410-592" }
+          - { place: studio,   range: "593-775" }
+          - { place: rooftop,  range: "776-970" }
+          - { place: rooftop,  range: "971-1165" }
+          - { place: control,  range: "1166-1297" }
+          - { place: control,  range: "1298-1428" }
     steps:
       - uses: actions/checkout@v4
 
@@ -202,12 +202,12 @@ jobs:
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 300
         run: |
-          cp -a "$GITHUB_WORKSPACE/place_dl/.claude/skills/ricks-clips/episodes/roanoke/out/." episodes/roanoke/out/
-          ls -lh episodes/roanoke/out/${{ matrix.place }}.blend
+          cp -a "$GITHUB_WORKSPACE/place_dl/.claude/skills/ricks-clips/episodes/maxheadroom/out/." episodes/maxheadroom/out/
+          ls -lh episodes/maxheadroom/out/${{ matrix.place }}.blend
           time blender -b --python blender/rc/cli.py -- render \
-            episodes/roanoke/out/${{ matrix.place }}.blend episodes/roanoke/out/frames_${{ matrix.place }} "${{ matrix.range }}" \
+            episodes/maxheadroom/out/${{ matrix.place }}.blend episodes/maxheadroom/out/frames_${{ matrix.place }} "${{ matrix.range }}" \
             --engine CYCLES --res 540x960 --samples 32 2>&1 | tee "$GITHUB_WORKSPACE/render_${{ matrix.place }}_${{ matrix.range }}.log"
-          ls episodes/roanoke/out/frames_${{ matrix.place }} | wc -l
+          ls episodes/maxheadroom/out/frames_${{ matrix.place }} | wc -l
 
       - name: Upload frames ${{ matrix.place }} ${{ matrix.range }}
         if: always()
@@ -217,7 +217,7 @@ jobs:
           include-hidden-files: true
           path: |
             render_*.log
-            .claude/skills/ricks-clips/episodes/roanoke/out/frames_${{ matrix.place }}/
+            .claude/skills/ricks-clips/episodes/maxheadroom/out/frames_${{ matrix.place }}/
           if-no-files-found: warn
           retention-days: 7
 
@@ -242,7 +242,7 @@ jobs:
       - name: Encode per-place segments + full silent cut
         run: |
           mkdir -p seg
-          for p in shore village empty search; do
+          for p in livingroom studio rooftop control; do
             mkdir -p frames_$p
             find dl -path "*frames-$p-*/frames_$p/f*.png" -exec cp {} frames_$p/ \; 2>/dev/null || true
             n=$(ls frames_$p | wc -l); echo "$p: $n frames"
@@ -253,7 +253,7 @@ jobs:
             fi
           done
           ls -lh seg/
-          ffprobe -v error -show_entries format=duration -of csv=p=0 seg/slope.mp4 || true
+          ffprobe -v error -show_entries format=duration -of csv=p=0 seg/livingroom.mp4 || true
 
       - name: Upload segments
         if: always()
