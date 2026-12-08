@@ -1,0 +1,1264 @@
+{
+ "title": "TARRARE — THE MAN WHO COULD NEVER STOP EATING",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "end": 1454,
+ "kit3d": true,
+ "words": "voice/words.json",
+ "puppet_pkg": [
+  "cast",
+  "../../templates/vector2d_characters/code"
+ ],
+ "post": {
+  "dof": 0
+ },
+ "camera_idea": {
+  "name": "The stomach the army could not feed",
+  "why": "The film opens on a man swallowing a secret in Paris — and closes on the same hunger still unsatisfied in Versailles, the empire having given up on him.",
+  "signature": "On \"swallows the message\" the camera holds on Tarrare as the general hands him the wooden box."
+ },
+ "cast": {
+  "lou": {
+   "puppet": "cast:lou",
+   "height": 1.78,
+   "heads_tall": 2.9
+  },
+  "carrier_tall": {
+   "puppet": "cast:carrier_tall",
+   "height": 1.9,
+   "heads_tall": 3.0
+  },
+  "carrier_stocky": {
+   "puppet": "cast:carrier_stocky",
+   "height": 1.72,
+   "heads_tall": 2.8
+  },
+  "carrier_short": {
+   "puppet": "cast:carrier_short",
+   "height": 1.65,
+   "heads_tall": 2.8
+  },
+  "boy": {
+   "puppet": "cast:boy",
+   "height": 1.2,
+   "heads_tall": 2.3
+  },
+  "farmer": {
+   "puppet": "cast:farmer",
+   "height": 1.7,
+   "heads_tall": 2.9
+  },
+  "sergeant": {
+   "puppet": "cast:sergeant",
+   "height": 1.75,
+   "heads_tall": 2.8
+  },
+  "spy": {
+   "puppet": "cast:spy",
+   "height": 1.82,
+   "heads_tall": 3.0
+  },
+  "interpreter": {
+   "puppet": "cast:interpreter",
+   "height": 1.78,
+   "heads_tall": 2.9
+  },
+  "waitress": {
+   "puppet": "cast:waitress",
+   "height": 1.7,
+   "heads_tall": 2.9
+  }
+ },
+ "places": {
+  "paris": {
+   "set": "ghost",
+   "zone": "field",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "box": 30
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "hospital": {
+   "set": "ghost",
+   "zone": "village",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "fifteen": 715
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "camp": {
+   "set": "ghost",
+   "zone": "greenland",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "message": 1004
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "prison": {
+   "set": "ghost",
+   "zone": "cottage",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "execution": 1202
+   },
+   "post": {
+    "dust": 0.2
+   }
+  }
+ },
+ "props": {
+  "basket": {
+   "pos": [
+    1.3,
+    4.2,
+    0
+   ]
+  },
+  "table": {
+   "pos": [
+    0,
+    2,
+    0
+   ]
+  },
+  "hay": {
+   "pos": [
+    0,
+    4,
+    0
+   ]
+  }
+ },
+ "takes": [
+  {
+   "id": "t_paris",
+   "place": "paris",
+   "stations": [
+    {
+     "at": 0,
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "spy",
+     "framing": "W",
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "swallows",
+      1
+     ],
+     "pos": [
+      1.8,
+      -0.6,
+      1.5
+     ],
+     "aim": [
+      -0.3,
+      0.5,
+      1.25
+     ],
+     "lens": 35,
+     "subject": "waitress",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.3,
+     "travel": 0.8,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "parents",
+      1
+     ],
+     "pos": [
+      -2.2,
+      0.8,
+      1.5
+     ],
+     "aim": [
+      1.0,
+      1.8,
+      1.3
+     ],
+     "lens": 35,
+     "subject": "farmer",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9
+    }
+   ],
+   "join_out": "push"
+  },
+  {
+   "id": "t_hospital",
+   "place": "hospital",
+   "join_in": "push",
+   "join_in_frames": 6,
+   "stations": [
+    {
+     "at": [
+      "army",
+      1
+     ],
+     "pos": [
+      -1.2,
+      -2.4,
+      1.4
+     ],
+     "aim": [
+      1.4,
+      4.2,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "sergeant",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "hospital",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9
+    },
+    {
+     "at": [
+      "cat",
+      1
+     ],
+     "pos": [
+      -3.0,
+      -3.0,
+      2.5
+     ],
+     "aim": [
+      0.5,
+      4.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "spy",
+     "framing": "P",
+     "lead": 6,
+     "hold": 0.3,
+     "travel": 0.8,
+     "drift": [
+      0.12,
+      0.08,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t_camp",
+   "place": "camp",
+   "join_in": "push",
+   "join_in_frames": 6,
+   "stations": [
+    {
+     "at": [
+      "general",
+      1
+     ],
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "sergeant",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "message",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "crosses",
+      1
+     ],
+     "pos": [
+      3.0,
+      -1.0,
+      1.8
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "travel": 1.0,
+     "dof": 0.35
+    }
+   ]
+  },
+  {
+   "id": "t_prison",
+   "place": "prison",
+   "join_in": "push",
+   "join_in_frames": 4,
+   "stations": [
+    {
+     "at": [
+      "prussians",
+      1
+     ],
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "carrier_tall",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "execution",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "dies",
+      1
+     ],
+     "pos": [
+      -3.0,
+      -3.0,
+      2.5
+     ],
+     "aim": [
+      0.5,
+      4.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "sergeant",
+     "framing": "P",
+     "lead": 6,
+     "hold": 0.4,
+     "travel": 0.8,
+     "drift": [
+      0.12,
+      0.08,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "who": "spy",
+   "at": 0,
+   "pos": [
+    -0.4,
+    0.35,
+    0
+   ],
+   "place": "paris",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": 0,
+   "pos": [
+    1.2,
+    2.2,
+    0
+   ],
+   "place": "paris",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": 0,
+   "pos": [
+    2.2,
+    0.2,
+    0
+   ],
+   "place": "paris",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "boy",
+   "at": 0,
+   "pos": [
+    -2.0,
+    2.0,
+    0
+   ],
+   "place": "paris",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "lou",
+   "at": 0,
+   "pos": [
+    3.2,
+    4.2,
+    0
+   ],
+   "place": "paris",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "box",
+    1
+   ],
+   "face": "k:concentrate"
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "paris",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "stones",
+    1
+   ],
+   "pose": "m:inspect/A"
+  },
+  {
+   "who": "boy",
+   "at": [
+    "bullock",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "lou",
+   "at": [
+    "parents",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "army",
+    1,
+    -4
+   ],
+   "pos": [
+    0.0,
+    1.2,
+    0
+   ],
+   "place": "hospital",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "army",
+    1,
+    -4
+   ],
+   "pos": [
+    0.8,
+    1.8,
+    0
+   ],
+   "place": "hospital",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "army",
+    1,
+    -4
+   ],
+   "pos": [
+    3.5,
+    5.5,
+    0
+   ],
+   "place": "hospital",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/C",
+   "face": "k:sleepy",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "army",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.5,
+    4.5,
+    0
+   ],
+   "place": "hospital",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "army",
+    1,
+    -4
+   ],
+   "pos": [
+    2.0,
+    3.4,
+    0
+   ],
+   "place": "hospital",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "fifteen",
+    1
+   ],
+   "pose": "m:inspect/A"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "cat",
+    1
+   ],
+   "pose": "m:inspect/A"
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "eel",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "hospital",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "general",
+    1,
+    -4
+   ],
+   "pos": [
+    0.8,
+    1.8,
+    0
+   ],
+   "place": "camp",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "general",
+    1,
+    -4
+   ],
+   "pos": [
+    0.0,
+    1.2,
+    0
+   ],
+   "place": "camp",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "general",
+    1,
+    -4
+   ],
+   "pos": [
+    2.0,
+    3.4,
+    0
+   ],
+   "place": "camp",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_stocky",
+   "at": [
+    "general",
+    1,
+    -4
+   ],
+   "pos": [
+    3.5,
+    5.5,
+    0
+   ],
+   "place": "camp",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/C",
+   "face": "k:sleepy",
+   "move_s": 0.01
+  },
+  {
+   "who": "lou",
+   "at": [
+    "general",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.5,
+    4.5,
+    0
+   ],
+   "place": "camp",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "general",
+    1
+   ],
+   "pose": "m:inspect/A"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "message",
+    1
+   ],
+   "pose": "m:whisper/A",
+   "face": "k:slyWink"
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "crosses",
+    1
+   ],
+   "pose": "m:walk/A"
+  },
+  {
+   "who": "lou",
+   "at": [
+    "german",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "prussians",
+    1,
+    -4
+   ],
+   "pos": [
+    2.0,
+    3.4,
+    0
+   ],
+   "place": "prison",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:skeptical",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_stocky",
+   "at": [
+    "prussians",
+    1,
+    -4
+   ],
+   "pos": [
+    3.5,
+    5.5,
+    0
+   ],
+   "place": "prison",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/C",
+   "face": "k:sleepy",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "prussians",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.5,
+    4.5,
+    0
+   ],
+   "place": "prison",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "prussians",
+    1,
+    -4
+   ],
+   "pos": [
+    0.0,
+    1.2,
+    0
+   ],
+   "place": "prison",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "prussians",
+    1,
+    -4
+   ],
+   "pos": [
+    0.8,
+    1.8,
+    0
+   ],
+   "place": "prison",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "boy",
+   "at": [
+    "prussians",
+    1,
+    -4
+   ],
+   "pos": [
+    -2.5,
+    1.2,
+    0
+   ],
+   "place": "prison",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "prussians",
+    1
+   ],
+   "pose": "m:inspect/A"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "execution",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "carrier_stocky",
+   "at": [
+    "back",
+    1
+   ],
+   "pose": "m:walk/A"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "dies",
+    1
+   ],
+   "face": "k:think"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "hungry",
+    1
+   ],
+   "face": "k:concentrate"
+  }
+ ],
+ "sentences": [
+  {
+   "text": "A man swallows a wooden box with a secret inside — then walks into enemy lines.",
+   "words": [
+    0,
+    15
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "It is the seventeen nineties — France at war, and Tarrare is starving.",
+   "words": [
+    16,
+    28
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "He eats a quarter of a bullock a day — his own weight.",
+   "words": [
+    29,
+    41
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "His parents throw him out.",
+   "words": [
+    42,
+    46
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "Paris pays to watch him swallow stones and eels.",
+   "words": [
+    47,
+    55
+   ],
+   "subject": "waitress"
+  },
+  {
+   "text": "The army signs him up.",
+   "words": [
+    56,
+    60
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "The rations never touch it — he eats from the gutters.",
+   "words": [
+    61,
+    71
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "At the hospital he gets four rations — then a meal meant for fifteen men.",
+   "words": [
+    72,
+    86
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "He eats a live cat.",
+   "words": [
+    87,
+    91
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "A snake.",
+   "words": [
+    92,
+    93
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "A puppy.",
+   "words": [
+    94,
+    95
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "He swallows an eel whole.",
+   "words": [
+    96,
+    100
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "A general gets an idea — a courier no enemy can search.",
+   "words": [
+    101,
+    112
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "Tarrare swallows the message.",
+   "words": [
+    113,
+    116
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "He crosses into Prussia.",
+   "words": [
+    117,
+    120
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "He cannot speak a word of German.",
+   "words": [
+    121,
+    127
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "The Prussians beat him, stage a fake execution — then send him back, empty.",
+   "words": [
+    128,
+    141
+   ],
+   "subject": "carrier_tall"
+  },
+  {
+   "text": "The army gives up.",
+   "words": [
+    142,
+    145
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "Four years later he dies in Versailles, twenty-six — still hungry.",
+   "words": [
+    146,
+    156
+   ],
+   "subject": "spy"
+  }
+ ],
+ "kicks": [
+  {
+   "at": [
+    "swallows",
+    1
+   ],
+   "amp": 0.3
+  }
+ ],
+ "fx": [
+  {
+   "at": [
+    "box",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    -0.4,
+    0.35,
+    1.2
+   ]
+  },
+  {
+   "at": [
+    "cat",
+    1
+   ],
+   "kind": "spark",
+   "pos": [
+    0.0,
+    1.2,
+    1.8
+   ]
+  },
+  {
+   "at": [
+    "hungry",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    0.5,
+    3.0,
+    1.6
+   ]
+  }
+ ],
+ "moods": [
+  {
+   "at": [
+    "box",
+    1
+   ],
+   "look": "warm_gold"
+  },
+  {
+   "at": [
+    "general",
+    1
+   ],
+   "look": "warm_up"
+  },
+  {
+   "at": [
+    "cat",
+    1
+   ],
+   "look": "warm_up"
+  },
+  {
+   "at": [
+    "execution",
+    1
+   ],
+   "look": "cold_blue"
+  },
+  {
+   "at": [
+    "prussians",
+    1
+   ],
+   "look": "cold_blue"
+  }
+ ],
+ "camera_standard": "fortress",
+ "camera_life": {
+  "rest_mult": 3.0,
+  "push": 0.0022
+ },
+ "joins": [
+  {
+   "take": "t_hospital",
+   "kind": "dissolve",
+   "frames": 6,
+   "why": "paris to hospital: the army cannot feed him"
+  },
+  {
+   "take": "t_camp",
+   "kind": "dissolve",
+   "frames": 6,
+   "why": "hospital to camp: the general gets an idea"
+  },
+  {
+   "take": "t_prison",
+   "kind": "dissolve",
+   "frames": 4,
+   "why": "camp to prison: caught by the Prussians"
+  }
+ ],
+ "tween": {
+  "ones": true,
+  "face_frames": 0,
+  "move_blend": 6
+ },
+ "motion_polish": {
+  "enabled": true,
+  "head_follow": 0.14,
+  "hand_follow": 0.08,
+  "breath": 0.55,
+  "breath_rate": 2.15,
+  "auto_blink": true
+ },
+ "variants": {
+  "enrich": {
+   "post": {
+    "ao": 1.5,
+    "ao_r1": 0.5,
+    "ao_r2": 3.0,
+    "shadow_follow": 55,
+    "env": 0.2
+   },
+   "set_detail": true
+  }
+ }
+}
