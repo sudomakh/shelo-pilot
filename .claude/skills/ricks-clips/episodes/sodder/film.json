@@ -1,0 +1,1232 @@
+{
+ "title": "THE SODDER CHILDREN — FIVE FACES ON A BILLBOARD",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "end": 1438,
+ "kit3d": true,
+ "words": "voice/words.json",
+ "puppet_pkg": [
+  "cast",
+  "../../templates/vector2d_characters/code"
+ ],
+ "post": {
+  "dof": 0
+ },
+ "camera_idea": {
+  "name": "Five faces on a billboard",
+  "why": "The film opens on a house burning on Christmas Eve with five children upstairs — and closes on a photograph of a grown man labelled Louis, twenty-two years later.",
+  "signature": "On \"a photo arrives\" the camera holds on Jennie as the grown Louis steps into frame."
+ },
+ "cast": {
+  "lou": {
+   "puppet": "cast:lou",
+   "height": 1.78,
+   "heads_tall": 2.9
+  },
+  "carrier_tall": {
+   "puppet": "cast:carrier_tall",
+   "height": 1.9,
+   "heads_tall": 3.0
+  },
+  "carrier_stocky": {
+   "puppet": "cast:carrier_stocky",
+   "height": 1.72,
+   "heads_tall": 2.8
+  },
+  "carrier_short": {
+   "puppet": "cast:carrier_short",
+   "height": 1.65,
+   "heads_tall": 2.8
+  },
+  "boy": {
+   "puppet": "cast:boy",
+   "height": 1.2,
+   "heads_tall": 2.3
+  },
+  "farmer": {
+   "puppet": "cast:farmer",
+   "height": 1.7,
+   "heads_tall": 2.9
+  },
+  "sergeant": {
+   "puppet": "cast:sergeant",
+   "height": 1.75,
+   "heads_tall": 2.8
+  },
+  "spy": {
+   "puppet": "cast:spy",
+   "height": 1.82,
+   "heads_tall": 3.0
+  },
+  "interpreter": {
+   "puppet": "cast:interpreter",
+   "height": 1.78,
+   "heads_tall": 2.9
+  },
+  "waitress": {
+   "puppet": "cast:waitress",
+   "height": 1.7,
+   "heads_tall": 2.9
+  },
+  "grandchild": {
+   "puppet": "cast:grandchild",
+   "height": 1.15,
+   "heads_tall": 2.3
+  },
+  "old_lou": {
+   "puppet": "cast:old_lou",
+   "height": 1.68,
+   "heads_tall": 2.8
+  }
+ },
+ "places": {
+  "house": {
+   "set": "ghost",
+   "zone": "field",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "burns": 13
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "yard": {
+   "set": "ghost",
+   "zone": "village",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "ladder": 584
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "ashes": {
+   "set": "ghost",
+   "zone": "greenland",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "bones": 788
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "billboard": {
+   "set": "ghost",
+   "zone": "cottage",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "photo": 1332
+   },
+   "post": {
+    "dust": 0.2
+   }
+  }
+ },
+ "props": {
+  "basket": {
+   "pos": [
+    1.3,
+    4.2,
+    0
+   ]
+  },
+  "table": {
+   "pos": [
+    0,
+    2,
+    0
+   ]
+  },
+  "hay": {
+   "pos": [
+    0,
+    4,
+    0
+   ]
+  }
+ },
+ "takes": [
+  {
+   "id": "t_house",
+   "place": "house",
+   "stations": [
+    {
+     "at": 0,
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "farmer",
+     "framing": "W",
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "ashes",
+      1
+     ],
+     "pos": [
+      1.8,
+      -0.6,
+      1.5
+     ],
+     "aim": [
+      -0.3,
+      0.5,
+      1.25
+     ],
+     "lens": 35,
+     "subject": "waitress",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.3,
+     "travel": 0.8,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "smoke",
+      1
+     ],
+     "pos": [
+      -2.2,
+      0.8,
+      1.5
+     ],
+     "aim": [
+      1.0,
+      1.8,
+      1.3
+     ],
+     "lens": 35,
+     "subject": "waitress",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9
+    }
+   ],
+   "join_out": "push"
+  },
+  {
+   "id": "t_yard",
+   "place": "yard",
+   "join_in": "push",
+   "join_in_frames": 6,
+   "stations": [
+    {
+     "at": [
+      "escape",
+      1
+     ],
+     "pos": [
+      -1.2,
+      -2.4,
+      1.4
+     ],
+     "aim": [
+      1.4,
+      4.2,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "farmer",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "ladder",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "farmer",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9
+    },
+    {
+     "at": [
+      "cut",
+      1
+     ],
+     "pos": [
+      -3.0,
+      -3.0,
+      2.5
+     ],
+     "aim": [
+      0.5,
+      4.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "waitress",
+     "framing": "P",
+     "lead": 6,
+     "hold": 0.3,
+     "travel": 0.8,
+     "drift": [
+      0.12,
+      0.08,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t_ashes",
+   "place": "ashes",
+   "join_in": "push",
+   "join_in_frames": 6,
+   "stations": [
+    {
+     "at": [
+      "firefighters",
+      1
+     ],
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "sergeant",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "wiring",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "interpreter",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "vertebrae",
+      1
+     ],
+     "pos": [
+      3.0,
+      -1.0,
+      1.8
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "lou",
+     "framing": "M",
+     "lead": 3,
+     "travel": 1.0,
+     "dof": 0.35
+    }
+   ]
+  },
+  {
+   "id": "t_billboard",
+   "place": "billboard",
+   "join_in": "push",
+   "join_in_frames": 4,
+   "stations": [
+    {
+     "at": [
+      "billboard",
+      1
+     ],
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "old_lou",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "photo",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "waitress",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "louis",
+      1
+     ],
+     "pos": [
+      -3.0,
+      -3.0,
+      2.5
+     ],
+     "aim": [
+      0.5,
+      4.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "spy",
+     "framing": "P",
+     "lead": 6,
+     "hold": 0.4,
+     "travel": 0.8,
+     "drift": [
+      0.12,
+      0.08,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "who": "farmer",
+   "at": 0,
+   "pos": [
+    -0.4,
+    0.35,
+    0
+   ],
+   "place": "house",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": 0,
+   "pos": [
+    2.2,
+    0.2,
+    0
+   ],
+   "place": "house",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "boy",
+   "at": 0,
+   "pos": [
+    -2.0,
+    2.0,
+    0
+   ],
+   "place": "house",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "grandchild",
+   "at": 0,
+   "pos": [
+    1.2,
+    2.2,
+    0
+   ],
+   "place": "house",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "lou",
+   "at": 0,
+   "pos": [
+    3.2,
+    4.2,
+    0
+   ],
+   "place": "house",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "burns",
+    1
+   ],
+   "face": "k:concentrate"
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "ashes",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "boy",
+   "at": [
+    "home",
+    1
+   ],
+   "face": "k:standard"
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "smoke",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "staircase",
+    1
+   ],
+   "pose": "m:inspect/A"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "escape",
+    1,
+    -4
+   ],
+   "pos": [
+    0.0,
+    1.2,
+    0
+   ],
+   "place": "yard",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "escape",
+    1,
+    -4
+   ],
+   "pos": [
+    0.8,
+    1.8,
+    0
+   ],
+   "place": "yard",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:shocked",
+   "move_s": 0.01
+  },
+  {
+   "who": "boy",
+   "at": [
+    "escape",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.5,
+    4.5,
+    0
+   ],
+   "place": "yard",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "grandchild",
+   "at": [
+    "escape",
+    1,
+    -4
+   ],
+   "pos": [
+    2.0,
+    3.4,
+    0
+   ],
+   "place": "yard",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "escape",
+    1,
+    -4
+   ],
+   "pos": [
+    3.5,
+    5.5,
+    0
+   ],
+   "place": "yard",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/C",
+   "face": "k:sleepy",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "never",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "ladder",
+    1
+   ],
+   "pose": "m:inspect/A"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "trucks",
+    1
+   ],
+   "pose": "m:walk/A"
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "cut",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "firefighters",
+    1,
+    -4
+   ],
+   "pos": [
+    0.8,
+    1.8,
+    0
+   ],
+   "place": "ashes",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "firefighters",
+    1,
+    -4
+   ],
+   "pos": [
+    0.0,
+    1.2,
+    0
+   ],
+   "place": "ashes",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "firefighters",
+    1,
+    -4
+   ],
+   "pos": [
+    2.0,
+    3.4,
+    0
+   ],
+   "place": "ashes",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "firefighters",
+    1,
+    -4
+   ],
+   "pos": [
+    3.5,
+    5.5,
+    0
+   ],
+   "place": "ashes",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/C",
+   "face": "k:slyWink",
+   "move_s": 0.01
+  },
+  {
+   "who": "lou",
+   "at": [
+    "firefighters",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.5,
+    4.5,
+    0
+   ],
+   "place": "ashes",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "bones",
+    1
+   ],
+   "pose": "m:inspect/A"
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "wiring",
+    1
+   ],
+   "pose": "m:whisper/A",
+   "face": "k:slyWink"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "warns",
+    1
+   ],
+   "pose": "m:walk/A",
+   "face": "k:slyWink"
+  },
+  {
+   "who": "lou",
+   "at": [
+    "vertebrae",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "burned",
+    1
+   ],
+   "face": "k:think"
+  },
+  {
+   "who": "old_lou",
+   "at": [
+    "billboard",
+    1,
+    -4
+   ],
+   "pos": [
+    0.0,
+    1.2,
+    0
+   ],
+   "place": "billboard",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "billboard",
+    1,
+    -4
+   ],
+   "pos": [
+    0.8,
+    1.8,
+    0
+   ],
+   "place": "billboard",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "boy",
+   "at": [
+    "billboard",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.5,
+    4.5,
+    0
+   ],
+   "place": "billboard",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "grandchild",
+   "at": [
+    "billboard",
+    1,
+    -4
+   ],
+   "pos": [
+    2.0,
+    3.4,
+    0
+   ],
+   "place": "billboard",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "billboard",
+    1,
+    -4
+   ],
+   "pos": [
+    3.5,
+    5.5,
+    0
+   ],
+   "place": "billboard",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/C",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "old_lou",
+   "at": [
+    "faces",
+    1
+   ],
+   "face": "k:think"
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "photo",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "louis",
+    1
+   ],
+   "face": "k:concentrate"
+  }
+ ],
+ "sentences": [
+  {
+   "text": "A house burns on Christmas Eve — five children upstairs, and no bodies in the ashes.",
+   "words": [
+    0,
+    15
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "It is nineteen forty-five in Fayetteville, West Virginia.",
+   "words": [
+    16,
+    23
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "Nine children are home.",
+   "words": [
+    24,
+    27
+   ],
+   "subject": "boy"
+  },
+  {
+   "text": "At half past one, Jennie Sodder smells smoke.",
+   "words": [
+    28,
+    35
+   ],
+   "subject": "waitress"
+  },
+  {
+   "text": "The staircase is already fire.",
+   "words": [
+    36,
+    40
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "George and Jennie escape with four children.",
+   "words": [
+    41,
+    47
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "Five never answer upstairs.",
+   "words": [
+    48,
+    51
+   ],
+   "subject": "waitress"
+  },
+  {
+   "text": "The ladder is gone.",
+   "words": [
+    52,
+    55
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "Both trucks refuse to start.",
+   "words": [
+    56,
+    60
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "The phone line is cut.",
+   "words": [
+    61,
+    65
+   ],
+   "subject": "waitress"
+  },
+  {
+   "text": "Firefighters arrive seven hours later.",
+   "words": [
+    66,
+    70
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "They find no bones at all.",
+   "words": [
+    71,
+    76
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "Officials blame faulty wiring — but the house was just rewired and inspected.",
+   "words": [
+    77,
+    89
+   ],
+   "subject": "interpreter"
+  },
+  {
+   "text": "Months earlier, a man warns George: your house will go up in smoke.",
+   "words": [
+    90,
+    102
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "In nineteen forty-nine, diggers find vertebrae — too old, and never burned.",
+   "words": [
+    103,
+    114
+   ],
+   "subject": "lou"
+  },
+  {
+   "text": "For decades, a billboard shows five faces beside the highway.",
+   "words": [
+    115,
+    124
+   ],
+   "subject": "old_lou"
+  },
+  {
+   "text": "In nineteen sixty-seven, a photo arrives: a grown man, labelled Louis Sodder.",
+   "words": [
+    125,
+    136
+   ],
+   "subject": "waitress"
+  }
+ ],
+ "kicks": [
+  {
+   "at": [
+    "burns",
+    1
+   ],
+   "amp": 0.3
+  }
+ ],
+ "fx": [
+  {
+   "at": [
+    "burns",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    -0.4,
+    0.35,
+    1.2
+   ]
+  },
+  {
+   "at": [
+    "warns",
+    1
+   ],
+   "kind": "spark",
+   "pos": [
+    0.0,
+    1.2,
+    1.8
+   ]
+  },
+  {
+   "at": [
+    "louis",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    0.5,
+    3.0,
+    1.6
+   ]
+  }
+ ],
+ "moods": [
+  {
+   "at": [
+    "burns",
+    1
+   ],
+   "look": "warm_gold"
+  },
+  {
+   "at": [
+    "escape",
+    1
+   ],
+   "look": "warm_up"
+  },
+  {
+   "at": [
+    "bones",
+    1
+   ],
+   "look": "warm_up"
+  },
+  {
+   "at": [
+    "billboard",
+    1
+   ],
+   "look": "cold_blue"
+  },
+  {
+   "at": [
+    "photo",
+    1
+   ],
+   "look": "cold_blue"
+  }
+ ],
+ "camera_standard": "fortress",
+ "camera_life": {
+  "rest_mult": 3.0,
+  "push": 0.0022
+ },
+ "joins": [
+  {
+   "take": "t_yard",
+   "kind": "dissolve",
+   "frames": 6,
+   "why": "house to yard: the escape"
+  },
+  {
+   "take": "t_ashes",
+   "kind": "dissolve",
+   "frames": 6,
+   "why": "yard to ashes: seven hours later"
+  },
+  {
+   "take": "t_billboard",
+   "kind": "dissolve",
+   "frames": 4,
+   "why": "ashes to billboard: decades of searching"
+  }
+ ],
+ "tween": {
+  "ones": true,
+  "face_frames": 0,
+  "move_blend": 6
+ },
+ "motion_polish": {
+  "enabled": true,
+  "head_follow": 0.14,
+  "hand_follow": 0.08,
+  "breath": 0.55,
+  "breath_rate": 2.15,
+  "auto_blink": true
+ },
+ "variants": {
+  "enrich": {
+   "post": {
+    "ao": 1.5,
+    "ao_r1": 0.5,
+    "ao_r2": 3.0,
+    "shadow_follow": 55,
+    "env": 0.2
+   },
+   "set_detail": true
+  }
+ }
+}

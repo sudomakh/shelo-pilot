@@ -1,4 +1,4 @@
-name: Shelo Build+Render — Somerton Man — The Body With No Name (1948) (from export run)
+name: Shelo Build+Render — Sodder Children — Five Faces on a Billboard (1945) (from export run)
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ on:
 
 env:
   SKILL: .claude/skills/ricks-clips
-  EP: .claude/skills/ricks-clips/episodes/somerton
+  EP: .claude/skills/ricks-clips/episodes/sodder
 
 jobs:
   build:
@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        place: [beach, station, study, lab]
+        place: [house, yard, ashes, billboard]
     steps:
       - uses: actions/checkout@v4
 
@@ -53,7 +53,7 @@ jobs:
       - name: Bake film plan (assemble needs out/plan/camera_baked.json in this job)
         working-directory: ${{ env.SKILL }}
         continue-on-error: true
-        run: .venv/bin/python tools/film_plan.py check episodes/somerton/film.json 2>&1 | tail -2
+        run: .venv/bin/python tools/film_plan.py check episodes/sodder/film.json 2>&1 | tail -2
 
       - name: Merge all lock groups (from export run ${{ inputs.export_run_id }})
         uses: actions/download-artifact@v4
@@ -69,15 +69,15 @@ jobs:
         timeout-minutes: 90
         run: |
           export PATH="$PWD/.venv/bin:$PATH"
-          mkdir -p episodes/somerton/out/proto_${{ matrix.place }}/lock
-          for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/somerton/out/lock; do
-            [ -d "$g" ] && cp -a "$g/." episodes/somerton/out/proto_${{ matrix.place }}/lock/
+          mkdir -p episodes/sodder/out/proto_${{ matrix.place }}/lock
+          for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/sodder/out/lock; do
+            [ -d "$g" ] && cp -a "$g/." episodes/sodder/out/proto_${{ matrix.place }}/lock/
           done
-          ls episodes/somerton/out/proto_${{ matrix.place }}/lock/cards | wc -l
+          ls episodes/sodder/out/proto_${{ matrix.place }}/lock/cards | wc -l
           blender -b --factory-startup --python blender/rc/cli.py -- assemble \
-            episodes/somerton/places/${{ matrix.place }}/place.json \
-            episodes/somerton/out/${{ matrix.place }}.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble_${{ matrix.place }}.log"
-          ls -lh episodes/somerton/out/${{ matrix.place }}.blend
+            episodes/sodder/places/${{ matrix.place }}/place.json \
+            episodes/sodder/out/${{ matrix.place }}.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble_${{ matrix.place }}.log"
+          ls -lh episodes/sodder/out/${{ matrix.place }}.blend
 
       - name: Upload place ${{ matrix.place }}
         if: always()
@@ -87,8 +87,8 @@ jobs:
           include-hidden-files: true
           path: |
             assemble_*.log
-            .claude/skills/ricks-clips/episodes/somerton/out/${{ matrix.place }}.blend
-            .claude/skills/ricks-clips/episodes/somerton/out/proto_${{ matrix.place }}/
+            .claude/skills/ricks-clips/episodes/sodder/out/${{ matrix.place }}.blend
+            .claude/skills/ricks-clips/episodes/sodder/out/proto_${{ matrix.place }}/
           if-no-files-found: warn
           retention-days: 7
 
@@ -103,14 +103,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { place: beach, range: "0-179" }
-          - { place: beach, range: "180-358" }
-          - { place: station, range: "359-480" }
-          - { place: station, range: "481-600" }
-          - { place: study, range: "601-860" }
-          - { place: study, range: "861-1119" }
-          - { place: lab, range: "1120-1264" }
-          - { place: lab, range: "1265-1409" }
+          - { place: house, range: "0-220" }
+          - { place: house, range: "221-440" }
+          - { place: yard, range: "441-570" }
+          - { place: yard, range: "571-700" }
+          - { place: ashes, range: "701-943" }
+          - { place: ashes, range: "944-1186" }
+          - { place: billboard, range: "1187-1312" }
+          - { place: billboard, range: "1313-1437" }
     steps:
       - uses: actions/checkout@v4
 
@@ -142,12 +142,12 @@ jobs:
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 300
         run: |
-          cp -a "$GITHUB_WORKSPACE/place_dl/.claude/skills/ricks-clips/episodes/somerton/out/." episodes/somerton/out/
-          ls -lh episodes/somerton/out/${{ matrix.place }}.blend
+          cp -a "$GITHUB_WORKSPACE/place_dl/.claude/skills/ricks-clips/episodes/sodder/out/." episodes/sodder/out/
+          ls -lh episodes/sodder/out/${{ matrix.place }}.blend
           time blender -b --python blender/rc/cli.py -- render \
-            episodes/somerton/out/${{ matrix.place }}.blend episodes/somerton/out/frames_${{ matrix.place }} "${{ matrix.range }}" \
+            episodes/sodder/out/${{ matrix.place }}.blend episodes/sodder/out/frames_${{ matrix.place }} "${{ matrix.range }}" \
             --engine CYCLES --res 540x960 --samples 32 2>&1 | tee "$GITHUB_WORKSPACE/render_${{ matrix.place }}_${{ matrix.range }}.log"
-          ls episodes/somerton/out/frames_${{ matrix.place }} | wc -l
+          ls episodes/sodder/out/frames_${{ matrix.place }} | wc -l
 
       - name: Upload frames ${{ matrix.place }} ${{ matrix.range }}
         if: always()
@@ -157,7 +157,7 @@ jobs:
           include-hidden-files: true
           path: |
             render_*.log
-            .claude/skills/ricks-clips/episodes/somerton/out/frames_${{ matrix.place }}/
+            .claude/skills/ricks-clips/episodes/sodder/out/frames_${{ matrix.place }}/
           if-no-files-found: warn
           retention-days: 7
 
@@ -182,7 +182,7 @@ jobs:
       - name: Encode per-place segments + full silent cut
         run: |
           mkdir -p seg
-          for p in beach station study lab; do
+          for p in house yard ashes billboard; do
             mkdir -p frames_$p
             find dl -path "*frames-$p-*/frames_$p/f*.png" -exec cp {} frames_$p/ \; 2>/dev/null || true
             n=$(ls frames_$p | wc -l); echo "$p: $n frames"
@@ -192,7 +192,7 @@ jobs:
             fi
           done
           ls -lh seg/
-          ffprobe -v error -show_entries format=duration -of csv=p=0 seg/beach.mp4 || true
+          ffprobe -v error -show_entries format=duration -of csv=p=0 seg/house.mp4 || true
 
       - name: Upload segments
         if: always()
