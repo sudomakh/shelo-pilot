@@ -75,7 +75,7 @@ d['fx'] = [
     haze([0.88, 0.84, 0.72]),
 ]
 d['characters'] = {"lock": "out/proto_house/lock",
-                   "who": ["farmer", "waitress", "boy", "grandchild", "lou"], "self_lit": 0.55}
+                   "who": ["farmer", "waitress", "boy", "carrier_short", "lou"], "self_lit": 0.55}
 d.pop('strips', None)
 
 # --- yard (from deck): the escape — ladder gone, trucks dead, phone cut
@@ -101,7 +101,7 @@ v['assets'] = [
 v['scatter'] = []
 v['fx'] = [dust("ladder_dust", [0.0, 1.2, 0], fr('ladder', 1)), haze([0.85, 0.82, 0.75])]
 v['characters'] = {"lock": "out/proto_yard/lock",
-                   "who": ["farmer", "waitress", "boy", "grandchild", "carrier_tall"], "self_lit": 0.55}
+                   "who": ["farmer", "waitress", "boy", "carrier_short", "carrier_tall"], "self_lit": 0.55}
 v.pop('strips', None)
 
 # --- ashes (from deck): firefighters, no bones, the warning, vertebrae
@@ -155,7 +155,7 @@ c['fx'] = [
     haze([0.55, 0.6, 0.68], density=0.005),
 ]
 c['characters'] = {"lock": "out/proto_billboard/lock",
-                   "who": ["old_lou", "waitress", "boy", "grandchild", "spy"], "self_lit": 0.55}
+                   "who": ["farmer", "waitress", "boy", "carrier_short", "spy"], "self_lit": 0.55}
 c.pop('strips', None)
 
 for place, dd in (('house', d), ('yard', v), ('ashes', g), ('billboard', c)):

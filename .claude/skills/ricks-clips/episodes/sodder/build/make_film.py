@@ -2,9 +2,9 @@
 house (Christmas Eve, smoke) / yard (escape, ladder gone, trucks dead) /
 ashes (firefighters, wiring, warning, vertebrae) / billboard (decades, photo).
 Cast (same puppets as somerton, new roles): farmer = George Sodder,
-waitress = Jennie Sodder, boy + grandchild = the children,
+waitress = Jennie Sodder, boy + carrier_short = the children,
 sergeant = fire chief, interpreter = official, spy = the man who warned
-George / grown Louis in the photo, old_lou = old George, lou + carriers =
+George / grown Louis in the photo, lou + carriers =
 firefighters / diggers.
 """
 import json, os, re
@@ -59,7 +59,7 @@ takes = [
         St(['vertebrae', 1], [3.0, -1.0, 1.8], [0.5, 3.0, 1.2], lens=30, framing='M',
            subj='lou', lead=3, travel=1.0, **C)]),
     dict(id='t_billboard', place='billboard', join_in='push', join_in_frames=4, stations=[
-        St(['billboard', 1], [-1.2, -1.6, 1.7], [1.2, 3.8, 1.3], lens=40, subj='old_lou',
+        St(['billboard', 1], [-1.2, -1.6, 1.7], [1.2, 3.8, 1.3], lens=40, subj='farmer',
            lead=9, hold=0.3),
         St(['photo', 1], [2.5, 0.5, 1.5], [0.5, 3.0, 1.2], lens=30, framing='M',
            subj='waitress', lead=3, hold=0.2, travel=0.9, **C),
@@ -78,7 +78,7 @@ def act(who, at, **o):
 act('farmer', 0, pos=[-0.4, 0.35, 0], place='house', view='34', dir=1, pose='m:idle/B', face='k:concentrate')
 act('waitress', 0, pos=[2.2, 0.2, 0], place='house', view='34', dir=-1, pose='m:idle/A', face='k:standard')
 act('boy', 0, pos=[-2.0, 2.0, 0], place='house', view='34', dir=1, pose='m:idle/A', face='k:standard')
-act('grandchild', 0, pos=[1.2, 2.2, 0], place='house', view='34', dir=-1, pose='m:idle/A', face='k:standard')
+act('carrier_short', 0, pos=[1.2, 2.2, 0], place='house', view='34', dir=-1, pose='m:idle/A', face='k:standard')
 act('lou', 0, pos=[3.2, 4.2, 0], place='house', view='34', dir=-1, pose='m:idle/A', face='k:standard')
 act('farmer', ['burns', 1], face='k:concentrate')
 act('waitress', ['ashes', 1], face='k:surprised')
@@ -89,7 +89,7 @@ act('farmer', ['staircase', 1], pose='m:inspect/A')
 act('farmer', ['escape', 1, -4], pos=[0.0, 1.2, 0], place='yard', view='34', dir=1, pose='m:idle/B', face='k:concentrate')
 act('waitress', ['escape', 1, -4], pos=[0.8, 1.8, 0], place='yard', view='34', dir=-1, pose='m:idle/A', face='k:shocked')
 act('boy', ['escape', 1, -4], pos=[-1.5, 4.5, 0], place='yard', view='34', dir=1, pose='m:idle/A', face='k:standard')
-act('grandchild', ['escape', 1, -4], pos=[2.0, 3.4, 0], place='yard', view='34', dir=-1, pose='m:idle/A', face='k:standard')
+act('carrier_short', ['escape', 1, -4], pos=[2.0, 3.4, 0], place='yard', view='34', dir=-1, pose='m:idle/A', face='k:standard')
 act('carrier_tall', ['escape', 1, -4], pos=[3.5, 5.5, 0], place='yard', view='34', dir=-1, pose='m:idle/C', face='k:sleepy')
 act('waitress', ['never', 1], face='k:shocked')
 act('farmer', ['ladder', 1], pose='m:inspect/A')
@@ -107,12 +107,12 @@ act('spy', ['warns', 1], pose='m:walk/A', face='k:slyWink')
 act('lou', ['vertebrae', 1], face='k:surprised')
 act('farmer', ['burned', 1], face='k:think')
 # --- billboard: five faces for decades, then the photo of Louis
-act('old_lou', ['billboard', 1, -4], pos=[0.0, 1.2, 0], place='billboard', view='34', dir=1, pose='m:idle/B', face='k:concentrate')
+act('farmer', ['billboard', 1, -4], pos=[0.0, 1.2, 0], place='billboard', view='34', dir=1, pose='m:idle/B', face='k:concentrate')
 act('waitress', ['billboard', 1, -4], pos=[0.8, 1.8, 0], place='billboard', view='34', dir=-1, pose='m:idle/A', face='k:standard')
 act('boy', ['billboard', 1, -4], pos=[-1.5, 4.5, 0], place='billboard', view='34', dir=1, pose='m:idle/A', face='k:standard')
-act('grandchild', ['billboard', 1, -4], pos=[2.0, 3.4, 0], place='billboard', view='34', dir=-1, pose='m:idle/A', face='k:standard')
+act('carrier_short', ['billboard', 1, -4], pos=[2.0, 3.4, 0], place='billboard', view='34', dir=-1, pose='m:idle/A', face='k:standard')
 act('spy', ['billboard', 1, -4], pos=[3.5, 5.5, 0], place='billboard', view='34', dir=-1, pose='m:idle/C', face='k:standard')
-act('old_lou', ['faces', 1], face='k:think')
+act('farmer', ['faces', 1], face='k:think')
 act('waitress', ['photo', 1], face='k:shocked')
 act('spy', ['louis', 1], face='k:concentrate')
 
@@ -123,7 +123,7 @@ SUBJ = {'A house burns': 'farmer', 'It is nineteen forty-five': 'farmer',
         'Both trucks refuse': 'farmer', 'The phone line is cut': 'waitress',
         'Firefighters arrive': 'sergeant', 'They find no bones': 'sergeant',
         'Officials blame': 'interpreter', 'Months earlier': 'spy',
-        'In nineteen forty-nine': 'lou', 'For decades': 'old_lou',
+        'In nineteen forty-nine': 'lou', 'For decades': 'farmer',
         'In nineteen sixty-seven': 'waitress'}
 sents, i = [], 0
 for raw in open(os.path.join(EP, 'script.txt'), encoding='utf-8'):
@@ -160,7 +160,7 @@ film = dict(title='THE SODDER CHILDREN — FIVE FACES ON A BILLBOARD', fps=30, s
                   (('lou', 1.78, 2.9), ('carrier_tall', 1.9, 3.0), ('carrier_stocky', 1.72, 2.8),
                    ('carrier_short', 1.65, 2.8), ('boy', 1.2, 2.3), ('farmer', 1.7, 2.9),
                    ('sergeant', 1.75, 2.8), ('spy', 1.82, 3.0), ('interpreter', 1.78, 2.9),
-                   ('waitress', 1.7, 2.9), ('grandchild', 1.15, 2.3), ('old_lou', 1.68, 2.8))},
+                   ('waitress', 1.7, 2.9))},
             places=places,
             props=dict(basket=dict(pos=[1.3, 4.2, 0]), table=dict(pos=[0, 2, 0]),
                        hay=dict(pos=[0, 4, 0])),

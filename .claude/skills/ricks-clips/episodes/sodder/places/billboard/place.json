@@ -189,10 +189,10 @@
  "characters": {
   "lock": "out/proto_billboard/lock",
   "who": [
-   "old_lou",
+   "farmer",
    "waitress",
    "boy",
-   "grandchild",
+   "carrier_short",
    "spy"
   ],
   "self_lit": 0.55

@@ -70,16 +70,6 @@
    "puppet": "cast:waitress",
    "height": 1.7,
    "heads_tall": 2.9
-  },
-  "grandchild": {
-   "puppet": "cast:grandchild",
-   "height": 1.15,
-   "heads_tall": 2.3
-  },
-  "old_lou": {
-   "puppet": "cast:old_lou",
-   "height": 1.68,
-   "heads_tall": 2.8
   }
  },
  "places": {
@@ -399,7 +389,7 @@
       1.3
      ],
      "lens": 40,
-     "subject": "old_lou",
+     "subject": "farmer",
      "framing": "W",
      "lead": 9,
      "hold": 0.3
@@ -504,7 +494,7 @@
    "move_s": 0.01
   },
   {
-   "who": "grandchild",
+   "who": "carrier_short",
    "at": 0,
    "pos": [
     1.2,
@@ -631,7 +621,7 @@
    "move_s": 0.01
   },
   {
-   "who": "grandchild",
+   "who": "carrier_short",
    "at": [
     "escape",
     1,
@@ -838,7 +828,7 @@
    "face": "k:think"
   },
   {
-   "who": "old_lou",
+   "who": "farmer",
    "at": [
     "billboard",
     1,
@@ -895,7 +885,7 @@
    "move_s": 0.01
   },
   {
-   "who": "grandchild",
+   "who": "carrier_short",
    "at": [
     "billboard",
     1,
@@ -933,7 +923,7 @@
    "move_s": 0.01
   },
   {
-   "who": "old_lou",
+   "who": "farmer",
    "at": [
     "faces",
     1
@@ -1084,7 +1074,7 @@
     115,
     124
    ],
-   "subject": "old_lou"
+   "subject": "farmer"
   },
   {
    "text": "In nineteen sixty-seven, a photo arrives: a grown man, labelled Louis Sodder.",
