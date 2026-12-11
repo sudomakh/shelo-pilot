@@ -1,11 +1,11 @@
-name: Shelo Production — Sodder Children — Five Faces on a Billboard (1945) full episode
+name: Shelo Production — Hinterkaifeck — The Footprints That Never Walk Back (1922) full episode
 
 on:
   workflow_dispatch:
 
 env:
   SKILL: .claude/skills/ricks-clips
-  EP: .claude/skills/ricks-clips/episodes/sodder
+  EP: .claude/skills/ricks-clips/episodes/hinterkaifeck
 
 jobs:
   export:
@@ -51,16 +51,16 @@ jobs:
       - name: film_plan check — bakes out/plan (required by export-lock; 1 style FAIL on travel length is accepted)
         working-directory: ${{ env.SKILL }}
         continue-on-error: true
-        run: .venv/bin/python tools/film_plan.py check episodes/sodder/film.json 2>&1 | tee "$GITHUB_WORKSPACE/plan_check_${{ matrix.group }}.log"
+        run: .venv/bin/python tools/film_plan.py check episodes/hinterkaifeck/film.json 2>&1 | tee "$GITHUB_WORKSPACE/plan_check_${{ matrix.group }}.log"
 
       - name: export-lock ${{ matrix.group }}
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 300
         run: |
-          node templates/threejs_film/render_gpu.mjs episodes/sodder/film.json --export-lock --cards-only \
+          node templates/threejs_film/render_gpu.mjs episodes/hinterkaifeck/film.json --export-lock --cards-only \
             --who ${{ matrix.who }} \
-            --cards-frames 0-1437 --scale 0.25 --software 2>&1 | tee "$GITHUB_WORKSPACE/export_${{ matrix.group }}.log"
-          du -sh episodes/sodder/out/lock; ls episodes/sodder/out/lock/cards
+            --cards-frames 0-1317 --scale 0.25 --software 2>&1 | tee "$GITHUB_WORKSPACE/export_${{ matrix.group }}.log"
+          du -sh episodes/hinterkaifeck/out/lock; ls episodes/hinterkaifeck/out/lock/cards
 
       - name: Upload lock ${{ matrix.group }}
         if: always()
@@ -71,7 +71,7 @@ jobs:
           path: |
             export_*.log
             plan_check_*.log
-            .claude/skills/ricks-clips/episodes/sodder/out/lock/
+            .claude/skills/ricks-clips/episodes/hinterkaifeck/out/lock/
           if-no-files-found: warn
           retention-days: 7
 
@@ -85,7 +85,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        place: [house, yard, ashes, billboard]
+        place: [snow, attic, barn, discovery]
     steps:
       - uses: actions/checkout@v4
 
@@ -115,7 +115,7 @@ jobs:
       - name: Bake film plan (assemble needs out/plan/camera_baked.json in this job)
         working-directory: ${{ env.SKILL }}
         continue-on-error: true
-        run: .venv/bin/python tools/film_plan.py check episodes/sodder/film.json 2>&1 | tail -2
+        run: .venv/bin/python tools/film_plan.py check episodes/hinterkaifeck/film.json 2>&1 | tail -2
 
       - name: Merge all lock groups
         uses: actions/download-artifact@v4
@@ -128,16 +128,16 @@ jobs:
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 90
         run: |
-          mkdir -p episodes/sodder/out/proto_${{ matrix.place }}
-          for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/sodder/out/lock; do
-            [ -d "$g" ] && cp -a "$g/." episodes/sodder/out/proto_${{ matrix.place }}/lock/ 2>/dev/null || true
+          mkdir -p episodes/hinterkaifeck/out/proto_${{ matrix.place }}
+          for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/hinterkaifeck/out/lock; do
+            [ -d "$g" ] && cp -a "$g/." episodes/hinterkaifeck/out/proto_${{ matrix.place }}/lock/ 2>/dev/null || true
           done
           # the loop above copies into lock/ only if it exists; ensure structure
-          ls episodes/sodder/out/proto_${{ matrix.place }}/lock/cards | head -20
+          ls episodes/hinterkaifeck/out/proto_${{ matrix.place }}/lock/cards | head -20
           blender -b --factory-startup --python blender/rc/cli.py -- assemble \
-            episodes/sodder/places/${{ matrix.place }}/place.json \
-            episodes/sodder/out/${{ matrix.place }}.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble_${{ matrix.place }}.log"
-          ls -lh episodes/sodder/out/${{ matrix.place }}.blend
+            episodes/hinterkaifeck/places/${{ matrix.place }}/place.json \
+            episodes/hinterkaifeck/out/${{ matrix.place }}.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble_${{ matrix.place }}.log"
+          ls -lh episodes/hinterkaifeck/out/${{ matrix.place }}.blend
 
       - name: Upload place ${{ matrix.place }}
         if: always()
@@ -147,8 +147,8 @@ jobs:
           include-hidden-files: true
           path: |
             assemble_*.log
-            .claude/skills/ricks-clips/episodes/sodder/out/${{ matrix.place }}.blend
-            .claude/skills/ricks-clips/episodes/sodder/out/proto_${{ matrix.place }}/
+            .claude/skills/ricks-clips/episodes/hinterkaifeck/out/${{ matrix.place }}.blend
+            .claude/skills/ricks-clips/episodes/hinterkaifeck/out/proto_${{ matrix.place }}/
           if-no-files-found: warn
           retention-days: 7
 
@@ -163,14 +163,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { place: house, range: "0-220" }
-          - { place: house, range: "221-440" }
-          - { place: yard, range: "441-570" }
-          - { place: yard, range: "571-700" }
-          - { place: ashes, range: "701-943" }
-          - { place: ashes, range: "944-1186" }
-          - { place: billboard, range: "1187-1312" }
-          - { place: billboard, range: "1313-1437" }
+          - { place: snow, range: "0-118" }
+          - { place: snow, range: "119-237" }
+          - { place: attic, range: "238-471" }
+          - { place: attic, range: "472-704" }
+          - { place: barn, range: "705-830" }
+          - { place: barn, range: "831-955" }
+          - { place: discovery, range: "956-1136" }
+          - { place: discovery, range: "1137-1317" }
     steps:
       - uses: actions/checkout@v4
 
@@ -202,12 +202,12 @@ jobs:
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 300
         run: |
-          cp -a "$GITHUB_WORKSPACE/place_dl/.claude/skills/ricks-clips/episodes/sodder/out/." episodes/sodder/out/
-          ls -lh episodes/sodder/out/${{ matrix.place }}.blend
+          cp -a "$GITHUB_WORKSPACE/place_dl/.claude/skills/ricks-clips/episodes/hinterkaifeck/out/." episodes/hinterkaifeck/out/
+          ls -lh episodes/hinterkaifeck/out/${{ matrix.place }}.blend
           time blender -b --python blender/rc/cli.py -- render \
-            episodes/sodder/out/${{ matrix.place }}.blend episodes/sodder/out/frames_${{ matrix.place }} "${{ matrix.range }}" \
+            episodes/hinterkaifeck/out/${{ matrix.place }}.blend episodes/hinterkaifeck/out/frames_${{ matrix.place }} "${{ matrix.range }}" \
             --engine CYCLES --res 540x960 --samples 32 2>&1 | tee "$GITHUB_WORKSPACE/render_${{ matrix.place }}_${{ matrix.range }}.log"
-          ls episodes/sodder/out/frames_${{ matrix.place }} | wc -l
+          ls episodes/hinterkaifeck/out/frames_${{ matrix.place }} | wc -l
 
       - name: Upload frames ${{ matrix.place }} ${{ matrix.range }}
         if: always()
@@ -217,7 +217,7 @@ jobs:
           include-hidden-files: true
           path: |
             render_*.log
-            .claude/skills/ricks-clips/episodes/sodder/out/frames_${{ matrix.place }}/
+            .claude/skills/ricks-clips/episodes/hinterkaifeck/out/frames_${{ matrix.place }}/
           if-no-files-found: warn
           retention-days: 7
 
@@ -242,7 +242,7 @@ jobs:
       - name: Encode per-place segments + full silent cut
         run: |
           mkdir -p seg
-          for p in house yard ashes billboard; do
+          for p in snow attic barn discovery; do
             mkdir -p frames_$p
             find dl -path "*frames-$p-*/frames_$p/f*.png" -exec cp {} frames_$p/ \; 2>/dev/null || true
             n=$(ls frames_$p | wc -l); echo "$p: $n frames"
@@ -253,7 +253,7 @@ jobs:
             fi
           done
           ls -lh seg/
-          ffprobe -v error -show_entries format=duration -of csv=p=0 seg/house.mp4 || true
+          ffprobe -v error -show_entries format=duration -of csv=p=0 seg/snow.mp4 || true
 
       - name: Upload segments
         if: always()
