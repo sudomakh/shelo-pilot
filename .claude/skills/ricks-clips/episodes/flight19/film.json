@@ -1,0 +1,1153 @@
+{
+ "title": "FLIGHT 19 — FIVE BOMBERS, NO WRECKAGE",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "end": 1184,
+ "kit3d": true,
+ "words": "voice/words.json",
+ "puppet_pkg": [
+  "cast",
+  "../../templates/vector2d_characters/code"
+ ],
+ "post": {
+  "dof": 0
+ },
+ "camera_idea": {
+  "name": "Five bombers, no wreckage",
+  "why": "Opens on five Navy bombers vanishing with fourteen men; closes with the rescue plane vanishing too.",
+  "signature": "On thirteen more men the camera holds wide on the empty night sea."
+ },
+ "cast": {
+  "lou": {
+   "puppet": "cast:lou",
+   "height": 1.78,
+   "heads_tall": 2.9
+  },
+  "carrier_tall": {
+   "puppet": "cast:carrier_tall",
+   "height": 1.9,
+   "heads_tall": 3.0
+  },
+  "carrier_stocky": {
+   "puppet": "cast:carrier_stocky",
+   "height": 1.72,
+   "heads_tall": 2.8
+  },
+  "carrier_short": {
+   "puppet": "cast:carrier_short",
+   "height": 1.65,
+   "heads_tall": 2.8
+  },
+  "boy": {
+   "puppet": "cast:boy",
+   "height": 1.55,
+   "heads_tall": 2.6
+  },
+  "farmer": {
+   "puppet": "cast:farmer",
+   "height": 1.7,
+   "heads_tall": 2.9
+  },
+  "sergeant": {
+   "puppet": "cast:sergeant",
+   "height": 1.75,
+   "heads_tall": 2.8
+  },
+  "spy": {
+   "puppet": "cast:spy",
+   "height": 1.82,
+   "heads_tall": 3.0
+  },
+  "interpreter": {
+   "puppet": "cast:interpreter",
+   "height": 1.78,
+   "heads_tall": 2.9
+  },
+  "waitress": {
+   "puppet": "cast:waitress",
+   "height": 1.7,
+   "heads_tall": 2.9
+  }
+ },
+ "places": {
+  "airfield": {
+   "set": "ghost",
+   "zone": "field",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "letters": 27
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "sky": {
+   "set": "ghost",
+   "zone": "village",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "darkness": 589
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "ocean": {
+   "set": "ghost",
+   "zone": "greenland",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "argues": 770
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "night": {
+   "set": "ghost",
+   "zone": "cottage",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "mother": 914
+   },
+   "post": {
+    "dust": 0.2
+   }
+  }
+ },
+ "props": {
+  "basket": {
+   "pos": [
+    1.3,
+    4.2,
+    0
+   ]
+  },
+  "table": {
+   "pos": [
+    0,
+    2,
+    0
+   ]
+  },
+  "hay": {
+   "pos": [
+    0,
+    4,
+    0
+   ]
+  }
+ },
+ "takes": [
+  {
+   "id": "t_airfield",
+   "place": "airfield",
+   "stations": [
+    {
+     "at": 0,
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "boy",
+     "framing": "W",
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "vanish",
+      1
+     ],
+     "pos": [
+      1.8,
+      -0.6,
+      1.5
+     ],
+     "aim": [
+      -0.3,
+      0.5,
+      1.25
+     ],
+     "lens": 35,
+     "subject": "farmer",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.3,
+     "travel": 0.8,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "calm",
+      1
+     ],
+     "pos": [
+      -2.2,
+      0.8,
+      1.5
+     ],
+     "aim": [
+      1.0,
+      1.8,
+      1.3
+     ],
+     "lens": 35,
+     "subject": "boy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9
+    }
+   ],
+   "join_out": "push"
+  },
+  {
+   "id": "t_sky",
+   "place": "sky",
+   "join_in": "push",
+   "join_in_frames": 6,
+   "stations": [
+    {
+     "at": [
+      "compasses",
+      1
+     ],
+     "pos": [
+      -1.2,
+      -2.4,
+      1.4
+     ],
+     "aim": [
+      1.4,
+      4.2,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "boy",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "strange",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "boy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9
+    },
+    {
+     "at": [
+      "circle",
+      1
+     ],
+     "pos": [
+      -3.0,
+      -3.0,
+      2.5
+     ],
+     "aim": [
+      0.5,
+      4.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "boy",
+     "framing": "P",
+     "lead": 6,
+     "hold": 0.3,
+     "travel": 0.8,
+     "drift": [
+      0.12,
+      0.08,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t_ocean",
+   "place": "ocean",
+   "join_in": "push",
+   "join_in_frames": 6,
+   "stations": [
+    {
+     "at": [
+      "argue",
+      1
+     ],
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "interpreter",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "west",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "low",
+      1
+     ],
+     "pos": [
+      3.0,
+      -1.0,
+      1.8
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "boy",
+     "framing": "M",
+     "lead": 3,
+     "travel": 1.0,
+     "dof": 0.35
+    }
+   ]
+  },
+  {
+   "id": "t_night",
+   "place": "night",
+   "join_in": "push",
+   "join_in_frames": 4,
+   "stations": [
+    {
+     "at": [
+      "night",
+      1
+     ],
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "spy",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "vanishes",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "boy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "thirteen",
+      1
+     ],
+     "pos": [
+      -3.0,
+      -3.0,
+      2.5
+     ],
+     "aim": [
+      0.5,
+      4.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "interpreter",
+     "framing": "P",
+     "lead": 6,
+     "hold": 0.4,
+     "travel": 0.8,
+     "drift": [
+      0.12,
+      0.08,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "who": "boy",
+   "at": 0,
+   "pos": [
+    -0.4,
+    0.35,
+    0
+   ],
+   "place": "airfield",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:walk/A",
+   "face": "k:surprised",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": 0,
+   "pos": [
+    2.2,
+    0.2,
+    0
+   ],
+   "place": "airfield",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": 0,
+   "pos": [
+    -2.0,
+    2.0,
+    0
+   ],
+   "place": "airfield",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": 0,
+   "pos": [
+    1.2,
+    2.2,
+    0
+   ],
+   "place": "airfield",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "boy",
+   "at": [
+    "vanish",
+    1
+   ],
+   "pose": "m:idle/A",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "leaves",
+    1
+   ],
+   "pose": "m:inspect/A",
+   "face": "k:think"
+  },
+  {
+   "who": "boy",
+   "at": [
+    "clear",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "boy",
+   "at": [
+    "compasses",
+    1,
+    -4
+   ],
+   "pos": [
+    0.0,
+    1.2,
+    0
+   ],
+   "place": "sky",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "compasses",
+    1,
+    -4
+   ],
+   "pos": [
+    0.8,
+    1.8,
+    0
+   ],
+   "place": "sky",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:think",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "compasses",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.5,
+    4.5,
+    0
+   ],
+   "place": "sky",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "compasses",
+    1,
+    -4
+   ],
+   "pos": [
+    2.0,
+    3.4,
+    0
+   ],
+   "place": "sky",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "compasses",
+    1,
+    -4
+   ],
+   "pos": [
+    3.5,
+    5.5,
+    0
+   ],
+   "place": "sky",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/C",
+   "face": "k:slyWink",
+   "move_s": 0.01
+  },
+  {
+   "who": "boy",
+   "at": [
+    "strange",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "boy",
+   "at": [
+    "circle",
+    1
+   ],
+   "pose": "m:inspect/A"
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "argue",
+    1,
+    -4
+   ],
+   "pos": [
+    0.0,
+    1.2,
+    0
+   ],
+   "place": "ocean",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "boy",
+   "at": [
+    "argue",
+    1,
+    -4
+   ],
+   "pos": [
+    0.8,
+    1.8,
+    0
+   ],
+   "place": "ocean",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "lou",
+   "at": [
+    "argue",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.5,
+    4.5,
+    0
+   ],
+   "place": "ocean",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:think",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "argue",
+    1,
+    -4
+   ],
+   "pos": [
+    2.0,
+    3.4,
+    0
+   ],
+   "place": "ocean",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "argue",
+    1,
+    -4
+   ],
+   "pos": [
+    3.5,
+    5.5,
+    0
+   ],
+   "place": "ocean",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/C",
+   "face": "k:slyWink",
+   "move_s": 0.01
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "west",
+    1
+   ],
+   "pose": "m:inspect/A",
+   "face": "k:think"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "low",
+    1
+   ],
+   "pose": "m:walk/A",
+   "face": "k:slyWink"
+  },
+  {
+   "who": "boy",
+   "at": [
+    "low",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "night",
+    1,
+    -4
+   ],
+   "pos": [
+    0.0,
+    1.2,
+    0
+   ],
+   "place": "night",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:slyWink",
+   "move_s": 0.01
+  },
+  {
+   "who": "boy",
+   "at": [
+    "night",
+    1,
+    -4
+   ],
+   "pos": [
+    0.8,
+    1.8,
+    0
+   ],
+   "place": "night",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:surprised",
+   "move_s": 0.01
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "night",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.5,
+    4.5,
+    0
+   ],
+   "place": "night",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:think",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "night",
+    1,
+    -4
+   ],
+   "pos": [
+    2.0,
+    3.4,
+    0
+   ],
+   "place": "night",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "lou",
+   "at": [
+    "night",
+    1,
+    -4
+   ],
+   "pos": [
+    3.5,
+    5.5,
+    0
+   ],
+   "place": "night",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/C",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "rescue",
+    1
+   ],
+   "pose": "m:walk/A"
+  },
+  {
+   "who": "boy",
+   "at": [
+    "vanishes",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "thirteen",
+    1
+   ],
+   "face": "k:think"
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Five Navy bombers vanish over Florida with fourteen men aboard.",
+   "words": [
+    0,
+    9
+   ],
+   "subject": "boy"
+  },
+  {
+   "text": "It is the fifth of December, nineteen forty-five.",
+   "words": [
+    10,
+    17
+   ],
+   "subject": "boy"
+  },
+  {
+   "text": "Flight Nineteen leaves Fort Lauderdale on a routine training run.",
+   "words": [
+    18,
+    27
+   ],
+   "subject": "boy"
+  },
+  {
+   "text": "Lieutenant Charles Taylor leads.",
+   "words": [
+    28,
+    31
+   ],
+   "subject": "boy"
+  },
+  {
+   "text": "The sky is clear.",
+   "words": [
+    32,
+    35
+   ],
+   "subject": "boy"
+  },
+  {
+   "text": "The sea is calm.",
+   "words": [
+    36,
+    39
+   ],
+   "subject": "boy"
+  },
+  {
+   "text": "Then his compasses fail, and both of them point different ways.",
+   "words": [
+    40,
+    50
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "He radios in: everything looks strange, even the ocean looks wrong.",
+   "words": [
+    51,
+    61
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "The planes circle, hunting for land that should be right below.",
+   "words": [
+    62,
+    72
+   ],
+   "subject": "boy"
+  },
+  {
+   "text": "Controllers hear them argue about which way is west.",
+   "words": [
+    73,
+    81
+   ],
+   "subject": "interpreter"
+  },
+  {
+   "text": "Fuel runs low.",
+   "words": [
+    82,
+    84
+   ],
+   "subject": "boy"
+  },
+  {
+   "text": "Taylor tells everyone to ditch together.",
+   "words": [
+    85,
+    90
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "Night falls.",
+   "words": [
+    91,
+    92
+   ],
+   "subject": "interpreter"
+  },
+  {
+   "text": "The radio fades.",
+   "words": [
+    93,
+    95
+   ],
+   "subject": "interpreter"
+  },
+  {
+   "text": "No wreckage is ever found.",
+   "words": [
+    96,
+    100
+   ],
+   "subject": "interpreter"
+  },
+  {
+   "text": "Then the rescue plane sent to find them vanishes too, with thirteen more men.",
+   "words": [
+    101,
+    114
+   ],
+   "subject": "lou"
+  }
+ ],
+ "kicks": [
+  {
+   "at": [
+    "vanish",
+    1
+   ],
+   "amp": 0.3
+  }
+ ],
+ "fx": [
+  {
+   "at": [
+    "vanish",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    -0.4,
+    0.35,
+    1.2
+   ]
+  },
+  {
+   "at": [
+    "strange",
+    1
+   ],
+   "kind": "spark",
+   "pos": [
+    0.0,
+    1.2,
+    1.8
+   ]
+  },
+  {
+   "at": [
+    "thirteen",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    0.5,
+    3.0,
+    1.6
+   ]
+  }
+ ],
+ "moods": [
+  {
+   "at": [
+    "vanish",
+    1
+   ],
+   "look": "warm_up"
+  },
+  {
+   "at": [
+    "strange",
+    1
+   ],
+   "look": "cold_blue"
+  },
+  {
+   "at": [
+    "argue",
+    1
+   ],
+   "look": "warm_up"
+  },
+  {
+   "at": [
+    "night",
+    1
+   ],
+   "look": "cold_blue"
+  },
+  {
+   "at": [
+    "thirteen",
+    1
+   ],
+   "look": "cold_blue"
+  }
+ ],
+ "camera_standard": "fortress",
+ "camera_life": {
+  "rest_mult": 3.0,
+  "push": 0.0022
+ },
+ "joins": [
+  {
+   "take": "t_sky",
+   "kind": "dissolve",
+   "frames": 6,
+   "why": "Opens on five Navy bombers vanishing with fourteen men; closes with the rescue plane vanishing too."
+  },
+  {
+   "take": "t_ocean",
+   "kind": "dissolve",
+   "frames": 6,
+   "why": "Opens on five Navy bombers vanishing with fourteen men; closes with the rescue plane vanishing too."
+  },
+  {
+   "take": "t_night",
+   "kind": "dissolve",
+   "frames": 4,
+   "why": "Opens on five Navy bombers vanishing with fourteen men; closes with the rescue plane vanishing too."
+  }
+ ],
+ "tween": {
+  "ones": true,
+  "face_frames": 0,
+  "move_blend": 6
+ },
+ "motion_polish": {
+  "enabled": true,
+  "head_follow": 0.14,
+  "hand_follow": 0.08,
+  "breath": 0.55,
+  "breath_rate": 2.15,
+  "auto_blink": true
+ },
+ "variants": {
+  "enrich": {
+   "post": {
+    "ao": 1.5,
+    "ao_r1": 0.5,
+    "ao_r2": 3.0,
+    "shadow_follow": 55,
+    "env": 0.2
+   },
+   "set_detail": true
+  }
+ }
+}
