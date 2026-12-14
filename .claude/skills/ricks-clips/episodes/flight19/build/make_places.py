@@ -85,7 +85,7 @@ g['light'] = dict(DAY)
 g['terrain'] = {"size": [40, 40], "res": 60, "height": 0, "seed": 7,
                 "material": {"name": "stone", "color": "#8a6f4d"}}
 g['assets'] = [
-    {"asset": "night_shed", "name": "barn_shed", "at": [0, 14, 0], "rot": 0},
+    {"asset": "garden_shed", "name": "barn_shed", "at": [0, 14, 0], "rot": 0},
     {"asset": "hay_bale", "name": "hay_0", "at": [0, 4, 0]},
     {"asset": "hay_bale", "name": "hay_1", "at": [-3, 5, 0], "rot": 40},
     {"asset": "wooden_axe", "name": "axe", "at": [2.0, 3.0, 0], "rot": 20},
