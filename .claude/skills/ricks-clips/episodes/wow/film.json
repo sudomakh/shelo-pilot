@@ -1,0 +1,1121 @@
+{
+ "title": "THE WOW! SIGNAL — SIX CHARACTERS, ONE WORD",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "end": 1165,
+ "kit3d": true,
+ "words": "voice/words.json",
+ "puppet_pkg": [
+  "cast",
+  "../../templates/vector2d_characters/code"
+ ],
+ "post": {
+  "dof": 0
+ },
+ "camera_idea": {
+  "name": "Six characters, one word",
+  "why": "Opens on an astronomer circling six characters and writing Wow; closes on a hello that came exactly once.",
+  "signature": "On exactly once the camera holds wide on the empty night sky."
+ },
+ "cast": {
+  "lou": {
+   "puppet": "cast:lou",
+   "height": 1.78,
+   "heads_tall": 2.9
+  },
+  "carrier_tall": {
+   "puppet": "cast:carrier_tall",
+   "height": 1.9,
+   "heads_tall": 3.0
+  },
+  "carrier_stocky": {
+   "puppet": "cast:carrier_stocky",
+   "height": 1.72,
+   "heads_tall": 2.8
+  },
+  "carrier_short": {
+   "puppet": "cast:carrier_short",
+   "height": 1.65,
+   "heads_tall": 2.8
+  },
+  "boy": {
+   "puppet": "cast:boy",
+   "height": 1.55,
+   "heads_tall": 2.6
+  },
+  "farmer": {
+   "puppet": "cast:farmer",
+   "height": 1.7,
+   "heads_tall": 2.9
+  },
+  "sergeant": {
+   "puppet": "cast:sergeant",
+   "height": 1.75,
+   "heads_tall": 2.8
+  },
+  "spy": {
+   "puppet": "cast:spy",
+   "height": 1.82,
+   "heads_tall": 3.0
+  },
+  "interpreter": {
+   "puppet": "cast:interpreter",
+   "height": 1.78,
+   "heads_tall": 2.9
+  },
+  "waitress": {
+   "puppet": "cast:waitress",
+   "height": 1.7,
+   "heads_tall": 2.9
+  }
+ },
+ "places": {
+  "field": {
+   "set": "ghost",
+   "zone": "field",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "letters": 102
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "control": {
+   "set": "ghost",
+   "zone": "village",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "darkness": 473
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "desk": {
+   "set": "ghost",
+   "zone": "greenland",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "argues": 688
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "sky": {
+   "set": "ghost",
+   "zone": "cottage",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "mother": 960
+   },
+   "post": {
+    "dust": 0.2
+   }
+  }
+ },
+ "props": {
+  "basket": {
+   "pos": [
+    1.3,
+    4.2,
+    0
+   ]
+  },
+  "table": {
+   "pos": [
+    0,
+    2,
+    0
+   ]
+  },
+  "hay": {
+   "pos": [
+    0,
+    4,
+    0
+   ]
+  }
+ },
+ "takes": [
+  {
+   "id": "t_field",
+   "place": "field",
+   "stations": [
+    {
+     "at": 0,
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "boy",
+     "framing": "W",
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "wow",
+      1
+     ],
+     "pos": [
+      1.8,
+      -0.6,
+      1.5
+     ],
+     "aim": [
+      -0.3,
+      0.5,
+      1.25
+     ],
+     "lens": 35,
+     "subject": "farmer",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.3,
+     "travel": 0.8,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "hunting",
+      1
+     ],
+     "pos": [
+      -2.2,
+      0.8,
+      1.5
+     ],
+     "aim": [
+      1.0,
+      1.8,
+      1.3
+     ],
+     "lens": 35,
+     "subject": "boy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9
+    }
+   ],
+   "join_out": "push"
+  },
+  {
+   "id": "t_control",
+   "place": "control",
+   "join_in": "push",
+   "join_in_frames": 6,
+   "stations": [
+    {
+     "at": [
+      "eleven",
+      1
+     ],
+     "pos": [
+      -1.2,
+      -2.4,
+      1.4
+     ],
+     "aim": [
+      1.4,
+      4.2,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "boy",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "signal",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "boy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9
+    },
+    {
+     "at": [
+      "hydrogen",
+      1
+     ],
+     "pos": [
+      -3.0,
+      -3.0,
+      2.5
+     ],
+     "aim": [
+      0.5,
+      4.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "boy",
+     "framing": "P",
+     "lead": 6,
+     "hold": 0.3,
+     "travel": 0.8,
+     "drift": [
+      0.12,
+      0.08,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t_desk",
+   "place": "desk",
+   "join_in": "push",
+   "join_in_frames": 6,
+   "stations": [
+    {
+     "at": [
+      "days",
+      1
+     ],
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "interpreter",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "characters",
+      2
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "strongest",
+      1
+     ],
+     "pos": [
+      3.0,
+      -1.0,
+      1.8
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "boy",
+     "framing": "M",
+     "lead": 3,
+     "travel": 1.0,
+     "dof": 0.35
+    }
+   ]
+  },
+  {
+   "id": "t_sky",
+   "place": "sky",
+   "join_in": "push",
+   "join_in_frames": 4,
+   "stations": [
+    {
+     "at": [
+      "astronomers",
+      1
+     ],
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "spy",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "never",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "boy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "hello",
+      1
+     ],
+     "pos": [
+      -3.0,
+      -3.0,
+      2.5
+     ],
+     "aim": [
+      0.5,
+      4.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "interpreter",
+     "framing": "P",
+     "lead": 6,
+     "hold": 0.4,
+     "travel": 0.8,
+     "drift": [
+      0.12,
+      0.08,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "who": "boy",
+   "at": 0,
+   "pos": [
+    -0.4,
+    0.35,
+    0
+   ],
+   "place": "field",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:walk/A",
+   "face": "k:surprised",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": 0,
+   "pos": [
+    2.2,
+    0.2,
+    0
+   ],
+   "place": "field",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": 0,
+   "pos": [
+    -2.0,
+    2.0,
+    0
+   ],
+   "place": "field",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": 0,
+   "pos": [
+    1.2,
+    2.2,
+    0
+   ],
+   "place": "field",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "boy",
+   "at": [
+    "wow",
+    1
+   ],
+   "pose": "m:idle/A",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "august",
+    1
+   ],
+   "pose": "m:inspect/A",
+   "face": "k:think"
+  },
+  {
+   "who": "boy",
+   "at": [
+    "listens",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "boy",
+   "at": [
+    "eleven",
+    1,
+    -4
+   ],
+   "pos": [
+    0.0,
+    1.2,
+    0
+   ],
+   "place": "control",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "eleven",
+    1,
+    -4
+   ],
+   "pos": [
+    0.8,
+    1.8,
+    0
+   ],
+   "place": "control",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:think",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "eleven",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.5,
+    4.5,
+    0
+   ],
+   "place": "control",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "eleven",
+    1,
+    -4
+   ],
+   "pos": [
+    2.0,
+    3.4,
+    0
+   ],
+   "place": "control",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "eleven",
+    1,
+    -4
+   ],
+   "pos": [
+    3.5,
+    5.5,
+    0
+   ],
+   "place": "control",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/C",
+   "face": "k:slyWink",
+   "move_s": 0.01
+  },
+  {
+   "who": "boy",
+   "at": [
+    "signal",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "boy",
+   "at": [
+    "hydrogen",
+    1
+   ],
+   "pose": "m:inspect/A"
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "days",
+    1,
+    -4
+   ],
+   "pos": [
+    0.0,
+    1.2,
+    0
+   ],
+   "place": "desk",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:concentrate",
+   "move_s": 0.01
+  },
+  {
+   "who": "boy",
+   "at": [
+    "days",
+    1,
+    -4
+   ],
+   "pos": [
+    0.8,
+    1.8,
+    0
+   ],
+   "place": "desk",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "lou",
+   "at": [
+    "days",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.5,
+    4.5,
+    0
+   ],
+   "place": "desk",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:think",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "days",
+    1,
+    -4
+   ],
+   "pos": [
+    2.0,
+    3.4,
+    0
+   ],
+   "place": "desk",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "days",
+    1,
+    -4
+   ],
+   "pos": [
+    3.5,
+    5.5,
+    0
+   ],
+   "place": "desk",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/C",
+   "face": "k:slyWink",
+   "move_s": 0.01
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "characters",
+    2
+   ],
+   "pose": "m:inspect/A",
+   "face": "k:think"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "strongest",
+    1
+   ],
+   "pose": "m:walk/A",
+   "face": "k:slyWink"
+  },
+  {
+   "who": "boy",
+   "at": [
+    "strongest",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "astronomers",
+    1,
+    -4
+   ],
+   "pos": [
+    0.0,
+    1.2,
+    0
+   ],
+   "place": "sky",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:slyWink",
+   "move_s": 0.01
+  },
+  {
+   "who": "boy",
+   "at": [
+    "astronomers",
+    1,
+    -4
+   ],
+   "pos": [
+    0.8,
+    1.8,
+    0
+   ],
+   "place": "sky",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:surprised",
+   "move_s": 0.01
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "astronomers",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.5,
+    4.5,
+    0
+   ],
+   "place": "sky",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:think",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "astronomers",
+    1,
+    -4
+   ],
+   "pos": [
+    2.0,
+    3.4,
+    0
+   ],
+   "place": "sky",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "lou",
+   "at": [
+    "astronomers",
+    1,
+    -4
+   ],
+   "pos": [
+    3.5,
+    5.5,
+    0
+   ],
+   "place": "sky",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/C",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "decades",
+    1
+   ],
+   "pose": "m:walk/A"
+  },
+  {
+   "who": "boy",
+   "at": [
+    "never",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "hello",
+    1
+   ],
+   "face": "k:think"
+  }
+ ],
+ "sentences": [
+  {
+   "text": "An astronomer circles six characters on a printout and writes one word: Wow!",
+   "words": [
+    0,
+    12
+   ],
+   "subject": "boy"
+  },
+  {
+   "text": "It is the fifteenth of August, nineteen seventy-seven.",
+   "words": [
+    13,
+    20
+   ],
+   "subject": "boy"
+  },
+  {
+   "text": "Ohio State's Big Ear telescope listens to the night sky.",
+   "words": [
+    21,
+    30
+   ],
+   "subject": "boy"
+  },
+  {
+   "text": "It is hunting for signals from other worlds.",
+   "words": [
+    31,
+    38
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "At eleven sixteen at night, something answers from deep space.",
+   "words": [
+    39,
+    48
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "The signal lasts seventy-two seconds, thirty times stronger than background noise.",
+   "words": [
+    49,
+    59
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "It sits near the hydrogen line, where alien broadcasts should hide.",
+   "words": [
+    60,
+    70
+   ],
+   "subject": "boy"
+  },
+  {
+   "text": "Days later, Jerry Ehman finds it in the printouts.",
+   "words": [
+    71,
+    79
+   ],
+   "subject": "interpreter"
+  },
+  {
+   "text": "Six characters, six E Q U J five, mark the strongest signal ever seen.",
+   "words": [
+    80,
+    93
+   ],
+   "subject": "boy"
+  },
+  {
+   "text": "Astronomers listen again for decades.",
+   "words": [
+    94,
+    98
+   ],
+   "subject": "lou"
+  },
+  {
+   "text": "It never repeats.",
+   "words": [
+    99,
+    101
+   ],
+   "subject": "interpreter"
+  },
+  {
+   "text": "So who, or what, said hello exactly once?",
+   "words": [
+    102,
+    109
+   ],
+   "subject": "boy"
+  }
+ ],
+ "kicks": [
+  {
+   "at": [
+    "wow",
+    1
+   ],
+   "amp": 0.3
+  }
+ ],
+ "fx": [
+  {
+   "at": [
+    "wow",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    -0.4,
+    0.35,
+    1.2
+   ]
+  },
+  {
+   "at": [
+    "signal",
+    1
+   ],
+   "kind": "spark",
+   "pos": [
+    0.0,
+    1.2,
+    1.8
+   ]
+  },
+  {
+   "at": [
+    "hello",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    0.5,
+    3.0,
+    1.6
+   ]
+  }
+ ],
+ "moods": [
+  {
+   "at": [
+    "wow",
+    1
+   ],
+   "look": "warm_up"
+  },
+  {
+   "at": [
+    "signal",
+    1
+   ],
+   "look": "cold_blue"
+  },
+  {
+   "at": [
+    "days",
+    1
+   ],
+   "look": "warm_up"
+  },
+  {
+   "at": [
+    "astronomers",
+    1
+   ],
+   "look": "cold_blue"
+  },
+  {
+   "at": [
+    "hello",
+    1
+   ],
+   "look": "cold_blue"
+  }
+ ],
+ "camera_standard": "fortress",
+ "camera_life": {
+  "rest_mult": 3.0,
+  "push": 0.0022
+ },
+ "joins": [
+  {
+   "take": "t_control",
+   "kind": "dissolve",
+   "frames": 6,
+   "why": "Opens on an astronomer circling six characters and writing Wow; closes on a hello that came exactly once."
+  },
+  {
+   "take": "t_desk",
+   "kind": "dissolve",
+   "frames": 6,
+   "why": "Opens on an astronomer circling six characters and writing Wow; closes on a hello that came exactly once."
+  },
+  {
+   "take": "t_sky",
+   "kind": "dissolve",
+   "frames": 4,
+   "why": "Opens on an astronomer circling six characters and writing Wow; closes on a hello that came exactly once."
+  }
+ ],
+ "tween": {
+  "ones": true,
+  "face_frames": 0,
+  "move_blend": 6
+ },
+ "motion_polish": {
+  "enabled": true,
+  "head_follow": 0.14,
+  "hand_follow": 0.08,
+  "breath": 0.55,
+  "breath_rate": 2.15,
+  "auto_blink": true
+ },
+ "variants": {
+  "enrich": {
+   "post": {
+    "ao": 1.5,
+    "ao_r1": 0.5,
+    "ao_r2": 3.0,
+    "shadow_follow": 55,
+    "env": 0.2
+   },
+   "set_detail": true
+  }
+ }
+}
