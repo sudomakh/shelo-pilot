@@ -1,11 +1,11 @@
-name: Shelo Production — Hugh Glass — Left for Dead, He Crawled 200 Miles (1823) full episode
+name: Shelo Production — Cottingley Fairies — The Photograph That Fooled Sherlock Holmes Creator (1917) full episode
 
 on:
   workflow_dispatch:
 
 env:
   SKILL: .claude/skills/ricks-clips
-  EP: .claude/skills/ricks-clips/episodes/hugh-glass
+  EP: .claude/skills/ricks-clips/episodes/cottingley-fairies
 
 jobs:
   export:
@@ -19,13 +19,13 @@ jobs:
       matrix:
         include:
           - group: g1
-            who: "lou"
+            who: "lou,old_lou"
           - group: g2
             who: "carrier_tall,carrier_stocky,carrier_short"
           - group: g3
             who: "farmer,boy,sergeant,waitress"
           - group: g4
-            who: "spy,interpreter"
+            who: "spy,interpreter,grandchild"
     steps:
       - uses: actions/checkout@v4
 
@@ -51,16 +51,16 @@ jobs:
       - name: film_plan check — bakes out/plan (required by export-lock; 1 style FAIL on travel length is accepted)
         working-directory: ${{ env.SKILL }}
         continue-on-error: true
-        run: .venv/bin/python tools/film_plan.py check episodes/hugh-glass/film.json 2>&1 | tee "$GITHUB_WORKSPACE/plan_check_${{ matrix.group }}.log"
+        run: .venv/bin/python tools/film_plan.py check episodes/cottingley-fairies/film.json 2>&1 | tee "$GITHUB_WORKSPACE/plan_check_${{ matrix.group }}.log"
 
       - name: export-lock ${{ matrix.group }}
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 300
         run: |
-          node templates/threejs_film/render_gpu.mjs episodes/hugh-glass/film.json --export-lock --cards-only \
+          node templates/threejs_film/render_gpu.mjs episodes/cottingley-fairies/film.json --export-lock --cards-only \
             --who ${{ matrix.who }} \
             --cards-frames 0-1299 --scale 0.25 --software 2>&1 | tee "$GITHUB_WORKSPACE/export_${{ matrix.group }}.log"
-          du -sh episodes/hugh-glass/out/lock; ls episodes/hugh-glass/out/lock/cards
+          du -sh episodes/cottingley-fairies/out/lock; ls episodes/cottingley-fairies/out/lock/cards
 
       - name: Upload lock ${{ matrix.group }}
         if: always()
@@ -71,7 +71,7 @@ jobs:
           path: |
             export_*.log
             plan_check_*.log
-            .claude/skills/ricks-clips/episodes/hugh-glass/out/lock/
+            .claude/skills/ricks-clips/episodes/cottingley-fairies/out/lock/
           if-no-files-found: warn
           retention-days: 7
 
@@ -85,7 +85,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        place: [prairie, camp, trail, river]
+        place: [stream, house, study, garden]
     steps:
       - uses: actions/checkout@v4
 
@@ -115,7 +115,7 @@ jobs:
       - name: Bake film plan (assemble needs out/plan/camera_baked.json in this job)
         working-directory: ${{ env.SKILL }}
         continue-on-error: true
-        run: .venv/bin/python tools/film_plan.py check episodes/hugh-glass/film.json 2>&1 | tail -2
+        run: .venv/bin/python tools/film_plan.py check episodes/cottingley-fairies/film.json 2>&1 | tail -2
 
       - name: Merge all lock groups
         uses: actions/download-artifact@v4
@@ -128,16 +128,16 @@ jobs:
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 90
         run: |
-          mkdir -p episodes/hugh-glass/out/proto_${{ matrix.place }}
-          for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/hugh-glass/out/lock; do
-            [ -d "$g" ] && cp -a "$g/." episodes/hugh-glass/out/proto_${{ matrix.place }}/lock/ 2>/dev/null || true
+          mkdir -p episodes/cottingley-fairies/out/proto_${{ matrix.place }}
+          for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/cottingley-fairies/out/lock; do
+            [ -d "$g" ] && cp -a "$g/." episodes/cottingley-fairies/out/proto_${{ matrix.place }}/lock/ 2>/dev/null || true
           done
           # the loop above copies into lock/ only if it exists; ensure structure
-          ls episodes/hugh-glass/out/proto_${{ matrix.place }}/lock/cards | head -20
+          ls episodes/cottingley-fairies/out/proto_${{ matrix.place }}/lock/cards | head -20
           blender -b --factory-startup --python blender/rc/cli.py -- assemble \
-            episodes/hugh-glass/places/${{ matrix.place }}/place.json \
-            episodes/hugh-glass/out/${{ matrix.place }}.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble_${{ matrix.place }}.log"
-          ls -lh episodes/hugh-glass/out/${{ matrix.place }}.blend
+            episodes/cottingley-fairies/places/${{ matrix.place }}/place.json \
+            episodes/cottingley-fairies/out/${{ matrix.place }}.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble_${{ matrix.place }}.log"
+          ls -lh episodes/cottingley-fairies/out/${{ matrix.place }}.blend
 
       - name: Upload place ${{ matrix.place }}
         if: always()
@@ -147,8 +147,8 @@ jobs:
           include-hidden-files: true
           path: |
             assemble_*.log
-            .claude/skills/ricks-clips/episodes/hugh-glass/out/${{ matrix.place }}.blend
-            .claude/skills/ricks-clips/episodes/hugh-glass/out/proto_${{ matrix.place }}/
+            .claude/skills/ricks-clips/episodes/cottingley-fairies/out/${{ matrix.place }}.blend
+            .claude/skills/ricks-clips/episodes/cottingley-fairies/out/proto_${{ matrix.place }}/
           if-no-files-found: warn
           retention-days: 7
 
@@ -163,14 +163,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { place: prairie, range: "0-183" }
-          - { place: prairie, range: "184-366" }
-          - { place: camp, range: "367-446" }
-          - { place: camp, range: "447-525" }
-          - { place: trail, range: "526-659" }
-          - { place: trail, range: "660-793" }
-          - { place: river, range: "794-948" }
-          - { place: river, range: "949-1102" }
+          - { place: stream, range: "0-304" }
+          - { place: stream, range: "305-608" }
+          - { place: house, range: "609-715" }
+          - { place: house, range: "716-822" }
+          - { place: study, range: "823-933" }
+          - { place: study, range: "934-1043" }
+          - { place: garden, range: "1044-1155" }
+          - { place: garden, range: "1156-1266" }
     steps:
       - uses: actions/checkout@v4
 
@@ -202,12 +202,12 @@ jobs:
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 300
         run: |
-          cp -a "$GITHUB_WORKSPACE/place_dl/.claude/skills/ricks-clips/episodes/hugh-glass/out/." episodes/hugh-glass/out/
-          ls -lh episodes/hugh-glass/out/${{ matrix.place }}.blend
+          cp -a "$GITHUB_WORKSPACE/place_dl/.claude/skills/ricks-clips/episodes/cottingley-fairies/out/." episodes/cottingley-fairies/out/
+          ls -lh episodes/cottingley-fairies/out/${{ matrix.place }}.blend
           time blender -b --python blender/rc/cli.py -- render \
-            episodes/hugh-glass/out/${{ matrix.place }}.blend episodes/hugh-glass/out/frames_${{ matrix.place }} "${{ matrix.range }}" \
+            episodes/cottingley-fairies/out/${{ matrix.place }}.blend episodes/cottingley-fairies/out/frames_${{ matrix.place }} "${{ matrix.range }}" \
             --engine CYCLES --res 540x960 --samples 32 2>&1 | tee "$GITHUB_WORKSPACE/render_${{ matrix.place }}_${{ matrix.range }}.log"
-          ls episodes/hugh-glass/out/frames_${{ matrix.place }} | wc -l
+          ls episodes/cottingley-fairies/out/frames_${{ matrix.place }} | wc -l
 
       - name: Upload frames ${{ matrix.place }} ${{ matrix.range }}
         if: always()
@@ -217,7 +217,7 @@ jobs:
           include-hidden-files: true
           path: |
             render_*.log
-            .claude/skills/ricks-clips/episodes/hugh-glass/out/frames_${{ matrix.place }}/
+            .claude/skills/ricks-clips/episodes/cottingley-fairies/out/frames_${{ matrix.place }}/
           if-no-files-found: warn
           retention-days: 7
 
@@ -242,7 +242,7 @@ jobs:
       - name: Encode per-place segments + full silent cut
         run: |
           mkdir -p seg
-          for p in prairie camp trail river; do
+          for p in stream house study garden; do
             mkdir -p frames_$p
             find dl -path "*frames-$p-*/frames_$p/f*.png" -exec cp {} frames_$p/ \; 2>/dev/null || true
             n=$(ls frames_$p | wc -l); echo "$p: $n frames"
@@ -253,7 +253,7 @@ jobs:
             fi
           done
           ls -lh seg/
-          ffprobe -v error -show_entries format=duration -of csv=p=0 seg/prairie.mp4 || true
+          ffprobe -v error -show_entries format=duration -of csv=p=0 seg/stream.mp4 || true
 
       - name: Upload segments
         if: always()

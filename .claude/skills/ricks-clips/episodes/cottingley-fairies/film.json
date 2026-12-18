@@ -1,0 +1,1297 @@
+{
+ "title": "COTTINGLEY FAIRIES — THE PHOTOGRAPH THAT FOOLED SHERLOCK HOLMES CREATOR",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "end": 1267,
+ "kit3d": true,
+ "words": "voice/words.json",
+ "puppet_pkg": [
+  "cast",
+  "../../templates/vector2d_characters/code"
+ ],
+ "post": {
+  "dof": 0
+ },
+ "camera_idea": {
+  "name": "Cardboard fairies, real belief",
+  "why": "Opens on two girls with a fairy photograph; closes on the fifth photograph still defended.",
+  "signature": "On genuine the camera holds wide on the garden."
+ },
+ "cast": {
+  "lou": {
+   "puppet": "cast:lou",
+   "height": 1.78,
+   "heads_tall": 2.9
+  },
+  "carrier_tall": {
+   "puppet": "cast:carrier_tall",
+   "height": 1.9,
+   "heads_tall": 3.0
+  },
+  "carrier_stocky": {
+   "puppet": "cast:carrier_stocky",
+   "height": 1.72,
+   "heads_tall": 2.8
+  },
+  "carrier_short": {
+   "puppet": "cast:carrier_short",
+   "height": 1.65,
+   "heads_tall": 2.8
+  },
+  "boy": {
+   "puppet": "cast:boy",
+   "height": 1.55,
+   "heads_tall": 2.6
+  },
+  "farmer": {
+   "puppet": "cast:farmer",
+   "height": 1.7,
+   "heads_tall": 2.9
+  },
+  "sergeant": {
+   "puppet": "cast:sergeant",
+   "height": 1.75,
+   "heads_tall": 2.8
+  },
+  "spy": {
+   "puppet": "cast:spy",
+   "height": 1.7,
+   "heads_tall": 2.9
+  },
+  "interpreter": {
+   "puppet": "cast:interpreter",
+   "height": 1.78,
+   "heads_tall": 2.9
+  },
+  "waitress": {
+   "puppet": "cast:waitress",
+   "height": 1.7,
+   "heads_tall": 2.9
+  },
+  "grandchild": {
+   "puppet": "cast:grandchild",
+   "height": 1.45,
+   "heads_tall": 2.5
+  },
+  "old_lou": {
+   "puppet": "cast:old_lou",
+   "height": 1.68,
+   "heads_tall": 2.8
+  }
+ },
+ "places": {
+  "stream": {
+   "set": "ghost",
+   "zone": "greenland",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "letters": 512
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "house": {
+   "set": "ghost",
+   "zone": "cottage",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "darkness": 635
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "study": {
+   "set": "ghost",
+   "zone": "village",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "argues": 862
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "garden": {
+   "set": "ghost",
+   "zone": "field",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "mother": 1205
+   },
+   "post": {
+    "dust": 0.2
+   }
+  }
+ },
+ "props": {
+  "basket": {
+   "pos": [
+    1.3,
+    4.2,
+    0
+   ]
+  },
+  "table": {
+   "pos": [
+    0,
+    2,
+    0
+   ]
+  },
+  "hay": {
+   "pos": [
+    0,
+    4,
+    0
+   ]
+  }
+ },
+ "takes": [
+  {
+   "id": "t_stream",
+   "place": "stream",
+   "stations": [
+    {
+     "at": 0,
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "grandchild",
+     "framing": "W",
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "july",
+      1
+     ],
+     "pos": [
+      1.8,
+      -0.6,
+      1.5
+     ],
+     "aim": [
+      -0.3,
+      0.5,
+      1.25
+     ],
+     "lens": 35,
+     "subject": "boy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.3,
+     "travel": 0.8,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "stream",
+      1
+     ],
+     "pos": [
+      -2.2,
+      0.8,
+      1.5
+     ],
+     "aim": [
+      1.0,
+      1.8,
+      1.3
+     ],
+     "lens": 35,
+     "subject": "grandchild",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9
+    },
+    {
+     "at": [
+      "plate",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "boy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9,
+     "dof": 0.35
+    }
+   ],
+   "join_out": "push"
+  },
+  {
+   "id": "t_house",
+   "place": "house",
+   "join_in": "push",
+   "join_in_frames": 6,
+   "stations": [
+    {
+     "at": [
+      "father",
+      2
+     ],
+     "pos": [
+      -1.2,
+      -2.4,
+      1.4
+     ],
+     "aim": [
+      1.4,
+      4.2,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "farmer",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "cardboard",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "farmer",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9
+    },
+    {
+     "at": [
+      "doyle",
+      1
+     ],
+     "pos": [
+      -3.0,
+      -3.0,
+      2.5
+     ],
+     "aim": [
+      0.5,
+      4.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "interpreter",
+     "framing": "P",
+     "lead": 6,
+     "hold": 0.3,
+     "travel": 0.8,
+     "drift": [
+      0.12,
+      0.08,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t_study",
+   "place": "study",
+   "join_in": "push",
+   "join_in_frames": 6,
+   "stations": [
+    {
+     "at": [
+      "creator",
+      1
+     ],
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "interpreter",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "publishes",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "interpreter",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "world",
+      1
+     ],
+     "pos": [
+      3.0,
+      -1.0,
+      1.8
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "sergeant",
+     "framing": "M",
+     "lead": 3,
+     "travel": 1.0,
+     "dof": 0.35
+    }
+   ]
+  },
+  {
+   "id": "t_garden",
+   "place": "garden",
+   "join_in": "push",
+   "join_in_frames": 4,
+   "stations": [
+    {
+     "at": [
+      "1983",
+      1
+     ],
+     "pos": [
+      -1.2,
+      -1.6,
+      1.7
+     ],
+     "aim": [
+      1.2,
+      3.8,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "spy",
+     "framing": "W",
+     "lead": 9,
+     "hold": 0.3
+    },
+    {
+     "at": [
+      "admit",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.5,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "old_lou",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.2,
+     "travel": 0.9,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "genuine",
+      1
+     ],
+     "pos": [
+      -3.0,
+      -3.0,
+      2.5
+     ],
+     "aim": [
+      0.5,
+      4.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "spy",
+     "framing": "P",
+     "lead": 6,
+     "hold": 0.4,
+     "travel": 0.8,
+     "drift": [
+      0.12,
+      0.08,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "who": "grandchild",
+   "at": 0,
+   "pos": [
+    -0.4,
+    0.35,
+    0
+   ],
+   "place": "stream",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/C",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "boy",
+   "at": 0,
+   "pos": [
+    0.8,
+    1.2,
+    0
+   ],
+   "place": "stream",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": 0,
+   "pos": [
+    2.2,
+    0.2,
+    0
+   ],
+   "place": "stream",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:walk/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": 0,
+   "pos": [
+    -2.0,
+    2.0,
+    0
+   ],
+   "place": "stream",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": 0,
+   "pos": [
+    1.2,
+    2.2,
+    0
+   ],
+   "place": "stream",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_stocky",
+   "at": 0,
+   "pos": [
+    -2.6,
+    4.2,
+    0
+   ],
+   "place": "stream",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "boy",
+   "at": [
+    "july",
+    1
+   ],
+   "pose": "m:inspect/A",
+   "face": "k:surprised"
+  },
+  {
+   "who": "grandchild",
+   "at": [
+    "stream",
+    1
+   ],
+   "pose": "m:walk/A",
+   "face": "k:standard"
+  },
+  {
+   "who": "boy",
+   "at": [
+    "camera",
+    1
+   ],
+   "pose": "m:inspect/A",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "grandchild",
+   "at": [
+    "plate",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "plate",
+    1
+   ],
+   "face": "k:think"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "father",
+    2,
+    -4
+   ],
+   "pos": [
+    0.0,
+    1.2,
+    0
+   ],
+   "place": "house",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "grandchild",
+   "at": [
+    "father",
+    2,
+    -4
+   ],
+   "pos": [
+    0.8,
+    1.8,
+    0
+   ],
+   "place": "house",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "boy",
+   "at": [
+    "father",
+    2,
+    -4
+   ],
+   "pos": [
+    -0.8,
+    2.2,
+    0
+   ],
+   "place": "house",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "father",
+    2,
+    -4
+   ],
+   "pos": [
+    -1.5,
+    4.5,
+    0
+   ],
+   "place": "house",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "father",
+    2,
+    -4
+   ],
+   "pos": [
+    2.0,
+    3.4,
+    0
+   ],
+   "place": "house",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_stocky",
+   "at": [
+    "father",
+    2,
+    -4
+   ],
+   "pos": [
+    -2.6,
+    3.2,
+    0
+   ],
+   "place": "house",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "father",
+    2,
+    -4
+   ],
+   "pos": [
+    3.5,
+    5.5,
+    0
+   ],
+   "place": "house",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "cardboard",
+    1
+   ],
+   "pose": "m:inspect/A",
+   "face": "k:shocked"
+  },
+  {
+   "who": "grandchild",
+   "at": [
+    "bans",
+    1
+   ],
+   "face": "k:think"
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "doyle",
+    1
+   ],
+   "pose": "m:inspect/A",
+   "face": "k:surprised"
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "creator",
+    1,
+    -4
+   ],
+   "pos": [
+    0.0,
+    1.2,
+    0
+   ],
+   "place": "study",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "creator",
+    1,
+    -4
+   ],
+   "pos": [
+    0.8,
+    1.8,
+    0
+   ],
+   "place": "study",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "lou",
+   "at": [
+    "creator",
+    1,
+    -4
+   ],
+   "pos": [
+    -2.4,
+    4.8,
+    0
+   ],
+   "place": "study",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "creator",
+    1,
+    -4
+   ],
+   "pos": [
+    2.4,
+    4.6,
+    0
+   ],
+   "place": "study",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_stocky",
+   "at": [
+    "creator",
+    1,
+    -4
+   ],
+   "pos": [
+    -3.2,
+    2.8,
+    0
+   ],
+   "place": "study",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "grandchild",
+   "at": [
+    "creator",
+    1,
+    -4
+   ],
+   "pos": [
+    3.2,
+    5.2,
+    0
+   ],
+   "place": "study",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "publishes",
+    1
+   ],
+   "pose": "m:inspect/A",
+   "face": "k:surprised"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "proof",
+    1
+   ],
+   "face": "k:think"
+  },
+  {
+   "who": "lou",
+   "at": [
+    "world",
+    1
+   ],
+   "pose": "m:walk/A",
+   "face": "k:surprised"
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "decades",
+    1
+   ],
+   "face": "k:think"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "1983",
+    1,
+    -4
+   ],
+   "pos": [
+    0.0,
+    1.2,
+    0
+   ],
+   "place": "garden",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "old_lou",
+   "at": [
+    "1983",
+    1,
+    -4
+   ],
+   "pos": [
+    0.8,
+    1.8,
+    0
+   ],
+   "place": "garden",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "lou",
+   "at": [
+    "1983",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.5,
+    4.5,
+    0
+   ],
+   "place": "garden",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "1983",
+    1,
+    -4
+   ],
+   "pos": [
+    2.0,
+    3.4,
+    0
+   ],
+   "place": "garden",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_stocky",
+   "at": [
+    "1983",
+    1,
+    -4
+   ],
+   "pos": [
+    -2.8,
+    3.0,
+    0
+   ],
+   "place": "garden",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "1983",
+    1,
+    -4
+   ],
+   "pos": [
+    3.2,
+    5.2,
+    0
+   ],
+   "place": "garden",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "old_lou",
+   "at": [
+    "admit",
+    1
+   ],
+   "pose": "m:inspect/A",
+   "face": "k:think"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "cardboard",
+    2
+   ],
+   "face": "k:think"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "fifth",
+    1
+   ],
+   "pose": "m:inspect/A",
+   "face": "k:surprised"
+  },
+  {
+   "who": "old_lou",
+   "at": [
+    "genuine",
+    1
+   ],
+   "face": "k:think"
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Two girls hand a father a photograph of four dancing fairies.",
+   "words": [
+    0,
+    10
+   ],
+   "subject": "grandchild"
+  },
+  {
+   "text": "It is July 1917 in Cottingley, England, and Frances is still a child.",
+   "words": [
+    11,
+    23
+   ],
+   "subject": "boy"
+  },
+  {
+   "text": "She and her cousin Elsie keep returning from the stream with wet shoes.",
+   "words": [
+    24,
+    36
+   ],
+   "subject": "grandchild"
+  },
+  {
+   "text": "They say fairies live there, so Elsie borrows her father's camera.",
+   "words": [
+    37,
+    47
+   ],
+   "subject": "boy"
+  },
+  {
+   "text": "The developed plate shows tiny winged figures dancing before Frances.",
+   "words": [
+    48,
+    57
+   ],
+   "subject": "grandchild"
+  },
+  {
+   "text": "Her father calls them cardboard cutouts and bans the camera.",
+   "words": [
+    58,
+    67
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "Two years later, the photographs reach Sir Arthur Conan Doyle.",
+   "words": [
+    68,
+    77
+   ],
+   "subject": "interpreter"
+  },
+  {
+   "text": "The creator of Sherlock Holmes publishes them as proof fairies are real.",
+   "words": [
+    78,
+    89
+   ],
+   "subject": "interpreter"
+  },
+  {
+   "text": "Three more photographs follow, and the world believes for decades.",
+   "words": [
+    90,
+    99
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "In 1983, the cousins admit the fairies were cardboard held by hatpins.",
+   "words": [
+    100,
+    111
+   ],
+   "subject": "old_lou"
+  },
+  {
+   "text": "But Frances insists the fifth photograph was genuine.",
+   "words": [
+    112,
+    119
+   ],
+   "subject": "spy"
+  }
+ ],
+ "kicks": [
+  {
+   "at": [
+    "plate",
+    1
+   ],
+   "amp": 0.3
+  }
+ ],
+ "fx": [
+  {
+   "at": [
+    "plate",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    -0.4,
+    0.35,
+    1.2
+   ]
+  },
+  {
+   "at": [
+    "publishes",
+    1
+   ],
+   "kind": "spark",
+   "pos": [
+    0.0,
+    1.2,
+    1.8
+   ]
+  },
+  {
+   "at": [
+    "fifth",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    0.5,
+    3.0,
+    1.6
+   ]
+  }
+ ],
+ "moods": [
+  {
+   "at": [
+    "july",
+    1
+   ],
+   "look": "warm_up"
+  },
+  {
+   "at": [
+    "cardboard",
+    1
+   ],
+   "look": "cold_blue"
+  },
+  {
+   "at": [
+    "publishes",
+    1
+   ],
+   "look": "warm_up"
+  },
+  {
+   "at": [
+    "admit",
+    1
+   ],
+   "look": "cold_blue"
+  },
+  {
+   "at": [
+    "genuine",
+    1
+   ],
+   "look": "cold_blue"
+  }
+ ],
+ "camera_standard": "fortress",
+ "camera_life": {
+  "rest_mult": 3.0,
+  "push": 0.0022
+ },
+ "joins": [
+  {
+   "take": "t_house",
+   "kind": "dissolve",
+   "frames": 6,
+   "why": "Opens on two girls with a fairy photograph; closes on the fifth photograph still defended."
+  },
+  {
+   "take": "t_study",
+   "kind": "dissolve",
+   "frames": 6,
+   "why": "Opens on two girls with a fairy photograph; closes on the fifth photograph still defended."
+  },
+  {
+   "take": "t_garden",
+   "kind": "dissolve",
+   "frames": 4,
+   "why": "Opens on two girls with a fairy photograph; closes on the fifth photograph still defended."
+  }
+ ],
+ "tween": {
+  "ones": true,
+  "face_frames": 0,
+  "move_blend": 6
+ },
+ "motion_polish": {
+  "enabled": true,
+  "head_follow": 0.14,
+  "hand_follow": 0.08,
+  "breath": 0.55,
+  "breath_rate": 2.15,
+  "auto_blink": true
+ },
+ "variants": {
+  "enrich": {
+   "post": {
+    "ao": 1.5,
+    "ao_r1": 0.5,
+    "ao_r2": 3.0,
+    "shadow_follow": 55,
+    "env": 0.2
+   },
+   "set_detail": true
+  }
+ }
+}

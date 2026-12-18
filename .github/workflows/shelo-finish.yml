@@ -1,4 +1,4 @@
-name: Shelo Finish — Hugh Glass — Left for Dead, He Crawled 200 Miles (1823) segments (from render run)
+name: Shelo Finish — Cottingley Fairies — The Photograph That Fooled Sherlock Holmes Creator (1917) segments (from render run)
 
 on:
   workflow_dispatch:
@@ -31,7 +31,7 @@ jobs:
       - name: Encode per-place segments
         run: |
           mkdir -p seg
-          for p in prairie camp trail river; do
+          for p in stream house study garden; do
             mkdir -p frames_$p
             find dl -path "*frames-$p-*/frames_$p/f*.png" -exec cp {} frames_$p/ \; 2>/dev/null || true
             n=$(ls frames_$p | wc -l); echo "$p: $n frames"
