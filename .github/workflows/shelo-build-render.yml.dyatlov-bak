@@ -1,0 +1,206 @@
+name: Shelo Build+Render — Dyatlov Pass (from export run) (from export run)
+
+on:
+  workflow_dispatch:
+    inputs:
+      export_run_id:
+        description: "Run id that produced the lock-* artifacts"
+        required: true
+        default: ""
+
+env:
+  SKILL: .claude/skills/ricks-clips
+  EP: .claude/skills/ricks-clips/episodes/dyatlov-pass
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash --noprofile --norc -eo pipefail {0}
+    strategy:
+      fail-fast: false
+      matrix:
+        place: [slope, forest, search, inquiry]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Blender + python venv
+        working-directory: ${{ env.SKILL }}
+        run: |
+          sudo bash scripts/cloud_environment_setup.sh 2>&1 | tail -2
+          sudo apt-get update -qq && sudo apt-get install -y -qq python3-venv python3-full > /dev/null 2>&1 || true
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --disable-pip-version-check -r requirements-cloud.txt 2>&1 | tail -2
+          sudo apt-get install -y -qq python3-numpy > /dev/null 2>&1 || true
+          blender --version | head -1
+          if ! blender --version 2>/dev/null | grep -q '5\.2'; then
+            echo "Official Blender 5.2 missing (distro fallback?) - installing tarball with mirror retries"
+            ok=0
+            for base in https://download.blender.org/release/Blender5.2 https://mirrors.dotsrc.org/blender/blender-release/Blender5.2 https://ftp.nluug.nl/pub/graphics/blender/release/Blender5.2 https://mirror.clarkson.edu/blender/release/Blender5.2; do
+              if curl -fsSL --retry 3 --retry-delay 5 -o /tmp/blender.tar.xz "$base/blender-5.2.2-linux-x64.tar.xz"; then ok=1; echo "got tarball from $base"; break; fi
+            done
+            [ "$ok" = 1 ] || { echo "all Blender mirrors failed"; exit 1; }
+            sudo tar -xJf /tmp/blender.tar.xz -C /opt
+            sudo ln -sf /opt/blender-5.2.2-linux-x64/blender /usr/local/bin/blender
+            hash -r
+          fi
+          blender --version | grep -q '5\.2' || { echo "Blender 5.2 still not active"; exit 1; }
+          blender --version | head -1
+          blender --version | head -1
+
+      - name: Bake film plan (assemble needs out/plan/camera_baked.json in this job)
+        working-directory: ${{ env.SKILL }}
+        continue-on-error: true
+        run: .venv/bin/python tools/film_plan.py check episodes/dyatlov-pass/film.json 2>&1 | tail -2
+
+      - name: Merge all lock groups (from export run ${{ inputs.export_run_id }})
+        uses: actions/download-artifact@v4
+        with:
+          pattern: lock-*
+          path: locks_dl
+          merge-multiple: false
+          run-id: ${{ inputs.export_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Assemble ${{ matrix.place }}
+        working-directory: ${{ env.SKILL }}
+        timeout-minutes: 90
+        run: |
+          export PATH="$PWD/.venv/bin:$PATH"
+          mkdir -p episodes/dyatlov-pass/out/proto_${{ matrix.place }}/lock
+          for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/dyatlov-pass/out/lock; do
+            [ -d "$g" ] && cp -a "$g/." episodes/dyatlov-pass/out/proto_${{ matrix.place }}/lock/
+          done
+          ls episodes/dyatlov-pass/out/proto_${{ matrix.place }}/lock/cards | wc -l
+          blender -b --factory-startup --python blender/rc/cli.py -- assemble \
+            episodes/dyatlov-pass/places/${{ matrix.place }}/place.json \
+            episodes/dyatlov-pass/out/${{ matrix.place }}.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble_${{ matrix.place }}.log"
+          ls -lh episodes/dyatlov-pass/out/${{ matrix.place }}.blend
+
+      - name: Upload place ${{ matrix.place }}
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: place-${{ matrix.place }}
+          include-hidden-files: true
+          path: |
+            assemble_*.log
+            .claude/skills/ricks-clips/episodes/dyatlov-pass/out/${{ matrix.place }}.blend
+            .claude/skills/ricks-clips/episodes/dyatlov-pass/out/proto_${{ matrix.place }}/
+          if-no-files-found: warn
+          retention-days: 7
+
+  render:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    defaults:
+      run:
+        shell: bash --noprofile --norc -eo pipefail {0}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { place: slope,   range: "0-170" }
+          - { place: slope,   range: "171-341" }
+          - { place: slope,   range: "342-492" }
+          - { place: forest,  range: "493-610" }
+          - { place: forest,  range: "611-727" }
+          - { place: search,  range: "728-880" }
+          - { place: search,  range: "881-1010" }
+          - { place: inquiry, range: "1011-1170" }
+          - { place: inquiry, range: "1171-1330" }
+          - { place: inquiry, range: "1331-1474" }
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Blender only
+        run: |
+          sudo bash "$SKILL/scripts/cloud_environment_setup.sh" 2>&1 | tail -2
+          blender --version | head -1
+          if ! blender --version 2>/dev/null | grep -q '5\.2'; then
+            echo "Official Blender 5.2 missing (distro fallback?) - installing tarball with mirror retries"
+            ok=0
+            for base in https://download.blender.org/release/Blender5.2 https://mirrors.dotsrc.org/blender/blender-release/Blender5.2 https://ftp.nluug.nl/pub/graphics/blender/release/Blender5.2 https://mirror.clarkson.edu/blender/release/Blender5.2; do
+              if curl -fsSL --retry 3 --retry-delay 5 -o /tmp/blender.tar.xz "$base/blender-5.2.2-linux-x64.tar.xz"; then ok=1; echo "got tarball from $base"; break; fi
+            done
+            [ "$ok" = 1 ] || { echo "all Blender mirrors failed"; exit 1; }
+            sudo tar -xJf /tmp/blender.tar.xz -C /opt
+            sudo ln -sf /opt/blender-5.2.2-linux-x64/blender /usr/local/bin/blender
+            hash -r
+          fi
+          blender --version | grep -q '5\.2' || { echo "Blender 5.2 still not active"; exit 1; }
+          blender --version | head -1
+
+      - name: Download place ${{ matrix.place }}
+        uses: actions/download-artifact@v4
+        with:
+          name: place-${{ matrix.place }}
+          path: place_dl
+
+      - name: Render ${{ matrix.place }} ${{ matrix.range }}
+        working-directory: ${{ env.SKILL }}
+        timeout-minutes: 300
+        run: |
+          cp -a "$GITHUB_WORKSPACE/place_dl/.claude/skills/ricks-clips/episodes/dyatlov-pass/out/." episodes/dyatlov-pass/out/
+          ls -lh episodes/dyatlov-pass/out/${{ matrix.place }}.blend
+          time blender -b --python blender/rc/cli.py -- render \
+            episodes/dyatlov-pass/out/${{ matrix.place }}.blend episodes/dyatlov-pass/out/frames_${{ matrix.place }} "${{ matrix.range }}" \
+            --engine CYCLES --res 540x960 --samples 32 2>&1 | tee "$GITHUB_WORKSPACE/render_${{ matrix.place }}_${{ matrix.range }}.log"
+          ls episodes/dyatlov-pass/out/frames_${{ matrix.place }} | wc -l
+
+      - name: Upload frames ${{ matrix.place }} ${{ matrix.range }}
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.place }}-${{ matrix.range }}
+          include-hidden-files: true
+          path: |
+            render_*.log
+            .claude/skills/ricks-clips/episodes/dyatlov-pass/out/frames_${{ matrix.place }}/
+          if-no-files-found: warn
+          retention-days: 7
+
+  finish:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash --noprofile --norc -eo pipefail {0}
+    steps:
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null 2>&1; ffmpeg -version | head -1
+
+      - name: Collect all frames
+        uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: dl
+          merge-multiple: false
+
+      - name: Encode per-place segments + full silent cut
+        run: |
+          mkdir -p seg
+          for p in slope forest search inquiry; do
+            mkdir -p frames_$p
+            find dl -path "*frames-$p-*/frames_$p/f*.png" -exec cp {} frames_$p/ \; 2>/dev/null || true
+            n=$(ls frames_$p | wc -l); echo "$p: $n frames"
+            if [ "$n" -gt 0 ]; then
+              first=""; for f in frames_$p/*.png; do first=$(basename "$f"); break; done; start=$(echo "$first" | sed 's/f0*\([0-9]*\)\.png/\1/'); [ -z "$start" ] && start=0
+              ffmpeg -y -v error -framerate 30 -start_number "$start" -i frames_$p/f%05d.png -c:v libx264 -pix_fmt yuv420p -crf 17 seg/$p.mp4
+            fi
+          done
+          ls -lh seg/
+          ffprobe -v error -show_entries format=duration -of csv=p=0 seg/slope.mp4 || true
+
+      - name: Upload segments
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode-segments
+          path: seg/
+          if-no-files-found: warn
+          retention-days: 14

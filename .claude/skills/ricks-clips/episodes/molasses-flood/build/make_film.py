@@ -18,32 +18,32 @@ def St(at,pos,aim,lens=35,subj='farmer',framing='M',**o):
 takes=[
  dict(id='t_street',place='street',stations=[
   St(0,[-0.7,-2.5,1.0],[0.1,0.7,1.25],lens=40,subj='farmer',framing='M',hold=0.15),
-  St(['races',1],[2.2,-0.8,1.4],[-0.2,1.4,1.2],lens=32,subj='waitress',lead=3,hold=0.15,travel=0.8,**C),
-  St(['hour',1],[-2.4,-0.6,1.3],[0.7,1.7,1.25],lens=36,subj='carrier_stocky',lead=3,hold=0.15,travel=0.8),
-  St(['lunchtime',1],[-2.6,-1.4,1.7],[0.6,2.4,1.15],lens=28,subj='boy',framing='W',lead=3,hold=0.15,travel=0.9),
-  St(['1919',1],[2.8,0.4,1.5],[-0.6,2.2,1.2],lens=30,subj='carrier_short',lead=3,hold=0.15,travel=0.8),
-  St(['crowded',1],[1.6,-1.8,1.2],[-0.4,1.0,1.3],lens=38,subj='grandchild',lead=3,hold=0.15,travel=0.8,**C)],join_out='push'),
+  St(['races',1],[2.2,-0.8,1.4],[-0.2,1.4,1.2],lens=32,subj='waitress',lead=3,hold=0.15,travel=1.6,**C),
+  St(['hour',1],[-2.4,-0.6,1.3],[0.7,1.7,1.25],lens=36,subj='carrier_stocky',lead=3,hold=0.15,travel=1.6),
+  St(['lunchtime',1],[-2.6,-1.4,1.7],[0.6,2.4,1.15],lens=28,subj='boy',framing='W',lead=3,hold=0.15,travel=1.6),
+  St(['1919',1],[2.8,0.4,1.5],[-0.6,2.2,1.2],lens=30,subj='carrier_short',lead=3,hold=0.15,travel=1.6),
+  St(['crowded',1],[1.6,-1.8,1.2],[-0.4,1.0,1.3],lens=38,subj='grandchild',lead=3,hold=0.15,travel=1.6,**C)],join_out='push'),
  dict(id='t_tank',place='tank',join_in='push',join_in_frames=6,stations=[
   St(['above',1],[-1.4,-2.8,0.9],[0.2,2.2,1.6],lens=30,subj='grandchild',framing='W',lead=6,hold=0.15),
-  St(['holding',1],[-2.6,-0.4,1.4],[0.7,1.8,1.3],lens=34,subj='carrier_tall',lead=3,hold=0.15,travel=0.8,**C),
-  St(['gallons',1],[2.4,-0.6,1.5],[-0.3,1.2,1.25],lens=35,subj='boy',lead=3,hold=0.15,travel=0.8,**C),
-  St(['leaks',1],[-2.2,0.2,1.3],[0.8,1.6,1.2],lens=38,subj='grandchild',lead=3,hold=0.15,travel=0.8),
-  St(['buckets',1],[1.8,-1.6,1.1],[-0.2,0.9,1.3],lens=40,subj='boy',lead=3,hold=0.15,travel=0.8,**C),
-  St(['steel',1],[-1.8,-2.2,1.6],[0.4,2.6,1.4],lens=30,subj='farmer',framing='W',lead=3,hold=0.15,travel=0.9),
-  St(['tests',1],[2.2,-1.2,1.25],[-0.3,1.3,1.3],lens=38,subj='carrier_stocky',lead=3,hold=0.15,travel=0.8,**C)]),
+  St(['holding',1],[-2.6,-0.4,1.4],[0.7,1.8,1.3],lens=34,subj='carrier_tall',lead=3,hold=0.15,travel=1.6,**C),
+  St(['gallons',1],[2.4,-0.6,1.5],[-0.3,1.2,1.25],lens=35,subj='boy',lead=3,hold=0.15,travel=1.6,**C),
+  St(['leaks',1],[-2.2,0.2,1.3],[0.8,1.6,1.2],lens=38,subj='grandchild',lead=3,hold=0.15,travel=1.6),
+  St(['buckets',1],[1.8,-1.6,1.1],[-0.2,0.9,1.3],lens=40,subj='boy',lead=3,hold=0.15,travel=1.6,**C),
+  St(['steel',1],[-1.8,-2.2,1.6],[0.4,2.6,1.4],lens=30,subj='farmer',framing='W',lead=3,hold=0.15,travel=1.6),
+  St(['tests',1],[2.2,-1.2,1.25],[-0.3,1.3,1.3],lens=38,subj='carrier_stocky',lead=3,hold=0.15,travel=1.6,**C)]),
  dict(id='t_wave',place='wave',join_in='push',join_in_frames=6,stations=[
   St(['rivets',1],[0.9,-2.4,1.0],[-0.1,0.8,1.3],lens=40,subj='farmer',lead=6,hold=0.15),
-  St(['machine-gun',1],[2.2,-1.8,1.2],[-0.3,1.1,1.3],lens=38,subj='sergeant',lead=3,hold=0.15,travel=0.7,**C),
-  St(['tears',1],[-2.8,-1.2,1.8],[0.6,2.8,1.1],lens=26,subj='waitress',framing='W',lead=3,hold=0.15,travel=0.9),
-  St(['crush',1],[2.6,0.2,1.4],[-0.4,1.8,1.2],lens=32,subj='carrier_tall',lead=3,hold=0.15,travel=0.8,**C),
-  St(['run',1],[-1.6,-2.0,1.1],[0.3,0.9,1.3],lens=40,subj='boy',lead=3,hold=0.15,travel=0.8),
-  St(['faster',1],[2.0,-1.4,1.3],[-0.3,1.2,1.25],lens=36,subj='grandchild',lead=3,hold=0.15,travel=0.8,**C)]),
+  St(['machine-gun',1],[2.2,-1.8,1.2],[-0.3,1.1,1.3],lens=38,subj='sergeant',lead=3,hold=0.15,travel=1.6,**C),
+  St(['tears',1],[-2.8,-1.2,1.8],[0.6,2.8,1.1],lens=26,subj='waitress',framing='W',lead=3,hold=0.15,travel=1.6),
+  St(['crush',1],[2.6,0.2,1.4],[-0.4,1.8,1.2],lens=32,subj='carrier_tall',lead=3,hold=0.15,travel=1.6,**C),
+  St(['run',1],[-1.6,-2.0,1.1],[0.3,0.9,1.3],lens=40,subj='boy',lead=3,hold=0.15,travel=1.6),
+  St(['faster',1],[2.0,-1.4,1.3],[-0.3,1.2,1.25],lens=36,subj='grandchild',lead=3,hold=0.15,travel=1.6,**C)]),
  dict(id='t_aftermath',place='aftermath',join_in='push',join_in_frames=4,stations=[
   St(['twenty-one',1],[-1.2,-2.4,1.2],[0.2,1.0,1.3],lens=38,subj='sergeant',lead=6,hold=0.15),
-  St(['150',1],[-2.2,0.2,1.4],[0.7,1.9,1.2],lens=34,subj='farmer',lead=3,hold=0.15,travel=0.8),
-  St(['injured',1],[2.4,-0.8,1.5],[-0.3,1.6,1.2],lens=32,subj='waitress',lead=3,hold=0.15,travel=0.8,**C),
-  St(['bomb',1],[-2.4,-1.6,1.6],[0.5,2.2,1.2],lens=30,subj='interpreter',framing='W',lead=3,hold=0.15,travel=0.9),
-  St(['tomorrow',1],[1.4,-2.2,1.05],[-0.1,0.8,1.3],lens=40,subj='spy',lead=3,hold=0.3,travel=0.8,**C)])]
+  St(['150',1],[-2.2,0.2,1.4],[0.7,1.9,1.2],lens=34,subj='farmer',lead=3,hold=0.15,travel=1.6),
+  St(['injured',1],[2.4,-0.8,1.5],[-0.3,1.6,1.2],lens=32,subj='waitress',lead=3,hold=0.15,travel=1.6,**C),
+  St(['bomb',1],[-2.4,-1.6,1.6],[0.5,2.2,1.2],lens=30,subj='interpreter',framing='W',lead=3,hold=0.15,travel=1.6),
+  St(['tomorrow',1],[1.4,-2.2,1.05],[-0.1,0.8,1.3],lens=40,subj='spy',lead=3,hold=0.3,travel=1.6,**C)])]
 A=[]
 def act(who,at,**o):
     if 'place' in o and 'pos' in o and 'move_s' not in o: o['move_s']=0.01

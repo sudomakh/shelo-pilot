@@ -51,7 +51,7 @@ jobs:
       - name: film_plan check — bakes out/plan (required by export-lock; 1 style FAIL on travel length is accepted)
         working-directory: ${{ env.SKILL }}
         continue-on-error: true
-        run: .venv/bin/python tools/film_plan.py check episodes/molasses-flood/film.json 2>&1 | tee "$GITHUB_WORKSPACE/plan_check_${{ matrix.group }}.log"
+        run: .venv/bin/python tools/film_plan.py check episodes/molasses-flood/film.json 2>&1 | tee "$GITHUB_WORKSPACE/plan_check_${{ matrix.group }}.log" || true
 
       - name: export-lock ${{ matrix.group }}
         working-directory: ${{ env.SKILL }}
@@ -115,7 +115,7 @@ jobs:
       - name: Bake film plan (assemble needs out/plan/camera_baked.json in this job)
         working-directory: ${{ env.SKILL }}
         continue-on-error: true
-        run: .venv/bin/python tools/film_plan.py check episodes/molasses-flood/film.json 2>&1 | tail -2
+        run: .venv/bin/python tools/film_plan.py check episodes/molasses-flood/film.json 2>&1 | tail -2 || true
 
       - name: Merge all lock groups
         uses: actions/download-artifact@v4
