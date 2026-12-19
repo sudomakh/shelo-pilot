@@ -19,13 +19,13 @@ jobs:
       matrix:
         include:
           - group: g1
-            who: "lou,old_lou"
+            who: "carrier_tall,carrier_stocky"
           - group: g2
-            who: "carrier_tall,carrier_stocky,carrier_short"
+            who: "carrier_short,boy,grandchild"
           - group: g3
-            who: "farmer,boy,sergeant,waitress"
+            who: "farmer,sergeant,waitress"
           - group: g4
-            who: "spy,interpreter,grandchild"
+            who: "spy,interpreter"
     steps:
       - uses: actions/checkout@v4
 
