@@ -7,6 +7,10 @@ on:
         description: "Run id that produced the frames-* artifacts"
         required: true
         default: ""
+      second_render_run_id:
+        description: "Optional second run id with additional frames-* artifacts"
+        required: false
+        default: ""
 
 jobs:
   finish:
@@ -28,12 +32,22 @@ jobs:
           run-id: ${{ inputs.render_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
+
+      - name: Collect additional frames (from render run ${{ inputs.second_render_run_id }})
+        if: ${{ inputs.second_render_run_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: dl2
+          merge-multiple: false
+          run-id: ${{ inputs.second_render_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Encode per-place segments
         run: |
           mkdir -p seg
           for p in stream house study garden; do
             mkdir -p frames_$p
-            find dl -path "*frames-$p-*/frames_$p/f*.png" -exec cp {} frames_$p/ \; 2>/dev/null || true
+            find dl dl2 -path "*frames-$p-*/frames_$p/f*.png" -exec cp {} frames_$p/ \; 2>/dev/null || true
             n=$(ls frames_$p | wc -l); echo "$p: $n frames"
             if [ "$n" -gt 0 ]; then
               first=""; for f in frames_$p/*.png; do first=$(basename "$f"); break; done

@@ -103,14 +103,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { place: stream, range: "0-304" }
-          - { place: stream, range: "305-608" }
-          - { place: house, range: "609-715" }
-          - { place: house, range: "716-822" }
-          - { place: study, range: "823-933" }
-          - { place: study, range: "934-1043" }
-          - { place: garden, range: "1044-1155" }
-          - { place: garden, range: "1156-1266" }
+          - { place: stream, range: "265-284" }
+          - { place: stream, range: "285-304" }
     steps:
       - uses: actions/checkout@v4
 
