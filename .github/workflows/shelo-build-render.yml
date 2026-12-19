@@ -1,4 +1,4 @@
-name: Shelo Build+Render — Cottingley Fairies — The Photograph That Fooled Sherlock Holmes Creator (1917) (from export run)
+name: Shelo Build+Render — Molasses Flood — How Can Syrup Kill 21 People (1919) (from export run)
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ on:
 
 env:
   SKILL: .claude/skills/ricks-clips
-  EP: .claude/skills/ricks-clips/episodes/cottingley-fairies
+  EP: .claude/skills/ricks-clips/episodes/molasses-flood
 
 jobs:
   build:
@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        place: [stream, house, study, garden]
+        place: [street, tank, wave, aftermath]
     steps:
       - uses: actions/checkout@v4
 
@@ -53,7 +53,7 @@ jobs:
       - name: Bake film plan (assemble needs out/plan/camera_baked.json in this job)
         working-directory: ${{ env.SKILL }}
         continue-on-error: true
-        run: .venv/bin/python tools/film_plan.py check episodes/cottingley-fairies/film.json 2>&1 | tail -2
+        run: .venv/bin/python tools/film_plan.py check episodes/molasses-flood/film.json 2>&1 | tail -2
 
       - name: Merge all lock groups (from export run ${{ inputs.export_run_id }})
         uses: actions/download-artifact@v4
@@ -69,15 +69,15 @@ jobs:
         timeout-minutes: 90
         run: |
           export PATH="$PWD/.venv/bin:$PATH"
-          mkdir -p episodes/cottingley-fairies/out/proto_${{ matrix.place }}/lock
-          for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/cottingley-fairies/out/lock; do
-            [ -d "$g" ] && cp -a "$g/." episodes/cottingley-fairies/out/proto_${{ matrix.place }}/lock/
+          mkdir -p episodes/molasses-flood/out/proto_${{ matrix.place }}/lock
+          for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/molasses-flood/out/lock; do
+            [ -d "$g" ] && cp -a "$g/." episodes/molasses-flood/out/proto_${{ matrix.place }}/lock/
           done
-          ls episodes/cottingley-fairies/out/proto_${{ matrix.place }}/lock/cards | wc -l
+          ls episodes/molasses-flood/out/proto_${{ matrix.place }}/lock/cards | wc -l
           blender -b --factory-startup --python blender/rc/cli.py -- assemble \
-            episodes/cottingley-fairies/places/${{ matrix.place }}/place.json \
-            episodes/cottingley-fairies/out/${{ matrix.place }}.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble_${{ matrix.place }}.log"
-          ls -lh episodes/cottingley-fairies/out/${{ matrix.place }}.blend
+            episodes/molasses-flood/places/${{ matrix.place }}/place.json \
+            episodes/molasses-flood/out/${{ matrix.place }}.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble_${{ matrix.place }}.log"
+          ls -lh episodes/molasses-flood/out/${{ matrix.place }}.blend
 
       - name: Upload place ${{ matrix.place }}
         if: always()
@@ -87,8 +87,8 @@ jobs:
           include-hidden-files: true
           path: |
             assemble_*.log
-            .claude/skills/ricks-clips/episodes/cottingley-fairies/out/${{ matrix.place }}.blend
-            .claude/skills/ricks-clips/episodes/cottingley-fairies/out/proto_${{ matrix.place }}/
+            .claude/skills/ricks-clips/episodes/molasses-flood/out/${{ matrix.place }}.blend
+            .claude/skills/ricks-clips/episodes/molasses-flood/out/proto_${{ matrix.place }}/
           if-no-files-found: warn
           retention-days: 7
 
@@ -103,8 +103,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { place: stream, range: "265-284" }
-          - { place: stream, range: "285-304" }
+          - { place: street, range: "0-133" }
+          - { place: street, range: "134-267" }
+          - { place: tank, range: "268-440" }
+          - { place: tank, range: "441-613" }
+          - { place: wave, range: "614-782" }
+          - { place: wave, range: "783-950" }
+          - { place: aftermath, range: "951-1134" }
+          - { place: aftermath, range: "1135-1318" }
     steps:
       - uses: actions/checkout@v4
 
@@ -136,12 +142,12 @@ jobs:
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 300
         run: |
-          cp -a "$GITHUB_WORKSPACE/place_dl/.claude/skills/ricks-clips/episodes/cottingley-fairies/out/." episodes/cottingley-fairies/out/
-          ls -lh episodes/cottingley-fairies/out/${{ matrix.place }}.blend
+          cp -a "$GITHUB_WORKSPACE/place_dl/.claude/skills/ricks-clips/episodes/molasses-flood/out/." episodes/molasses-flood/out/
+          ls -lh episodes/molasses-flood/out/${{ matrix.place }}.blend
           time blender -b --python blender/rc/cli.py -- render \
-            episodes/cottingley-fairies/out/${{ matrix.place }}.blend episodes/cottingley-fairies/out/frames_${{ matrix.place }} "${{ matrix.range }}" \
+            episodes/molasses-flood/out/${{ matrix.place }}.blend episodes/molasses-flood/out/frames_${{ matrix.place }} "${{ matrix.range }}" \
             --engine CYCLES --res 540x960 --samples 32 2>&1 | tee "$GITHUB_WORKSPACE/render_${{ matrix.place }}_${{ matrix.range }}.log"
-          ls episodes/cottingley-fairies/out/frames_${{ matrix.place }} | wc -l
+          ls episodes/molasses-flood/out/frames_${{ matrix.place }} | wc -l
 
       - name: Upload frames ${{ matrix.place }} ${{ matrix.range }}
         if: always()
@@ -151,7 +157,7 @@ jobs:
           include-hidden-files: true
           path: |
             render_*.log
-            .claude/skills/ricks-clips/episodes/cottingley-fairies/out/frames_${{ matrix.place }}/
+            .claude/skills/ricks-clips/episodes/molasses-flood/out/frames_${{ matrix.place }}/
           if-no-files-found: warn
           retention-days: 7
 
@@ -176,7 +182,7 @@ jobs:
       - name: Encode per-place segments + full silent cut
         run: |
           mkdir -p seg
-          for p in stream house study garden; do
+          for p in street tank wave aftermath; do
             mkdir -p frames_$p
             find dl -path "*frames-$p-*/frames_$p/f*.png" -exec cp {} frames_$p/ \; 2>/dev/null || true
             n=$(ls frames_$p | wc -l); echo "$p: $n frames"
@@ -186,7 +192,7 @@ jobs:
             fi
           done
           ls -lh seg/
-          ffprobe -v error -show_entries format=duration -of csv=p=0 seg/stream.mp4 || true
+          ffprobe -v error -show_entries format=duration -of csv=p=0 seg/street.mp4 || true
 
       - name: Upload segments
         if: always()

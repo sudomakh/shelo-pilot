@@ -1,4 +1,4 @@
-name: Shelo Finish — Cottingley Fairies — The Photograph That Fooled Sherlock Holmes Creator (1917) segments (from render run)
+name: Shelo Finish — Molasses Flood — How Can Syrup Kill 21 People (1919) segments (from render run)
 
 on:
   workflow_dispatch:
@@ -45,7 +45,7 @@ jobs:
       - name: Encode per-place segments
         run: |
           mkdir -p seg
-          for p in stream house study garden; do
+          for p in street tank wave aftermath; do
             mkdir -p frames_$p
             find dl dl2 -path "*frames-$p-*/frames_$p/f*.png" -exec cp {} frames_$p/ \; 2>/dev/null || true
             n=$(ls frames_$p | wc -l); echo "$p: $n frames"
