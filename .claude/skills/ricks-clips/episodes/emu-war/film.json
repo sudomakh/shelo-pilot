@@ -1,0 +1,1071 @@
+{
+ "title": "EMU WAR - HOW DID 20000 BIRDS BEAT AN ARMY",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "end": 889,
+ "kit3d": true,
+ "words": "voice/words.json",
+ "puppet_pkg": [
+  "cast",
+  "../../templates/vector2d_characters/code"
+ ],
+ "post": {
+  "dof": 0
+ },
+ "camera_idea": {
+  "name": "Emu number-first",
+  "why": "Opens mid-action on twenty thousand emus beating an army; closes teasing a dead pope on trial.",
+  "signature": "Frame 0 hero emu + farmer close-up low angle, push-in every shot, station per sentence."
+ },
+ "cast": {
+  "carrier_tall": {
+   "puppet": "cast:carrier_tall",
+   "height": 1.9,
+   "heads_tall": 3.0
+  },
+  "carrier_stocky": {
+   "puppet": "cast:carrier_stocky",
+   "height": 1.72,
+   "heads_tall": 2.8
+  },
+  "carrier_short": {
+   "puppet": "cast:carrier_short",
+   "height": 1.65,
+   "heads_tall": 2.8
+  },
+  "farmer": {
+   "puppet": "cast:farmer",
+   "height": 1.7,
+   "heads_tall": 2.9
+  },
+  "sergeant": {
+   "puppet": "cast:sergeant",
+   "height": 1.75,
+   "heads_tall": 2.8
+  },
+  "spy": {
+   "puppet": "cast:spy",
+   "height": 1.7,
+   "heads_tall": 2.9
+  }
+ },
+ "places": {
+  "wheatfield": {
+   "set": "ghost",
+   "zone": "field",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "letters": 24
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "ambush": {
+   "set": "ghost",
+   "zone": "road",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "argues": 439
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "retreat": {
+   "set": "ghost",
+   "zone": "camp",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "mother": 798
+   },
+   "post": {
+    "dust": 0.2
+   }
+  }
+ },
+ "props": {
+  "basket": {
+   "pos": [
+    1.3,
+    4.2,
+    0
+   ]
+  },
+  "table": {
+   "pos": [
+    0,
+    2,
+    0
+   ]
+  },
+  "hay": {
+   "pos": [
+    0,
+    4,
+    0
+   ]
+  }
+ },
+ "takes": [
+  {
+   "id": "t_wheat",
+   "place": "wheatfield",
+   "stations": [
+    {
+     "at": 0,
+     "pos": [
+      -0.7,
+      -2.4,
+      1.0
+     ],
+     "aim": [
+      0.15,
+      0.9,
+      1.2
+     ],
+     "lens": 40,
+     "subject": "farmer",
+     "framing": "M",
+     "hold": 0.15
+    },
+    {
+     "at": [
+      "birds",
+      1
+     ],
+     "pos": [
+      2.2,
+      -0.9,
+      1.35
+     ],
+     "aim": [
+      -0.2,
+      1.6,
+      1.15
+     ],
+     "lens": 32,
+     "subject": "carrier_short",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "1932",
+      1
+     ],
+     "pos": [
+      -2.6,
+      -1.5,
+      1.7
+     ],
+     "aim": [
+      0.6,
+      2.6,
+      1.1
+     ],
+     "lens": 28,
+     "subject": "farmer",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "destroying",
+      1
+     ],
+     "pos": [
+      2.6,
+      0.2,
+      1.45
+     ],
+     "aim": [
+      -0.5,
+      2.2,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "government",
+      1
+     ],
+     "pos": [
+      1.7,
+      -1.9,
+      1.2
+     ],
+     "aim": [
+      -0.3,
+      1.1,
+      1.3
+     ],
+     "lens": 38,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    }
+   ],
+   "join_out": "push"
+  },
+  {
+   "id": "t_ambush",
+   "place": "ambush",
+   "join_in": "push",
+   "join_in_frames": 6,
+   "stations": [
+    {
+     "at": [
+      "major",
+      1
+     ],
+     "pos": [
+      -1.3,
+      -2.7,
+      0.95
+     ],
+     "aim": [
+      0.2,
+      2.0,
+      1.5
+     ],
+     "lens": 30,
+     "subject": "sergeant",
+     "framing": "W",
+     "lead": 6,
+     "hold": 0.15
+    },
+    {
+     "at": [
+      "bullets",
+      1
+     ],
+     "pos": [
+      2.3,
+      -0.7,
+      1.4
+     ],
+     "aim": [
+      -0.3,
+      1.4,
+      1.25
+     ],
+     "lens": 36,
+     "subject": "carrier_tall",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "split",
+      1
+     ],
+     "pos": [
+      -2.7,
+      -1.1,
+      1.75
+     ],
+     "aim": [
+      0.6,
+      2.8,
+      1.1
+     ],
+     "lens": 26,
+     "subject": "carrier_stocky",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "truck",
+      1
+     ],
+     "pos": [
+      2.5,
+      0.3,
+      1.4
+     ],
+     "aim": [
+      -0.4,
+      1.9,
+      1.2
+     ],
+     "lens": 32,
+     "subject": "carrier_short",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    }
+   ]
+  },
+  {
+   "id": "t_retreat",
+   "place": "retreat",
+   "join_in": "push",
+   "join_in_frames": 4,
+   "stations": [
+    {
+     "at": [
+      "meredith",
+      2
+     ],
+     "pos": [
+      -1.1,
+      -2.4,
+      1.15
+     ],
+     "aim": [
+      0.2,
+      1.1,
+      1.3
+     ],
+     "lens": 38,
+     "subject": "sergeant",
+     "framing": "M",
+     "lead": 6,
+     "hold": 0.15
+    },
+    {
+     "at": [
+      "tanks",
+      1
+     ],
+     "pos": [
+      2.2,
+      -1.0,
+      1.4
+     ],
+     "aim": [
+      -0.3,
+      1.5,
+      1.25
+     ],
+     "lens": 36,
+     "subject": "carrier_tall",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "after",
+      1
+     ],
+     "pos": [
+      -2.5,
+      -1.5,
+      1.6
+     ],
+     "aim": [
+      0.5,
+      2.4,
+      1.15
+     ],
+     "lens": 28,
+     "subject": "spy",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "humiliated",
+      1
+     ],
+     "pos": [
+      1.9,
+      -1.6,
+      1.15
+     ],
+     "aim": [
+      -0.2,
+      1.0,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "sergeant",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "tomorrow",
+      1
+     ],
+     "pos": [
+      1.4,
+      -2.2,
+      1.05
+     ],
+     "aim": [
+      -0.1,
+      0.9,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.3,
+     "travel": 1.6,
+     "dof": 0.35
+    }
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "who": "farmer",
+   "at": 0,
+   "pos": [
+    -0.55,
+    0.8,
+    0
+   ],
+   "place": "wheatfield",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:walk/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": 0,
+   "pos": [
+    1.15,
+    1.7,
+    0
+   ],
+   "place": "wheatfield",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": 0,
+   "pos": [
+    -1.8,
+    2.7,
+    0
+   ],
+   "place": "wheatfield",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": 0,
+   "pos": [
+    2.3,
+    3.4,
+    0
+   ],
+   "place": "wheatfield",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": 0,
+   "pos": [
+    -2.7,
+    4.1,
+    0
+   ],
+   "place": "wheatfield",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_stocky",
+   "at": 0,
+   "pos": [
+    3.3,
+    5.0,
+    0
+   ],
+   "place": "wheatfield",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "twenty",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "birds",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "destroying",
+    1
+   ],
+   "face": "k:think"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "government",
+    1
+   ],
+   "pose": "m:inspect/A",
+   "face": "k:standard"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "major",
+    1,
+    -4
+   ],
+   "pos": [
+    0.0,
+    1.0,
+    0
+   ],
+   "place": "ambush",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "major",
+    1,
+    -4
+   ],
+   "pos": [
+    1.0,
+    1.8,
+    0
+   ],
+   "place": "ambush",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:inspect/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_stocky",
+   "at": [
+    "major",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.6,
+    2.6,
+    0
+   ],
+   "place": "ambush",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "major",
+    1,
+    -4
+   ],
+   "pos": [
+    2.3,
+    3.4,
+    0
+   ],
+   "place": "ambush",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:walk/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "major",
+    1,
+    -4
+   ],
+   "pos": [
+    -2.8,
+    3.9,
+    0
+   ],
+   "place": "ambush",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "major",
+    1,
+    -4
+   ],
+   "pos": [
+    3.3,
+    5.1,
+    0
+   ],
+   "place": "ambush",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "major",
+    1
+   ],
+   "face": "k:standard"
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "bullets",
+    1
+   ],
+   "face": "k:concentrate"
+  },
+  {
+   "who": "carrier_stocky",
+   "at": [
+    "split",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "truck",
+    1
+   ],
+   "pose": "m:walk/A",
+   "face": "k:shocked"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "meredith",
+    2,
+    -4
+   ],
+   "pos": [
+    0.0,
+    1.0,
+    0
+   ],
+   "place": "retreat",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "meredith",
+    2,
+    -4
+   ],
+   "pos": [
+    1.0,
+    1.9,
+    0
+   ],
+   "place": "retreat",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "meredith",
+    2,
+    -4
+   ],
+   "pos": [
+    -1.7,
+    2.7,
+    0
+   ],
+   "place": "retreat",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:inspect/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "meredith",
+    2,
+    -4
+   ],
+   "pos": [
+    2.4,
+    3.5,
+    0
+   ],
+   "place": "retreat",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_stocky",
+   "at": [
+    "meredith",
+    2,
+    -4
+   ],
+   "pos": [
+    -2.8,
+    4.0,
+    0
+   ],
+   "place": "retreat",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "meredith",
+    2,
+    -4
+   ],
+   "pos": [
+    1.7,
+    4.9,
+    0
+   ],
+   "place": "retreat",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "tanks",
+    1
+   ],
+   "face": "k:think"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "after",
+    1
+   ],
+   "face": "k:think"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "humiliated",
+    1
+   ],
+   "face": "k:think"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "tomorrow",
+    1
+   ],
+   "pose": "m:inspect/A",
+   "face": "k:surprised"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "trial",
+    1
+   ],
+   "face": "k:standard"
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Twenty thousand birds just beat the Australian army.",
+   "words": [
+    0,
+    7
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "It is 1932, and emus are destroying wheat farms across Western Australia.",
+   "words": [
+    8,
+    19
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "So the government sends soldiers armed with machine guns.",
+   "words": [
+    20,
+    28
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "Major Meredith brings two Lewis guns and ten thousand bullets.",
+   "words": [
+    29,
+    38
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "But the emus split up and sprint in every direction.",
+   "words": [
+    39,
+    48
+   ],
+   "subject": "carrier_stocky"
+  },
+  {
+   "text": "A gun mounted on a truck cannot even catch them.",
+   "words": [
+    49,
+    58
+   ],
+   "subject": "carrier_short"
+  },
+  {
+   "text": "Meredith says they face machine guns like tanks.",
+   "words": [
+    59,
+    66
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "After a month, the army withdraws, humiliated by birds.",
+   "words": [
+    67,
+    75
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "Tomorrow, a dead pope is put on trial.",
+   "words": [
+    76,
+    83
+   ],
+   "subject": "spy"
+  }
+ ],
+ "kicks": [
+  {
+   "at": [
+    "split",
+    1
+   ],
+   "amp": 0.35
+  }
+ ],
+ "fx": [
+  {
+   "at": [
+    "twenty",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    0.3,
+    2.1,
+    1.6
+   ]
+  },
+  {
+   "at": [
+    "bullets",
+    1
+   ],
+   "kind": "spark",
+   "pos": [
+    0.0,
+    2.2,
+    1.4
+   ]
+  },
+  {
+   "at": [
+    "tomorrow",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    -1.7,
+    2.7,
+    1.6
+   ]
+  }
+ ],
+ "moods": [
+  {
+   "at": [
+    "1932",
+    1
+   ],
+   "look": "warm_up"
+  },
+  {
+   "at": [
+    "split",
+    1
+   ],
+   "look": "cold_blue"
+  },
+  {
+   "at": [
+    "humiliated",
+    1
+   ],
+   "look": "cold_blue"
+  },
+  {
+   "at": [
+    "tomorrow",
+    1
+   ],
+   "look": "warm_up"
+  }
+ ],
+ "camera_standard": "fortress",
+ "camera_life": {
+  "rest_mult": 3.0,
+  "push": 0.0016
+ },
+ "joins": [
+  {
+   "take": "t_ambush",
+   "kind": "dissolve",
+   "frames": 6,
+   "why": "Opens mid-action on twenty thousand emus beating an army; closes teasing a dead pope on trial."
+  },
+  {
+   "take": "t_retreat",
+   "kind": "dissolve",
+   "frames": 4,
+   "why": "Opens mid-action on twenty thousand emus beating an army; closes teasing a dead pope on trial."
+  }
+ ],
+ "tween": {
+  "ones": true,
+  "face_frames": 0,
+  "move_blend": 6
+ },
+ "motion_polish": {
+  "enabled": true,
+  "head_follow": 0.14,
+  "hand_follow": 0.08,
+  "breath": 0.55,
+  "breath_rate": 2.15,
+  "auto_blink": true
+ },
+ "variants": {
+  "enrich": {
+   "post": {
+    "ao": 1.5,
+    "ao_r1": 0.5,
+    "ao_r2": 3.0,
+    "shadow_follow": 55,
+    "env": 0.2
+   },
+   "set_detail": true
+  }
+ }
+}
