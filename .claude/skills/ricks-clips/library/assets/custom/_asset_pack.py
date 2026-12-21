@@ -66,8 +66,8 @@ def interior_room():
     B("wood_dark", (-3.08, -1.2, 2.0), (.1, 1.3, 1.7)); B("glass", (-3.02, -1.2, 2.0), (.04, 1.1, 1.5))
     B("wood_dark", (-3.0, -1.2, 2.0), (.05, .07, 1.5)); B("wood_dark", (-3.0, -1.2, 2.0), (.05, 1.1, .07))
     B("curtain", (-2.95, -1.95, 2.05), (.08, .28, 1.8)); B("curtain", (-2.95, -.45, 2.05), (.08, .28, 1.8))
-    mat("shaft", "#ffe9b8", 1.0); emit("shaft", "#ffe9b8", .8); alpha("shaft", .16)
-    B("shaft", (-1.7, -1.2, 1.35), (2.9, 1.05, .5), roty=24)
+    mat("shaft", "#ffe9b8", 1.0); emit("shaft", "#ffe9b8", .35); alpha("shaft", .07)
+    B("shaft", (-1.7, -1.2, 1.35), (2.9, 1.0, .3), roty=24)
     # door on side wall
     B("wood_dark", (1.9, 2.48, 1.1), (1.06, .1, 2.2)); B("wood", (1.9, 2.42, 1.05), (.92, .06, 2.05))
     B("wood_dark", (1.9, 2.38, 1.55), (.7, .03, .8)); B("wood_dark", (1.9, 2.38, .55), (.7, .03, .8))
@@ -179,7 +179,7 @@ def _backdrop(bands, stars=0, sun=None):
             S("star", (-math.cos(a) * 13.7, math.sin(a) * 13.7, z), (.07, .07, .07), seg=6)
     if sun:
         col, y, z, r = sun; mat("sun", col, 1.0); emit("sun", col, 2.4)
-        C("sun", (-13.6, y, z), (1, 0, 0), r, .2, seg=24)
+        C("sun", (-13.1, y, z), (1, 0, 0), r, .2, seg=24)
 
 def backdrop_dawn():
     _backdrop([("#e8a56b", 0, 2.2), ("#eec39a", 2.2, 4.6), ("#bcd3e2", 4.6, 12)], sun=("#ffd9a0", -3.5, 2.6, 1.1))
@@ -486,7 +486,9 @@ def rowboat():
     base_mats()
     prof = [(-1.7, .62), (-1.55, .18), (-.9, -.05), (.9, -.05), (1.6, .3), (1.85, .72), (1.2, .66), (-1.1, .66)]
     prism(bm_for("wood"), prof, -.55, .55)
-    prism(bm_for("wood_dark"), [(-1.5, .66), (1.68, .72), (1.78, .8), (-1.62, .74)], -.6, .6)  # gunwale rim
+    B("black", (0, 0, .58), (2.9, .92, .16))                                  # dark hollow interior
+    for dy in (-.56, .56): B("wood_dark", (0, dy, .68), (3.3, .09, .09))      # gunwale rails
+    B("wood_dark", (-1.62, 0, .68), (.09, 1.15, .09))
     B("wood_dark", (-.2, 0, .42), (.34, 1.0, .07)); B("wood_dark", (.75, 0, .42), (.34, 1.0, .07))  # thwarts
     B("wood_dark", (-1.25, 0, .45), (.4, .95, .07))
     for dy in (-.68, .68):                                                    # oars
@@ -675,7 +677,7 @@ def pocket_watch():
 def treasure_chest():
     base_mats()
     B("wood_dark", (0, 0, .34), (1.15, .72, .68))
-    C("wood_dark", (0, 0, .68), (0, 1, 0), .36, .72, seg=18)                  # domed lid (half cylinder look)
+    C("wood", (0, 0, .68), (0, 1, 0), .36, .72, seg=18)                       # domed lid
     B("wood_dark", (0, 0, .68), (1.15, .72, .1))
     for y in (-.24, .24):
         B("iron", (0, y, .36), (1.19, .09, .72))
@@ -763,15 +765,15 @@ def tricorn_hat():
     S("felt", (0, 0, .05), (.15, .15, .11), seg=18)                           # crown
     for i in range(3):                                                        # three cocked brim flaps
         a = math.radians(90 + i * 120)
-        B("felt", (math.cos(a) * .17, math.sin(a) * .17, .075), (.2, .3, .025),
-          rotz=math.degrees(a), roty=0, rotx=0)
+        B("felt", (math.cos(a) * .16, math.sin(a) * .16, .1), (.22, .3, .025),
+          rotz=math.degrees(a), roty=-32)
     C("felt", (0, 0, .02), (0, 0, 1), .23, .025, seg=22)
     S("gold", (.16, .1, .09), (.035, .035, .02), seg=10)                      # cockade
 
 def bonnet():
     base_mats(); mat("straw", "#d9b878", .95); mat("ribbon", "#7c9ec4", .9)
     S("straw", (-.02, 0, .05), (.16, .17, .15), seg=18)
-    C("straw", (.1, 0, .1), (1, 0, .35), .24, .025, seg=22)                   # front brim
+    C("straw", (.08, 0, .12), (.55, 0, 1), .235, .025, seg=22)                # front brim
     torus(bm_for("ribbon"), (-.02, 0, .03), (0, 0, 1), .165, .03, seg=20)
     for dy in (-.13, .13): B("ribbon", (.05, dy, -.14), (.04, .07, .3), rotx=10 if dy > 0 else -10)
 
