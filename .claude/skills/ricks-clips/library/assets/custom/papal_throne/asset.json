@@ -3,7 +3,7 @@
  "id": "papal_throne",
  "name": "Papal Throne",
  "kind": "model",
- "category": "set_prop",
+ "category": "furniture",
  "tier": "hero",
  "description": "Custom scripted prop for Tales ep25 Cadaver Synod (897).",
  "source": {

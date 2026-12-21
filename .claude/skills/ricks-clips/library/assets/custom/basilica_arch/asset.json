@@ -3,7 +3,7 @@
  "id": "basilica_arch",
  "name": "Basilica Arch",
  "kind": "model",
- "category": "set_prop",
+ "category": "building",
  "tier": "hero",
  "description": "Custom scripted prop for Tales ep25 Cadaver Synod (897).",
  "source": {

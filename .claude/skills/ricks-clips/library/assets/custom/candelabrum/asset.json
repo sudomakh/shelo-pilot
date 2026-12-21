@@ -3,7 +3,7 @@
  "id": "candelabrum",
  "name": "Candelabrum",
  "kind": "model",
- "category": "set_prop",
+ "category": "prop",
  "tier": "hero",
  "description": "Custom scripted prop for Tales ep25 Cadaver Synod (897).",
  "source": {
