@@ -1,0 +1,13 @@
+{
+ "schema_version": 1,
+ "id": "rabbit_prop",
+ "name": "Rabbit",
+ "kind": "model",
+ "category": "prop",
+ "tier": "hero",
+ "description": "Custom scripted prop for Tales ep27 Mary Toft (1726): readable rabbit, long ears, fluffy tail.",
+ "source": {"provider": "custom", "url": ""},
+ "license": {"name": "custom-original", "url": "", "author": "RicksClips (scripted in Blender)", "commercial_use": true},
+ "build": {"type": "script", "script": "library/assets/custom/rabbit_prop/build_rabbit_prop.py", "output": "rabbit_prop.glb"},
+ "parts": []
+}

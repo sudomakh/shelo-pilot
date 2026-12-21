@@ -1,0 +1,1285 @@
+{
+ "title": "MARY TOFT - HOW DID SHE BIRTH 17 RABBITS",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "end": 1104,
+ "kit3d": true,
+ "words": "voice/words.json",
+ "puppet_pkg": [
+  "cast",
+  "../../templates/vector2d_characters/code"
+ ],
+ "post": {
+  "dof": 0
+ },
+ "camera_idea": {
+  "name": "Mary Toft number-first",
+  "why": "Opens on seventeen rabbits claimed; closes teasing one dead pig nearly starting a war.",
+  "signature": "Frame 0 Mary + hero rabbit on table low angle, push-in every shot, station per sentence."
+ },
+ "cast": {
+  "carrier_tall": {
+   "puppet": "cast:carrier_tall",
+   "height": 1.9,
+   "heads_tall": 3.0
+  },
+  "carrier_stocky": {
+   "puppet": "cast:carrier_stocky",
+   "height": 1.72,
+   "heads_tall": 2.8
+  },
+  "carrier_short": {
+   "puppet": "cast:carrier_short",
+   "height": 1.65,
+   "heads_tall": 2.8
+  },
+  "farmer": {
+   "puppet": "cast:farmer",
+   "height": 1.7,
+   "heads_tall": 2.9
+  },
+  "sergeant": {
+   "puppet": "cast:sergeant",
+   "height": 1.75,
+   "heads_tall": 2.8
+  },
+  "spy": {
+   "puppet": "cast:spy",
+   "height": 1.65,
+   "heads_tall": 2.9
+  }
+ },
+ "places": {
+  "cottage": {
+   "set": "ghost",
+   "zone": "field",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "letters": 18
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "london": {
+   "set": "ghost",
+   "zone": "camp",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "mother": 532
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "street": {
+   "set": "ghost",
+   "zone": "road",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "argues": 441
+   },
+   "post": {
+    "dust": 0.2
+   }
+  }
+ },
+ "props": {
+  "basket": {
+   "pos": [
+    1.3,
+    4.2,
+    0
+   ]
+  },
+  "table": {
+   "pos": [
+    0,
+    2,
+    0
+   ]
+  },
+  "hay": {
+   "pos": [
+    0,
+    4,
+    0
+   ]
+  }
+ },
+ "takes": [
+  {
+   "id": "t_cottage",
+   "place": "cottage",
+   "stations": [
+    {
+     "at": 0,
+     "pos": [
+      -0.7,
+      -0.5,
+      1.0
+     ],
+     "aim": [
+      0.1,
+      2.5,
+      1.25
+     ],
+     "lens": 38,
+     "subject": "spy",
+     "framing": "M",
+     "hold": 0.15
+    },
+    {
+     "at": [
+      "woman",
+      1
+     ],
+     "pos": [
+      1.9,
+      -0.7,
+      1.25
+     ],
+     "aim": [
+      -0.2,
+      2.4,
+      1.25
+     ],
+     "lens": 36,
+     "subject": "farmer",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "england",
+      1
+     ],
+     "pos": [
+      -2.5,
+      -1.4,
+      1.7
+     ],
+     "aim": [
+      0.4,
+      3.4,
+      1.2
+     ],
+     "lens": 27,
+     "subject": "spy",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "1726",
+      1
+     ],
+     "pos": [
+      2.4,
+      -1.3,
+      1.55
+     ],
+     "aim": [
+      -0.5,
+      3.1,
+      1.2
+     ],
+     "lens": 29,
+     "subject": "carrier_short",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "claims",
+      1
+     ],
+     "pos": [
+      -1.7,
+      -0.8,
+      1.15
+     ],
+     "aim": [
+      0.2,
+      2.4,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "rabbits",
+      1
+     ],
+     "pos": [
+      1.7,
+      -0.9,
+      1.2
+     ],
+     "aim": [
+      -0.4,
+      2.5,
+      1.25
+     ],
+     "lens": 38,
+     "subject": "farmer",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "howard",
+      1
+     ],
+     "pos": [
+      -2.2,
+      -1.2,
+      1.45
+     ],
+     "aim": [
+      0.5,
+      3.2,
+      1.15
+     ],
+     "lens": 30,
+     "subject": "farmer",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "another",
+      1
+     ],
+     "pos": [
+      1.6,
+      -0.8,
+      1.15
+     ],
+     "aim": [
+      -0.3,
+      2.3,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    }
+   ],
+   "join_out": "push"
+  },
+  {
+   "id": "t_london",
+   "place": "london",
+   "join_in": "push",
+   "join_in_frames": 6,
+   "stations": [
+    {
+     "at": [
+      "writes",
+      1
+     ],
+     "pos": [
+      -2.4,
+      -1.4,
+      1.65
+     ],
+     "aim": [
+      0.4,
+      3.5,
+      1.15
+     ],
+     "lens": 27,
+     "subject": "farmer",
+     "framing": "W",
+     "lead": 6,
+     "hold": 0.15
+    },
+    {
+     "at": [
+      "king",
+      1
+     ],
+     "pos": [
+      2.0,
+      -1.0,
+      1.3
+     ],
+     "aim": [
+      -0.4,
+      2.7,
+      1.25
+     ],
+     "lens": 34,
+     "subject": "sergeant",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "examines",
+      1
+     ],
+     "pos": [
+      -1.8,
+      -0.8,
+      1.15
+     ],
+     "aim": [
+      0.2,
+      2.5,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "sergeant",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "believes",
+      1
+     ],
+     "pos": [
+      1.7,
+      -0.9,
+      1.2
+     ],
+     "aim": [
+      -0.4,
+      2.5,
+      1.3
+     ],
+     "lens": 38,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "fraud",
+      1
+     ],
+     "pos": [
+      -1.6,
+      -0.8,
+      1.15
+     ],
+     "aim": [
+      0.3,
+      2.4,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "carrier_tall",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "watch",
+      1
+     ],
+     "pos": [
+      2.3,
+      -1.3,
+      1.55
+     ],
+     "aim": [
+      -0.5,
+      3.2,
+      1.15
+     ],
+     "lens": 29,
+     "subject": "spy",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "stop",
+      1
+     ],
+     "pos": [
+      -1.7,
+      -0.8,
+      1.15
+     ],
+     "aim": [
+      0.2,
+      2.4,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "carrier_tall",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "december",
+      1
+     ],
+     "pos": [
+      1.8,
+      -1.0,
+      1.25
+     ],
+     "aim": [
+      -0.4,
+      2.6,
+      1.25
+     ],
+     "lens": 36,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "confesses",
+      1
+     ],
+     "pos": [
+      -1.6,
+      -0.8,
+      1.15
+     ],
+     "aim": [
+      0.3,
+      2.4,
+      1.3
+     ],
+     "lens": 42,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "planted",
+      1
+     ],
+     "pos": [
+      1.7,
+      -0.9,
+      1.2
+     ],
+     "aim": [
+      -0.4,
+      2.5,
+      1.25
+     ],
+     "lens": 38,
+     "subject": "carrier_tall",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    }
+   ],
+   "join_out": "push"
+  },
+  {
+   "id": "t_street",
+   "place": "street",
+   "join_in": "push",
+   "join_in_frames": 5,
+   "stations": [
+    {
+     "at": [
+      "walks",
+      1
+     ],
+     "pos": [
+      -2.4,
+      -1.4,
+      1.65
+     ],
+     "aim": [
+      0.4,
+      3.5,
+      1.15
+     ],
+     "lens": 27,
+     "subject": "spy",
+     "framing": "W",
+     "lead": 6,
+     "hold": 0.15
+    },
+    {
+     "at": [
+      "doctors",
+      1
+     ],
+     "pos": [
+      1.8,
+      -0.9,
+      1.2
+     ],
+     "aim": [
+      -0.4,
+      2.5,
+      1.3
+     ],
+     "lens": 38,
+     "subject": "sergeant",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "tomorrow",
+      1
+     ],
+     "pos": [
+      -1.7,
+      -0.9,
+      1.15
+     ],
+     "aim": [
+      0.2,
+      2.4,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "carrier_short",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "pig",
+      1
+     ],
+     "pos": [
+      1.6,
+      -0.8,
+      1.1
+     ],
+     "aim": [
+      -0.3,
+      2.3,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.3,
+     "travel": 1.6,
+     "dof": 0.35
+    }
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "who": "spy",
+   "at": 0,
+   "pos": [
+    -0.75,
+    2.1,
+    0
+   ],
+   "place": "cottage",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": 0,
+   "pos": [
+    1.15,
+    2.5,
+    0
+   ],
+   "place": "cottage",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:inspect/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": 0,
+   "pos": [
+    -2.1,
+    3.6,
+    0
+   ],
+   "place": "cottage",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_stocky",
+   "at": 0,
+   "pos": [
+    2.6,
+    4.4,
+    0
+   ],
+   "place": "cottage",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": 0,
+   "pos": [
+    -1.3,
+    5.2,
+    0
+   ],
+   "place": "cottage",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": 0,
+   "pos": [
+    1.0,
+    5.8,
+    0
+   ],
+   "place": "cottage",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:walk/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "woman",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "england",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "rabbits",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "claims",
+    1
+   ],
+   "face": "k:standard"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "writes",
+    1,
+    -4
+   ],
+   "pos": [
+    0.15,
+    2.9,
+    0
+   ],
+   "place": "london",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "writes",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.25,
+    2.3,
+    0
+   ],
+   "place": "london",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:inspect/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "writes",
+    1,
+    -4
+   ],
+   "pos": [
+    1.45,
+    2.6,
+    0
+   ],
+   "place": "london",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "writes",
+    1,
+    -4
+   ],
+   "pos": [
+    -2.7,
+    4.2,
+    0
+   ],
+   "place": "london",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_stocky",
+   "at": [
+    "writes",
+    1,
+    -4
+   ],
+   "pos": [
+    2.8,
+    4.8,
+    0
+   ],
+   "place": "london",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "writes",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.8,
+    5.6,
+    0
+   ],
+   "place": "london",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "believes",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "fraud",
+    1
+   ],
+   "face": "k:concentrate"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "stop",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "confesses",
+    1
+   ],
+   "face": "k:standard"
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "planted",
+    1
+   ],
+   "face": "k:standard"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "walks",
+    1,
+    -4
+   ],
+   "pos": [
+    -0.4,
+    2.4,
+    0
+   ],
+   "place": "street",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:walk/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "walks",
+    1,
+    -4
+   ],
+   "pos": [
+    1.5,
+    3.0,
+    0
+   ],
+   "place": "street",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "walks",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.8,
+    3.4,
+    0
+   ],
+   "place": "street",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:inspect/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "walks",
+    1,
+    -4
+   ],
+   "pos": [
+    2.6,
+    4.6,
+    0
+   ],
+   "place": "street",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "walks",
+    1,
+    -4
+   ],
+   "pos": [
+    -2.8,
+    5.0,
+    0
+   ],
+   "place": "street",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_stocky",
+   "at": [
+    "walks",
+    1,
+    -4
+   ],
+   "pos": [
+    0.9,
+    5.8,
+    0
+   ],
+   "place": "street",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "doctors",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "tomorrow",
+    1
+   ],
+   "pose": "m:inspect/A",
+   "face": "k:surprised"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "pig",
+    1
+   ],
+   "face": "k:surprised"
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Seventeen rabbits.",
+   "words": [
+    0,
+    1
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "One woman.",
+   "words": [
+    2,
+    3
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "England loses its mind.",
+   "words": [
+    4,
+    7
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "It is 1726, in Godalming, Surrey.",
+   "words": [
+    8,
+    13
+   ],
+   "subject": "carrier_short"
+  },
+  {
+   "text": "Mary Toft claims she is giving birth to rabbits.",
+   "words": [
+    14,
+    22
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "Local surgeon John Howard delivers them, one after another.",
+   "words": [
+    23,
+    31
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "He writes to London, and the king sends his own doctors.",
+   "words": [
+    32,
+    42
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "The king's own surgeon examines her, and believes it.",
+   "words": [
+    43,
+    51
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "But another royal doctor smells a fraud.",
+   "words": [
+    52,
+    58
+   ],
+   "subject": "carrier_tall"
+  },
+  {
+   "text": "In London, under constant watch, the rabbits suddenly stop.",
+   "words": [
+    59,
+    67
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "On December seventh, Mary finally confesses.",
+   "words": [
+    68,
+    73
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "The rabbits were dead, and planted, all along.",
+   "words": [
+    74,
+    81
+   ],
+   "subject": "carrier_tall"
+  },
+  {
+   "text": "She walks free, but the doctors never live it down.",
+   "words": [
+    82,
+    91
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "Tomorrow, one dead pig nearly starts a war.",
+   "words": [
+    92,
+    99
+   ],
+   "subject": "carrier_short"
+  }
+ ],
+ "kicks": [
+  {
+   "at": [
+    "confesses",
+    1
+   ],
+   "amp": 0.3
+  }
+ ],
+ "fx": [
+  {
+   "at": [
+    "seventeen",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    0.1,
+    2.6,
+    1.6
+   ]
+  },
+  {
+   "at": [
+    "believes",
+    1
+   ],
+   "kind": "spark",
+   "pos": [
+    -1.2,
+    2.4,
+    1.7
+   ]
+  },
+  {
+   "at": [
+    "tomorrow",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    -1.8,
+    3.4,
+    1.6
+   ]
+  }
+ ],
+ "moods": [
+  {
+   "at": [
+    "1726",
+    1
+   ],
+   "look": "warm_up"
+  },
+  {
+   "at": [
+    "fraud",
+    1
+   ],
+   "look": "cold_blue"
+  },
+  {
+   "at": [
+    "confesses",
+    1
+   ],
+   "look": "cold_blue"
+  },
+  {
+   "at": [
+    "tomorrow",
+    1
+   ],
+   "look": "warm_up"
+  }
+ ],
+ "camera_standard": "fortress",
+ "camera_life": {
+  "rest_mult": 3.0,
+  "push": 0.0016
+ },
+ "joins": [
+  {
+   "take": "t_london",
+   "kind": "dissolve",
+   "frames": 6,
+   "why": "Opens on seventeen rabbits claimed; closes teasing one dead pig nearly starting a war."
+  },
+  {
+   "take": "t_street",
+   "kind": "dissolve",
+   "frames": 5,
+   "why": "Opens on seventeen rabbits claimed; closes teasing one dead pig nearly starting a war."
+  }
+ ],
+ "tween": {
+  "ones": true,
+  "face_frames": 0,
+  "move_blend": 6
+ },
+ "motion_polish": {
+  "enabled": true,
+  "head_follow": 0.14,
+  "hand_follow": 0.08,
+  "breath": 0.55,
+  "breath_rate": 2.15,
+  "auto_blink": true
+ },
+ "variants": {
+  "enrich": {
+   "post": {
+    "ao": 1.5,
+    "ao_r1": 0.5,
+    "ao_r2": 3.0,
+    "shadow_follow": 55,
+    "env": 0.2
+   },
+   "set_detail": true
+  }
+ }
+}
