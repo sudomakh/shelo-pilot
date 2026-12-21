@@ -486,11 +486,11 @@ def rowboat():
     base_mats()
     prof = [(-1.7, .62), (-1.55, .18), (-.9, -.05), (.9, -.05), (1.6, .3), (1.85, .72), (1.2, .66), (-1.1, .66)]
     prism(bm_for("wood"), prof, -.55, .55)
-    B("black", (0, 0, .58), (2.9, .92, .16))                                  # dark hollow interior
-    for dy in (-.56, .56): B("wood_dark", (0, dy, .68), (3.3, .09, .09))      # gunwale rails
-    B("wood_dark", (-1.62, 0, .68), (.09, 1.15, .09))
-    B("wood_dark", (-.2, 0, .42), (.34, 1.0, .07)); B("wood_dark", (.75, 0, .42), (.34, 1.0, .07))  # thwarts
-    B("wood_dark", (-1.25, 0, .45), (.4, .95, .07))
+    B("black", (0, 0, .63), (2.9, .92, .16))                                  # dark hollow interior (inset above hull cap)
+    for dy in (-.56, .56): B("wood_dark", (0, dy, .73), (3.3, .09, .09))      # gunwale rails
+    B("wood_dark", (-1.62, 0, .73), (.09, 1.15, .09))
+    B("wood_dark", (-.2, 0, .7), (.34, 1.0, .06)); B("wood_dark", (.75, 0, .7), (.34, 1.0, .06))  # thwarts
+    B("wood_dark", (-1.25, 0, .7), (.4, .95, .06))
     for dy in (-.68, .68):                                                    # oars
         T("wood_light", [(.1, dy * .6, .62), (-.5, dy, .3)], .028, seg=7)
         B("wood_light", (-.62, dy * 1.06, .24), (.34, .13, .03), rotz=0, rotx=18 if dy > 0 else -18)
