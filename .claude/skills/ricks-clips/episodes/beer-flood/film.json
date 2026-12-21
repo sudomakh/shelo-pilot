@@ -1,0 +1,1213 @@
+{
+ "title": "LONDON BEER FLOOD - HOW DID BEER KILL EIGHT PEOPLE",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "end": 934,
+ "kit3d": true,
+ "words": "voice/words.json",
+ "puppet_pkg": [
+  "cast",
+  "../../templates/vector2d_characters/code"
+ ],
+ "post": {
+  "dof": 0
+ },
+ "camera_idea": {
+  "name": "Beer flood event-first",
+  "why": "Opens on the beer wave hitting; closes teasing a woman giving birth to rabbits.",
+  "signature": "Frame 0 giant vat + shocked clerk low angle, push-in every shot, station per sentence."
+ },
+ "cast": {
+  "carrier_tall": {
+   "puppet": "cast:carrier_tall",
+   "height": 1.9,
+   "heads_tall": 3.0
+  },
+  "carrier_stocky": {
+   "puppet": "cast:carrier_stocky",
+   "height": 1.72,
+   "heads_tall": 2.8
+  },
+  "carrier_short": {
+   "puppet": "cast:carrier_short",
+   "height": 1.65,
+   "heads_tall": 2.8
+  },
+  "farmer": {
+   "puppet": "cast:farmer",
+   "height": 1.7,
+   "heads_tall": 2.9
+  },
+  "sergeant": {
+   "puppet": "cast:sergeant",
+   "height": 1.75,
+   "heads_tall": 2.8
+  },
+  "spy": {
+   "puppet": "cast:spy",
+   "height": 1.7,
+   "heads_tall": 2.9
+  }
+ },
+ "places": {
+  "brewery": {
+   "set": "ghost",
+   "zone": "field",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "letters": 294
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "street": {
+   "set": "ghost",
+   "zone": "road",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "argues": 457
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "court": {
+   "set": "ghost",
+   "zone": "camp",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "mother": 708
+   },
+   "post": {
+    "dust": 0.2
+   }
+  }
+ },
+ "props": {
+  "basket": {
+   "pos": [
+    1.3,
+    4.2,
+    0
+   ]
+  },
+  "table": {
+   "pos": [
+    0,
+    2,
+    0
+   ]
+  },
+  "hay": {
+   "pos": [
+    0,
+    4,
+    0
+   ]
+  }
+ },
+ "takes": [
+  {
+   "id": "t_brewery",
+   "place": "brewery",
+   "stations": [
+    {
+     "at": 0,
+     "pos": [
+      -0.8,
+      -0.6,
+      1.0
+     ],
+     "aim": [
+      0.2,
+      2.9,
+      1.5
+     ],
+     "lens": 38,
+     "subject": "farmer",
+     "framing": "M",
+     "hold": 0.15
+    },
+    {
+     "at": [
+      "smashed",
+      1
+     ],
+     "pos": [
+      2.2,
+      -0.7,
+      1.3
+     ],
+     "aim": [
+      -0.3,
+      2.2,
+      1.3
+     ],
+     "lens": 34,
+     "subject": "carrier_stocky",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "1814",
+      1
+     ],
+     "pos": [
+      -2.7,
+      -1.5,
+      1.8
+     ],
+     "aim": [
+      0.5,
+      3.6,
+      1.4
+     ],
+     "lens": 26,
+     "subject": "farmer",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "road",
+      1
+     ],
+     "pos": [
+      2.5,
+      -1.4,
+      1.6
+     ],
+     "aim": [
+      -0.6,
+      3.2,
+      1.3
+     ],
+     "lens": 29,
+     "subject": "sergeant",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "giant",
+      1
+     ],
+     "pos": [
+      1.8,
+      -1.1,
+      1.1
+     ],
+     "aim": [
+      -0.2,
+      2.6,
+      1.7
+     ],
+     "lens": 40,
+     "subject": "farmer",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "bursts",
+      1
+     ],
+     "pos": [
+      -1.6,
+      -0.8,
+      1.15
+     ],
+     "aim": [
+      0.3,
+      2.8,
+      1.5
+     ],
+     "lens": 42,
+     "subject": "farmer",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "blast",
+      1
+     ],
+     "pos": [
+      2.4,
+      -1.3,
+      1.5
+     ],
+     "aim": [
+      -0.5,
+      2.8,
+      1.2
+     ],
+     "lens": 30,
+     "subject": "carrier_tall",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "next",
+      1
+     ],
+     "pos": [
+      -2.3,
+      -1.0,
+      1.35
+     ],
+     "aim": [
+      0.6,
+      3.2,
+      1.4
+     ],
+     "lens": 33,
+     "subject": "sergeant",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    }
+   ],
+   "join_out": "push"
+  },
+  {
+   "id": "t_street",
+   "place": "street",
+   "join_in": "push",
+   "join_in_frames": 6,
+   "stations": [
+    {
+     "at": [
+      "over",
+      1
+     ],
+     "pos": [
+      -2.6,
+      -1.5,
+      1.75
+     ],
+     "aim": [
+      0.5,
+      3.6,
+      1.1
+     ],
+     "lens": 26,
+     "subject": "carrier_stocky",
+     "framing": "W",
+     "lead": 6,
+     "hold": 0.15
+    },
+    {
+     "at": [
+      "crush",
+      1
+     ],
+     "pos": [
+      2.0,
+      -0.9,
+      1.25
+     ],
+     "aim": [
+      -0.4,
+      2.4,
+      1.2
+     ],
+     "lens": 36,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "eight",
+      1
+     ],
+     "pos": [
+      -1.7,
+      -0.8,
+      1.15
+     ],
+     "aim": [
+      0.2,
+      2.3,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "women",
+      1
+     ],
+     "pos": [
+      1.7,
+      -1.2,
+      1.3
+     ],
+     "aim": [
+      -0.6,
+      2.6,
+      1.2
+     ],
+     "lens": 34,
+     "subject": "carrier_short",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "families",
+      1
+     ],
+     "pos": [
+      -2.5,
+      -1.4,
+      1.65
+     ],
+     "aim": [
+      0.5,
+      3.4,
+      1.1
+     ],
+     "lens": 27,
+     "subject": "spy",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "nowhere",
+      1
+     ],
+     "pos": [
+      1.9,
+      -0.9,
+      1.2
+     ],
+     "aim": [
+      -0.3,
+      2.5,
+      1.3
+     ],
+     "lens": 38,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    }
+   ]
+  },
+  {
+   "id": "t_court",
+   "place": "court",
+   "join_in": "push",
+   "join_in_frames": 5,
+   "stations": [
+    {
+     "at": [
+      "but",
+      1
+     ],
+     "pos": [
+      -1.9,
+      -1.0,
+      1.3
+     ],
+     "aim": [
+      0.3,
+      2.9,
+      1.3
+     ],
+     "lens": 34,
+     "subject": "sergeant",
+     "framing": "M",
+     "lead": 6,
+     "hold": 0.15,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "act",
+      1
+     ],
+     "pos": [
+      1.8,
+      -0.9,
+      1.2
+     ],
+     "aim": [
+      -0.4,
+      2.4,
+      1.35
+     ],
+     "lens": 40,
+     "subject": "sergeant",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "pays",
+      1
+     ],
+     "pos": [
+      -2.6,
+      -1.5,
+      1.7
+     ],
+     "aim": [
+      0.5,
+      3.5,
+      1.15
+     ],
+     "lens": 27,
+     "subject": "farmer",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "nothing",
+      1
+     ],
+     "pos": [
+      1.6,
+      -0.8,
+      1.15
+     ],
+     "aim": [
+      -0.5,
+      2.2,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "farmer",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "refund",
+      1
+     ],
+     "pos": [
+      -1.8,
+      -1.1,
+      1.3
+     ],
+     "aim": [
+      0.4,
+      2.9,
+      1.25
+     ],
+     "lens": 35,
+     "subject": "sergeant",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "tomorrow",
+      1
+     ],
+     "pos": [
+      1.5,
+      -1.0,
+      1.1
+     ],
+     "aim": [
+      -0.3,
+      2.3,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.3,
+     "travel": 1.6,
+     "dof": 0.35
+    }
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "who": "farmer",
+   "at": 0,
+   "pos": [
+    -0.55,
+    1.9,
+    0
+   ],
+   "place": "brewery",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:inspect/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": 0,
+   "pos": [
+    1.5,
+    2.6,
+    0
+   ],
+   "place": "brewery",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": 0,
+   "pos": [
+    -2.0,
+    3.4,
+    0
+   ],
+   "place": "brewery",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": 0,
+   "pos": [
+    2.7,
+    4.2,
+    0
+   ],
+   "place": "brewery",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_stocky",
+   "at": 0,
+   "pos": [
+    -1.2,
+    2.8,
+    0
+   ],
+   "place": "brewery",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": 0,
+   "pos": [
+    0.9,
+    5.0,
+    0
+   ],
+   "place": "brewery",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:walk/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "wave",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "carrier_stocky",
+   "at": [
+    "smashed",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "bursts",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "next",
+    1
+   ],
+   "face": "k:concentrate"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "over",
+    1,
+    -4
+   ],
+   "pos": [
+    -0.4,
+    2.3,
+    0
+   ],
+   "place": "street",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_stocky",
+   "at": [
+    "over",
+    1,
+    -4
+   ],
+   "pos": [
+    1.3,
+    2.9,
+    0
+   ],
+   "place": "street",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:inspect/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "over",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.6,
+    3.2,
+    0
+   ],
+   "place": "street",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "over",
+    1,
+    -4
+   ],
+   "pos": [
+    2.5,
+    4.4,
+    0
+   ],
+   "place": "street",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "over",
+    1,
+    -4
+   ],
+   "pos": [
+    -2.7,
+    4.8,
+    0
+   ],
+   "place": "street",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "over",
+    1,
+    -4
+   ],
+   "pos": [
+    0.8,
+    5.6,
+    0
+   ],
+   "place": "street",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:walk/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "crush",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "eight",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "women",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "nowhere",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "but",
+    1,
+    -4
+   ],
+   "pos": [
+    0.15,
+    2.9,
+    0.36
+   ],
+   "place": "court",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "but",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.3,
+    2.0,
+    0
+   ],
+   "place": "court",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:inspect/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "but",
+    1,
+    -4
+   ],
+   "pos": [
+    1.4,
+    2.4,
+    0
+   ],
+   "place": "court",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "but",
+    1,
+    -4
+   ],
+   "pos": [
+    -2.6,
+    4.0,
+    0
+   ],
+   "place": "court",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_stocky",
+   "at": [
+    "but",
+    1,
+    -4
+   ],
+   "pos": [
+    2.7,
+    4.6,
+    0
+   ],
+   "place": "court",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "but",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.8,
+    5.4,
+    0
+   ],
+   "place": "court",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "act",
+    1
+   ],
+   "face": "k:standard"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "nothing",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "refund",
+    1
+   ],
+   "face": "k:standard"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "tomorrow",
+    1
+   ],
+   "pose": "m:inspect/A",
+   "face": "k:surprised"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "rabbits",
+    1
+   ],
+   "face": "k:standard"
+  }
+ ],
+ "sentences": [
+  {
+   "text": "A fifteen-foot wave of beer just smashed through London.",
+   "words": [
+    0,
+    8
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "It is 1814, at the Meux brewery on Tottenham Court Road.",
+   "words": [
+    9,
+    19
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "A giant wooden vat, full of dark porter, suddenly bursts.",
+   "words": [
+    20,
+    29
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "The blast knocks open the next vat too.",
+   "words": [
+    30,
+    37
+   ],
+   "subject": "carrier_tall"
+  },
+  {
+   "text": "Over a million litres flood the street and crush two houses.",
+   "words": [
+    38,
+    48
+   ],
+   "subject": "carrier_stocky"
+  },
+  {
+   "text": "Eight people die, all of them women and children.",
+   "words": [
+    49,
+    57
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "Families in basement homes have nowhere to run.",
+   "words": [
+    58,
+    65
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "But the court calls it an act of God.",
+   "words": [
+    66,
+    74
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "The brewery pays the families nothing, and gets a tax refund.",
+   "words": [
+    75,
+    85
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "Tomorrow, a woman gives birth to rabbits.",
+   "words": [
+    86,
+    92
+   ],
+   "subject": "spy"
+  }
+ ],
+ "kicks": [
+  {
+   "at": [
+    "bursts",
+    1
+   ],
+   "amp": 0.35
+  }
+ ],
+ "fx": [
+  {
+   "at": [
+    "wave",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    0.2,
+    3.0,
+    2.2
+   ]
+  },
+  {
+   "at": [
+    "bursts",
+    1
+   ],
+   "kind": "spark",
+   "pos": [
+    0.2,
+    3.2,
+    1.8
+   ]
+  },
+  {
+   "at": [
+    "tomorrow",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    1.4,
+    2.4,
+    1.6
+   ]
+  }
+ ],
+ "moods": [
+  {
+   "at": [
+    "1814",
+    1
+   ],
+   "look": "warm_up"
+  },
+  {
+   "at": [
+    "eight",
+    1
+   ],
+   "look": "cold_blue"
+  },
+  {
+   "at": [
+    "act",
+    1
+   ],
+   "look": "cold_blue"
+  },
+  {
+   "at": [
+    "tomorrow",
+    1
+   ],
+   "look": "warm_up"
+  }
+ ],
+ "camera_standard": "fortress",
+ "camera_life": {
+  "rest_mult": 3.0,
+  "push": 0.0016
+ },
+ "joins": [
+  {
+   "take": "t_street",
+   "kind": "dissolve",
+   "frames": 6,
+   "why": "Opens on the beer wave hitting; closes teasing a woman giving birth to rabbits."
+  },
+  {
+   "take": "t_court",
+   "kind": "dissolve",
+   "frames": 5,
+   "why": "Opens on the beer wave hitting; closes teasing a woman giving birth to rabbits."
+  }
+ ],
+ "tween": {
+  "ones": true,
+  "face_frames": 0,
+  "move_blend": 6
+ },
+ "motion_polish": {
+  "enabled": true,
+  "head_follow": 0.14,
+  "hand_follow": 0.08,
+  "breath": 0.55,
+  "breath_rate": 2.15,
+  "auto_blink": true
+ },
+ "variants": {
+  "enrich": {
+   "post": {
+    "ao": 1.5,
+    "ao_r1": 0.5,
+    "ao_r2": 3.0,
+    "shadow_follow": 55,
+    "env": 0.2
+   },
+   "set_detail": true
+  }
+ }
+}

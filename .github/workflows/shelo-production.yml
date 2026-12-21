@@ -1,11 +1,11 @@
-name: Shelo Production — Cadaver Synod — Why Was a Dead Pope Put on Trial (897) full episode
+name: Shelo Production — London Beer Flood — How Did Beer Kill Eight People (1814) full episode
 
 on:
   workflow_dispatch:
 
 env:
   SKILL: .claude/skills/ricks-clips
-  EP: .claude/skills/ricks-clips/episodes/cadaver-synod
+  EP: .claude/skills/ricks-clips/episodes/beer-flood
 
 jobs:
   export:
@@ -49,16 +49,16 @@ jobs:
       - name: film_plan check — bakes out/plan (required by export-lock; 1 style FAIL on travel length is accepted)
         working-directory: ${{ env.SKILL }}
         continue-on-error: true
-        run: .venv/bin/python tools/film_plan.py check episodes/cadaver-synod/film.json 2>&1 | tee "$GITHUB_WORKSPACE/plan_check_${{ matrix.group }}.log" || true
+        run: .venv/bin/python tools/film_plan.py check episodes/beer-flood/film.json 2>&1 | tee "$GITHUB_WORKSPACE/plan_check_${{ matrix.group }}.log" || true
 
       - name: export-lock ${{ matrix.group }}
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 300
         run: |
-          node templates/threejs_film/render_gpu.mjs episodes/cadaver-synod/film.json --export-lock --cards-only \
+          node templates/threejs_film/render_gpu.mjs episodes/beer-flood/film.json --export-lock --cards-only \
             --who ${{ matrix.who }} \
-            --cards-frames 0-1137 --scale 0.25 --software 2>&1 | tee "$GITHUB_WORKSPACE/export_${{ matrix.group }}.log"
-          du -sh episodes/cadaver-synod/out/lock; ls episodes/cadaver-synod/out/lock/cards
+            --cards-frames 0-933 --scale 0.25 --software 2>&1 | tee "$GITHUB_WORKSPACE/export_${{ matrix.group }}.log"
+          du -sh episodes/beer-flood/out/lock; ls episodes/beer-flood/out/lock/cards
 
       - name: Upload lock ${{ matrix.group }}
         if: always()
@@ -69,7 +69,7 @@ jobs:
           path: |
             export_*.log
             plan_check_*.log
-            .claude/skills/ricks-clips/episodes/cadaver-synod/out/lock/
+            .claude/skills/ricks-clips/episodes/beer-flood/out/lock/
           if-no-files-found: warn
           retention-days: 7
 
@@ -83,7 +83,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        place: [basilica, crypt, verdict, river]
+        place: [brewery, street, court]
     steps:
       - uses: actions/checkout@v4
 
@@ -113,7 +113,7 @@ jobs:
       - name: Bake film plan (assemble needs out/plan/camera_baked.json in this job)
         working-directory: ${{ env.SKILL }}
         continue-on-error: true
-        run: .venv/bin/python tools/film_plan.py check episodes/cadaver-synod/film.json 2>&1 | tail -2 || true
+        run: .venv/bin/python tools/film_plan.py check episodes/beer-flood/film.json 2>&1 | tail -2 || true
 
       - name: Merge all lock groups
         uses: actions/download-artifact@v4
@@ -126,16 +126,16 @@ jobs:
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 90
         run: |
-          mkdir -p episodes/cadaver-synod/out/proto_${{ matrix.place }}
-          for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/cadaver-synod/out/lock; do
-            [ -d "$g" ] && cp -a "$g/." episodes/cadaver-synod/out/proto_${{ matrix.place }}/lock/ 2>/dev/null || true
+          mkdir -p episodes/beer-flood/out/proto_${{ matrix.place }}
+          for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/beer-flood/out/lock; do
+            [ -d "$g" ] && cp -a "$g/." episodes/beer-flood/out/proto_${{ matrix.place }}/lock/ 2>/dev/null || true
           done
           # the loop above copies into lock/ only if it exists; ensure structure
-          ls episodes/cadaver-synod/out/proto_${{ matrix.place }}/lock/cards | head -20
+          ls episodes/beer-flood/out/proto_${{ matrix.place }}/lock/cards | head -20
           blender -b --factory-startup --python blender/rc/cli.py -- assemble \
-            episodes/cadaver-synod/places/${{ matrix.place }}/place.json \
-            episodes/cadaver-synod/out/${{ matrix.place }}.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble_${{ matrix.place }}.log"
-          ls -lh episodes/cadaver-synod/out/${{ matrix.place }}.blend
+            episodes/beer-flood/places/${{ matrix.place }}/place.json \
+            episodes/beer-flood/out/${{ matrix.place }}.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble_${{ matrix.place }}.log"
+          ls -lh episodes/beer-flood/out/${{ matrix.place }}.blend
 
       - name: Upload place ${{ matrix.place }}
         if: always()
@@ -145,8 +145,8 @@ jobs:
           include-hidden-files: true
           path: |
             assemble_*.log
-            .claude/skills/ricks-clips/episodes/cadaver-synod/out/${{ matrix.place }}.blend
-            .claude/skills/ricks-clips/episodes/cadaver-synod/out/proto_${{ matrix.place }}/
+            .claude/skills/ricks-clips/episodes/beer-flood/out/${{ matrix.place }}.blend
+            .claude/skills/ricks-clips/episodes/beer-flood/out/proto_${{ matrix.place }}/
           if-no-files-found: warn
           retention-days: 7
 
@@ -161,14 +161,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { place: basilica, range: "0-92" }
-          - { place: basilica, range: "93-185" }
-          - { place: crypt, range: "186-303" }
-          - { place: crypt, range: "304-421" }
-          - { place: verdict, range: "422-588" }
-          - { place: verdict, range: "589-756" }
-          - { place: river, range: "757-946" }
-          - { place: river, range: "947-1137" }
+          - { place: brewery, range: "0-192" }
+          - { place: brewery, range: "193-384" }
+          - { place: street, range: "385-522" }
+          - { place: street, range: "523-660" }
+          - { place: court, range: "661-797" }
+          - { place: court, range: "798-933" }
     steps:
       - uses: actions/checkout@v4
 
@@ -200,12 +198,12 @@ jobs:
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 300
         run: |
-          cp -a "$GITHUB_WORKSPACE/place_dl/.claude/skills/ricks-clips/episodes/cadaver-synod/out/." episodes/cadaver-synod/out/
-          ls -lh episodes/cadaver-synod/out/${{ matrix.place }}.blend
+          cp -a "$GITHUB_WORKSPACE/place_dl/.claude/skills/ricks-clips/episodes/beer-flood/out/." episodes/beer-flood/out/
+          ls -lh episodes/beer-flood/out/${{ matrix.place }}.blend
           time blender -b --python blender/rc/cli.py -- render \
-            episodes/cadaver-synod/out/${{ matrix.place }}.blend episodes/cadaver-synod/out/frames_${{ matrix.place }} "${{ matrix.range }}" \
+            episodes/beer-flood/out/${{ matrix.place }}.blend episodes/beer-flood/out/frames_${{ matrix.place }} "${{ matrix.range }}" \
             --engine CYCLES --res 540x960 --samples 32 2>&1 | tee "$GITHUB_WORKSPACE/render_${{ matrix.place }}_${{ matrix.range }}.log"
-          ls episodes/cadaver-synod/out/frames_${{ matrix.place }} | wc -l
+          ls episodes/beer-flood/out/frames_${{ matrix.place }} | wc -l
 
       - name: Upload frames ${{ matrix.place }} ${{ matrix.range }}
         if: always()
@@ -215,7 +213,7 @@ jobs:
           include-hidden-files: true
           path: |
             render_*.log
-            .claude/skills/ricks-clips/episodes/cadaver-synod/out/frames_${{ matrix.place }}/
+            .claude/skills/ricks-clips/episodes/beer-flood/out/frames_${{ matrix.place }}/
           if-no-files-found: warn
           retention-days: 7
 
@@ -240,7 +238,7 @@ jobs:
       - name: Encode per-place segments + full silent cut
         run: |
           mkdir -p seg
-          for p in basilica crypt verdict river; do
+          for p in brewery street court; do
             mkdir -p frames_$p
             find dl -path "*frames-$p-*/frames_$p/f*.png" -exec cp {} frames_$p/ \; 2>/dev/null || true
             n=$(ls frames_$p | wc -l); echo "$p: $n frames"
@@ -251,7 +249,7 @@ jobs:
             fi
           done
           ls -lh seg/
-          ffprobe -v error -show_entries format=duration -of csv=p=0 seg/basilica.mp4 || true
+          ffprobe -v error -show_entries format=duration -of csv=p=0 seg/brewery.mp4 || true
 
       - name: Upload segments
         if: always()

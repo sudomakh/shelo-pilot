@@ -1,0 +1,25 @@
+{
+ "schema_version": 1,
+ "id": "giant_vat",
+ "name": "Giant Porter Vat",
+ "kind": "model",
+ "category": "prop",
+ "tier": "hero",
+ "description": "Custom scripted prop for Tales ep26 London Beer Flood (1814).",
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "license": {
+  "name": "custom-original",
+  "url": "",
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true
+ },
+ "build": {
+  "type": "script",
+  "script": "library/assets/custom/giant_vat/build_giant_vat.py",
+  "output": "giant_vat.glb"
+ },
+ "parts": []
+}
