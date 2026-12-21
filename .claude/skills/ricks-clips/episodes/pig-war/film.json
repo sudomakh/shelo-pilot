@@ -1,0 +1,1261 @@
+{
+ "title": "PIG WAR - WHY WOULD ONE DEAD PIG NEARLY START A WAR",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "end": 1011,
+ "kit3d": true,
+ "words": "voice/words.json",
+ "puppet_pkg": [
+  "cast",
+  "../../templates/vector2d_characters/code"
+ ],
+ "post": {
+  "dof": 0
+ },
+ "camera_idea": {
+  "name": "Pig War question-first",
+  "why": "Opens asking why one dead pig nearly started a war; closes teasing a laugh spreading to a thousand people.",
+  "signature": "Frame 0 hero pig in potato patch + Cutlar low angle, push-in every shot, station per sentence, asset-pack backgrounds."
+ },
+ "cast": {
+  "carrier_tall": {
+   "puppet": "cast:carrier_tall",
+   "height": 1.9,
+   "heads_tall": 3.0
+  },
+  "carrier_stocky": {
+   "puppet": "cast:carrier_stocky",
+   "height": 1.72,
+   "heads_tall": 2.8
+  },
+  "carrier_short": {
+   "puppet": "cast:carrier_short",
+   "height": 1.65,
+   "heads_tall": 2.8
+  },
+  "farmer": {
+   "puppet": "cast:farmer",
+   "height": 1.7,
+   "heads_tall": 2.9
+  },
+  "sergeant": {
+   "puppet": "cast:sergeant",
+   "height": 1.75,
+   "heads_tall": 2.8
+  },
+  "spy": {
+   "puppet": "cast:spy",
+   "height": 1.65,
+   "heads_tall": 2.9
+  }
+ },
+ "places": {
+  "patch": {
+   "set": "ghost",
+   "zone": "field",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "letters": 239
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "shore": {
+   "set": "ghost",
+   "zone": "camp",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "mother": 465
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "camp": {
+   "set": "ghost",
+   "zone": "road",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "argues": 679
+   },
+   "post": {
+    "dust": 0.2
+   }
+  }
+ },
+ "props": {
+  "basket": {
+   "pos": [
+    1.3,
+    4.2,
+    0
+   ]
+  },
+  "table": {
+   "pos": [
+    0,
+    2,
+    0
+   ]
+  },
+  "hay": {
+   "pos": [
+    0,
+    4,
+    0
+   ]
+  }
+ },
+ "takes": [
+  {
+   "id": "t_patch",
+   "place": "patch",
+   "stations": [
+    {
+     "at": 0,
+     "pos": [
+      -0.7,
+      -0.5,
+      1.0
+     ],
+     "aim": [
+      0.1,
+      2.6,
+      1.1
+     ],
+     "lens": 38,
+     "subject": "farmer",
+     "framing": "M",
+     "hold": 0.15
+    },
+    {
+     "at": [
+      "dead",
+      1
+     ],
+     "pos": [
+      1.9,
+      -0.7,
+      1.2
+     ],
+     "aim": [
+      -0.2,
+      2.5,
+      1.1
+     ],
+     "lens": 36,
+     "subject": "farmer",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "1859",
+      1
+     ],
+     "pos": [
+      -2.5,
+      -1.4,
+      1.7
+     ],
+     "aim": [
+      0.4,
+      3.4,
+      1.1
+     ],
+     "lens": 27,
+     "subject": "spy",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "cutlar",
+      1
+     ],
+     "pos": [
+      2.4,
+      -1.3,
+      1.5
+     ],
+     "aim": [
+      -0.5,
+      3.1,
+      1.1
+     ],
+     "lens": 29,
+     "subject": "farmer",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "potatoes",
+      1
+     ],
+     "pos": [
+      -1.7,
+      -0.8,
+      1.1
+     ],
+     "aim": [
+      0.2,
+      2.6,
+      1.0
+     ],
+     "lens": 40,
+     "subject": "farmer",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "shoots",
+      1
+     ],
+     "pos": [
+      1.7,
+      -0.9,
+      1.15
+     ],
+     "aim": [
+      -0.4,
+      2.6,
+      1.1
+     ],
+     "lens": 38,
+     "subject": "farmer",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "belongs",
+      1
+     ],
+     "pos": [
+      -1.8,
+      -0.9,
+      1.2
+     ],
+     "aim": [
+      0.3,
+      2.8,
+      1.2
+     ],
+     "lens": 38,
+     "subject": "carrier_tall",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    }
+   ],
+   "join_out": "push"
+  },
+  {
+   "id": "t_shore",
+   "place": "shore",
+   "join_in": "push",
+   "join_in_frames": 6,
+   "stations": [
+    {
+     "at": [
+      "britain",
+      1
+     ],
+     "pos": [
+      -2.4,
+      -1.4,
+      1.65
+     ],
+     "aim": [
+      0.4,
+      3.5,
+      1.1
+     ],
+     "lens": 27,
+     "subject": "carrier_tall",
+     "framing": "W",
+     "lead": 6,
+     "hold": 0.15
+    },
+    {
+     "at": [
+      "arrest",
+      1
+     ],
+     "pos": [
+      2.0,
+      -1.0,
+      1.3
+     ],
+     "aim": [
+      -0.4,
+      2.7,
+      1.2
+     ],
+     "lens": 34,
+     "subject": "carrier_tall",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "soldiers",
+      1
+     ],
+     "pos": [
+      -1.8,
+      -0.8,
+      1.15
+     ],
+     "aim": [
+      0.2,
+      2.6,
+      1.25
+     ],
+     "lens": 40,
+     "subject": "sergeant",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "pickett",
+      1
+     ],
+     "pos": [
+      1.7,
+      -0.9,
+      1.2
+     ],
+     "aim": [
+      -0.4,
+      2.6,
+      1.25
+     ],
+     "lens": 38,
+     "subject": "sergeant",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "refuses",
+      1
+     ],
+     "pos": [
+      -1.6,
+      -0.8,
+      1.15
+     ],
+     "aim": [
+      0.3,
+      2.5,
+      1.25
+     ],
+     "lens": 40,
+     "subject": "sergeant",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "warships",
+      1
+     ],
+     "pos": [
+      2.3,
+      -1.3,
+      1.55
+     ],
+     "aim": [
+      -0.5,
+      3.4,
+      1.2
+     ],
+     "lens": 29,
+     "subject": "carrier_stocky",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "461",
+      1
+     ],
+     "pos": [
+      -1.9,
+      -1.0,
+      1.3
+     ],
+     "aim": [
+      0.3,
+      3.0,
+      1.2
+     ],
+     "lens": 34,
+     "subject": "sergeant",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    }
+   ],
+   "join_out": "push"
+  },
+  {
+   "id": "t_camp",
+   "place": "camp",
+   "join_in": "push",
+   "join_in_frames": 5,
+   "stations": [
+    {
+     "at": [
+      "both",
+      1
+     ],
+     "pos": [
+      -2.4,
+      -1.4,
+      1.65
+     ],
+     "aim": [
+      0.4,
+      3.5,
+      1.1
+     ],
+     "lens": 27,
+     "subject": "sergeant",
+     "framing": "W",
+     "lead": 6,
+     "hold": 0.15
+    },
+    {
+     "at": [
+      "order",
+      1
+     ],
+     "pos": [
+      1.8,
+      -0.9,
+      1.2
+     ],
+     "aim": [
+      -0.4,
+      2.7,
+      1.2
+     ],
+     "lens": 38,
+     "subject": "sergeant",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "fire",
+      1
+     ],
+     "pos": [
+      -1.7,
+      -0.9,
+      1.15
+     ],
+     "aim": [
+      0.2,
+      2.6,
+      1.2
+     ],
+     "lens": 40,
+     "subject": "carrier_tall",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "twelve",
+      1
+     ],
+     "pos": [
+      2.3,
+      -1.3,
+      1.55
+     ],
+     "aim": [
+      -0.5,
+      3.3,
+      1.1
+     ],
+     "lens": 29,
+     "subject": "spy",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "share",
+      1
+     ],
+     "pos": [
+      -1.8,
+      -0.9,
+      1.2
+     ],
+     "aim": [
+      0.3,
+      2.7,
+      1.2
+     ],
+     "lens": 38,
+     "subject": "carrier_short",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "casualty",
+      1
+     ],
+     "pos": [
+      1.7,
+      -0.9,
+      1.15
+     ],
+     "aim": [
+      -0.5,
+      2.5,
+      1.0
+     ],
+     "lens": 40,
+     "subject": "farmer",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "tomorrow",
+      1
+     ],
+     "pos": [
+      -1.7,
+      -0.9,
+      1.15
+     ],
+     "aim": [
+      0.2,
+      2.6,
+      1.2
+     ],
+     "lens": 40,
+     "subject": "carrier_short",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "laugh",
+      1
+     ],
+     "pos": [
+      1.6,
+      -0.8,
+      1.1
+     ],
+     "aim": [
+      -0.3,
+      2.5,
+      1.2
+     ],
+     "lens": 40,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.3,
+     "travel": 1.6,
+     "dof": 0.35
+    }
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "who": "farmer",
+   "at": 0,
+   "pos": [
+    -1.15,
+    2.2,
+    0
+   ],
+   "place": "patch",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:inspect/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": 0,
+   "pos": [
+    1.35,
+    2.6,
+    0
+   ],
+   "place": "patch",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": 0,
+   "pos": [
+    -2.2,
+    3.8,
+    0
+   ],
+   "place": "patch",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_stocky",
+   "at": 0,
+   "pos": [
+    2.7,
+    4.6,
+    0
+   ],
+   "place": "patch",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": 0,
+   "pos": [
+    -1.4,
+    5.4,
+    0
+   ],
+   "place": "patch",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": 0,
+   "pos": [
+    1.2,
+    6.0,
+    0
+   ],
+   "place": "patch",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:walk/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "dead",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "war",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "potatoes",
+    1
+   ],
+   "face": "k:concentrate"
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "belongs",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "britain",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.25,
+    2.5,
+    0
+   ],
+   "place": "shore",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:inspect/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "britain",
+    1,
+    -4
+   ],
+   "pos": [
+    1.3,
+    2.7,
+    0
+   ],
+   "place": "shore",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "britain",
+    1,
+    -4
+   ],
+   "pos": [
+    -2.7,
+    4.2,
+    0
+   ],
+   "place": "shore",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_stocky",
+   "at": [
+    "britain",
+    1,
+    -4
+   ],
+   "pos": [
+    2.8,
+    4.6,
+    0
+   ],
+   "place": "shore",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "britain",
+    1,
+    -4
+   ],
+   "pos": [
+    -0.2,
+    4.9,
+    0
+   ],
+   "place": "shore",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "britain",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.9,
+    5.8,
+    0
+   ],
+   "place": "shore",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "refuses",
+    1
+   ],
+   "face": "k:concentrate"
+  },
+  {
+   "who": "carrier_stocky",
+   "at": [
+    "warships",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "both",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.3,
+    2.6,
+    0
+   ],
+   "place": "camp",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:inspect/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "both",
+    1,
+    -4
+   ],
+   "pos": [
+    1.45,
+    2.8,
+    0
+   ],
+   "place": "camp",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "both",
+    1,
+    -4
+   ],
+   "pos": [
+    -2.6,
+    3.9,
+    0
+   ],
+   "place": "camp",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "both",
+    1,
+    -4
+   ],
+   "pos": [
+    2.7,
+    4.3,
+    0
+   ],
+   "place": "camp",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "both",
+    1,
+    -4
+   ],
+   "pos": [
+    -0.9,
+    5.2,
+    0
+   ],
+   "place": "camp",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_stocky",
+   "at": [
+    "both",
+    1,
+    -4
+   ],
+   "pos": [
+    1.1,
+    5.6,
+    0
+   ],
+   "place": "camp",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "order",
+    1
+   ],
+   "face": "k:concentrate"
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "fire",
+    1
+   ],
+   "face": "k:standard"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "casualty",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "laugh",
+    1
+   ],
+   "face": "k:surprised"
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Why would one dead pig nearly start a war?",
+   "words": [
+    0,
+    8
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "It is 1859, on San Juan Island.",
+   "words": [
+    9,
+    15
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "Farmer Lyman Cutlar finds a pig eating his potatoes.",
+   "words": [
+    16,
+    24
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "He shoots it.",
+   "words": [
+    25,
+    27
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "It belongs to the British.",
+   "words": [
+    28,
+    32
+   ],
+   "subject": "carrier_tall"
+  },
+  {
+   "text": "Britain threatens arrest.",
+   "words": [
+    33,
+    35
+   ],
+   "subject": "carrier_tall"
+  },
+  {
+   "text": "America sends soldiers.",
+   "words": [
+    36,
+    38
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "Captain Pickett lands, and refuses to back down.",
+   "words": [
+    39,
+    46
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "Five British warships face 461 American troops.",
+   "words": [
+    47,
+    53
+   ],
+   "subject": "carrier_stocky"
+  },
+  {
+   "text": "Both sides get one order: do not fire first.",
+   "words": [
+    54,
+    62
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "For twelve years, two armies share one island.",
+   "words": [
+    63,
+    70
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "The only casualty of the Pig War is the pig.",
+   "words": [
+    71,
+    80
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "Tomorrow, a laugh spreads to a thousand people.",
+   "words": [
+    81,
+    88
+   ],
+   "subject": "carrier_short"
+  }
+ ],
+ "kicks": [
+  {
+   "at": [
+    "shoots",
+    1
+   ],
+   "amp": 0.3
+  }
+ ],
+ "fx": [
+  {
+   "at": [
+    "why",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    0.1,
+    2.7,
+    1.4
+   ]
+  },
+  {
+   "at": [
+    "warships",
+    1
+   ],
+   "kind": "spark",
+   "pos": [
+    -2.4,
+    4.0,
+    1.7
+   ]
+  },
+  {
+   "at": [
+    "tomorrow",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    -1.0,
+    3.4,
+    1.6
+   ]
+  }
+ ],
+ "moods": [
+  {
+   "at": [
+    "1859",
+    1
+   ],
+   "look": "warm_up"
+  },
+  {
+   "at": [
+    "arrest",
+    1
+   ],
+   "look": "cold_blue"
+  },
+  {
+   "at": [
+    "order",
+    1
+   ],
+   "look": "cold_blue"
+  },
+  {
+   "at": [
+    "tomorrow",
+    1
+   ],
+   "look": "warm_up"
+  }
+ ],
+ "camera_standard": "fortress",
+ "camera_life": {
+  "rest_mult": 3.0,
+  "push": 0.0016
+ },
+ "joins": [
+  {
+   "take": "t_shore",
+   "kind": "dissolve",
+   "frames": 6,
+   "why": "Opens asking why one dead pig nearly started a war; closes teasing a laugh spreading to a thousand people."
+  },
+  {
+   "take": "t_camp",
+   "kind": "dissolve",
+   "frames": 5,
+   "why": "Opens asking why one dead pig nearly started a war; closes teasing a laugh spreading to a thousand people."
+  }
+ ],
+ "tween": {
+  "ones": true,
+  "face_frames": 0,
+  "move_blend": 6
+ },
+ "motion_polish": {
+  "enabled": true,
+  "head_follow": 0.14,
+  "hand_follow": 0.08,
+  "breath": 0.55,
+  "breath_rate": 2.15,
+  "auto_blink": true
+ },
+ "variants": {
+  "enrich": {
+   "post": {
+    "ao": 1.5,
+    "ao_r1": 0.5,
+    "ao_r2": 3.0,
+    "shadow_follow": 55,
+    "env": 0.2
+   },
+   "set_detail": true
+  }
+ }
+}

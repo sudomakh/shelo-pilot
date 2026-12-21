@@ -1,11 +1,11 @@
-name: Shelo Production — Mary Toft — How Did She Birth 17 Rabbits (1726) full episode
+name: Shelo Production — Pig War — Why Would One Dead Pig Nearly Start a War (1859) full episode
 
 on:
   workflow_dispatch:
 
 env:
   SKILL: .claude/skills/ricks-clips
-  EP: .claude/skills/ricks-clips/episodes/mary-toft
+  EP: .claude/skills/ricks-clips/episodes/pig-war
 
 jobs:
   export:
@@ -49,16 +49,16 @@ jobs:
       - name: film_plan check — bakes out/plan (required by export-lock; 1 style FAIL on travel length is accepted)
         working-directory: ${{ env.SKILL }}
         continue-on-error: true
-        run: .venv/bin/python tools/film_plan.py check episodes/mary-toft/film.json 2>&1 | tee "$GITHUB_WORKSPACE/plan_check_${{ matrix.group }}.log" || true
+        run: .venv/bin/python tools/film_plan.py check episodes/pig-war/film.json 2>&1 | tee "$GITHUB_WORKSPACE/plan_check_${{ matrix.group }}.log" || true
 
       - name: export-lock ${{ matrix.group }}
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 300
         run: |
-          node templates/threejs_film/render_gpu.mjs episodes/mary-toft/film.json --export-lock --cards-only \
+          node templates/threejs_film/render_gpu.mjs episodes/pig-war/film.json --export-lock --cards-only \
             --who ${{ matrix.who }} \
-            --cards-frames 0-1103 --scale 0.25 --software 2>&1 | tee "$GITHUB_WORKSPACE/export_${{ matrix.group }}.log"
-          du -sh episodes/mary-toft/out/lock; ls episodes/mary-toft/out/lock/cards
+            --cards-frames 0-1010 --scale 0.25 --software 2>&1 | tee "$GITHUB_WORKSPACE/export_${{ matrix.group }}.log"
+          du -sh episodes/pig-war/out/lock; ls episodes/pig-war/out/lock/cards
 
       - name: Upload lock ${{ matrix.group }}
         if: always()
@@ -69,7 +69,7 @@ jobs:
           path: |
             export_*.log
             plan_check_*.log
-            .claude/skills/ricks-clips/episodes/mary-toft/out/lock/
+            .claude/skills/ricks-clips/episodes/pig-war/out/lock/
           if-no-files-found: warn
           retention-days: 7
 
@@ -83,7 +83,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        place: [cottage, london, street]
+        place: [patch, shore, camp]
     steps:
       - uses: actions/checkout@v4
 
@@ -113,7 +113,7 @@ jobs:
       - name: Bake film plan (assemble needs out/plan/camera_baked.json in this job)
         working-directory: ${{ env.SKILL }}
         continue-on-error: true
-        run: .venv/bin/python tools/film_plan.py check episodes/mary-toft/film.json 2>&1 | tail -2 || true
+        run: .venv/bin/python tools/film_plan.py check episodes/pig-war/film.json 2>&1 | tail -2 || true
 
       - name: Merge all lock groups
         uses: actions/download-artifact@v4
@@ -126,16 +126,16 @@ jobs:
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 90
         run: |
-          mkdir -p episodes/mary-toft/out/proto_${{ matrix.place }}
-          for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/mary-toft/out/lock; do
-            [ -d "$g" ] && cp -a "$g/." episodes/mary-toft/out/proto_${{ matrix.place }}/lock/ 2>/dev/null || true
+          mkdir -p episodes/pig-war/out/proto_${{ matrix.place }}
+          for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/pig-war/out/lock; do
+            [ -d "$g" ] && cp -a "$g/." episodes/pig-war/out/proto_${{ matrix.place }}/lock/ 2>/dev/null || true
           done
           # the loop above copies into lock/ only if it exists; ensure structure
-          ls episodes/mary-toft/out/proto_${{ matrix.place }}/lock/cards | head -20
+          ls episodes/pig-war/out/proto_${{ matrix.place }}/lock/cards | head -20
           blender -b --factory-startup --python blender/rc/cli.py -- assemble \
-            episodes/mary-toft/places/${{ matrix.place }}/place.json \
-            episodes/mary-toft/out/${{ matrix.place }}.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble_${{ matrix.place }}.log"
-          ls -lh episodes/mary-toft/out/${{ matrix.place }}.blend
+            episodes/pig-war/places/${{ matrix.place }}/place.json \
+            episodes/pig-war/out/${{ matrix.place }}.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble_${{ matrix.place }}.log"
+          ls -lh episodes/pig-war/out/${{ matrix.place }}.blend
 
       - name: Upload place ${{ matrix.place }}
         if: always()
@@ -145,8 +145,8 @@ jobs:
           include-hidden-files: true
           path: |
             assemble_*.log
-            .claude/skills/ricks-clips/episodes/mary-toft/out/${{ matrix.place }}.blend
-            .claude/skills/ricks-clips/episodes/mary-toft/out/proto_${{ matrix.place }}/
+            .claude/skills/ricks-clips/episodes/pig-war/out/${{ matrix.place }}.blend
+            .claude/skills/ricks-clips/episodes/pig-war/out/proto_${{ matrix.place }}/
           if-no-files-found: warn
           retention-days: 7
 
@@ -161,12 +161,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { place: cottage, range: "0-184" }
-          - { place: cottage, range: "185-368" }
-          - { place: london, range: "369-645" }
-          - { place: london, range: "646-921" }
-          - { place: street, range: "922-1012" }
-          - { place: street, range: "1013-1103" }
+          - { place: patch, range: "0-168" }
+          - { place: patch, range: "169-336" }
+          - { place: shore, range: "337-485" }
+          - { place: shore, range: "486-634" }
+          - { place: camp, range: "635-822" }
+          - { place: camp, range: "823-1010" }
     steps:
       - uses: actions/checkout@v4
 
@@ -198,12 +198,12 @@ jobs:
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 300
         run: |
-          cp -a "$GITHUB_WORKSPACE/place_dl/.claude/skills/ricks-clips/episodes/mary-toft/out/." episodes/mary-toft/out/
-          ls -lh episodes/mary-toft/out/${{ matrix.place }}.blend
+          cp -a "$GITHUB_WORKSPACE/place_dl/.claude/skills/ricks-clips/episodes/pig-war/out/." episodes/pig-war/out/
+          ls -lh episodes/pig-war/out/${{ matrix.place }}.blend
           time blender -b --python blender/rc/cli.py -- render \
-            episodes/mary-toft/out/${{ matrix.place }}.blend episodes/mary-toft/out/frames_${{ matrix.place }} "${{ matrix.range }}" \
+            episodes/pig-war/out/${{ matrix.place }}.blend episodes/pig-war/out/frames_${{ matrix.place }} "${{ matrix.range }}" \
             --engine CYCLES --res 540x960 --samples 32 2>&1 | tee "$GITHUB_WORKSPACE/render_${{ matrix.place }}_${{ matrix.range }}.log"
-          ls episodes/mary-toft/out/frames_${{ matrix.place }} | wc -l
+          ls episodes/pig-war/out/frames_${{ matrix.place }} | wc -l
 
       - name: Upload frames ${{ matrix.place }} ${{ matrix.range }}
         if: always()
@@ -213,7 +213,7 @@ jobs:
           include-hidden-files: true
           path: |
             render_*.log
-            .claude/skills/ricks-clips/episodes/mary-toft/out/frames_${{ matrix.place }}/
+            .claude/skills/ricks-clips/episodes/pig-war/out/frames_${{ matrix.place }}/
           if-no-files-found: warn
           retention-days: 7
 
@@ -238,7 +238,7 @@ jobs:
       - name: Encode per-place segments + full silent cut
         run: |
           mkdir -p seg
-          for p in cottage london street; do
+          for p in patch shore camp; do
             mkdir -p frames_$p
             find dl -path "*frames-$p-*/frames_$p/f*.png" -exec cp {} frames_$p/ \; 2>/dev/null || true
             n=$(ls frames_$p | wc -l); echo "$p: $n frames"
