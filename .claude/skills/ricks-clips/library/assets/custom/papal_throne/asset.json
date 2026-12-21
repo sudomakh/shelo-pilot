@@ -1,0 +1,25 @@
+{
+ "schema_version": 1,
+ "id": "papal_throne",
+ "name": "Papal Throne",
+ "kind": "model",
+ "category": "set_prop",
+ "tier": "hero",
+ "description": "Custom scripted prop for Tales ep25 Cadaver Synod (897).",
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "license": {
+  "name": "custom-original",
+  "url": "",
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true
+ },
+ "build": {
+  "type": "script",
+  "script": "library/assets/custom/papal_throne/build_papal_throne.py",
+  "output": "papal_throne.glb"
+ },
+ "parts": []
+}

@@ -1,11 +1,11 @@
-name: Shelo Production — Emu War — How Did 20000 Birds Beat an Army (1932) full episode
+name: Shelo Production — Cadaver Synod — Why Was a Dead Pope Put on Trial (897) full episode
 
 on:
   workflow_dispatch:
 
 env:
   SKILL: .claude/skills/ricks-clips
-  EP: .claude/skills/ricks-clips/episodes/emu-war
+  EP: .claude/skills/ricks-clips/episodes/cadaver-synod
 
 jobs:
   export:
@@ -49,16 +49,16 @@ jobs:
       - name: film_plan check — bakes out/plan (required by export-lock; 1 style FAIL on travel length is accepted)
         working-directory: ${{ env.SKILL }}
         continue-on-error: true
-        run: .venv/bin/python tools/film_plan.py check episodes/emu-war/film.json 2>&1 | tee "$GITHUB_WORKSPACE/plan_check_${{ matrix.group }}.log" || true
+        run: .venv/bin/python tools/film_plan.py check episodes/cadaver-synod/film.json 2>&1 | tee "$GITHUB_WORKSPACE/plan_check_${{ matrix.group }}.log" || true
 
       - name: export-lock ${{ matrix.group }}
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 300
         run: |
-          node templates/threejs_film/render_gpu.mjs episodes/emu-war/film.json --export-lock --cards-only \
+          node templates/threejs_film/render_gpu.mjs episodes/cadaver-synod/film.json --export-lock --cards-only \
             --who ${{ matrix.who }} \
-            --cards-frames 0-888 --scale 0.25 --software 2>&1 | tee "$GITHUB_WORKSPACE/export_${{ matrix.group }}.log"
-          du -sh episodes/emu-war/out/lock; ls episodes/emu-war/out/lock/cards
+            --cards-frames 0-1137 --scale 0.25 --software 2>&1 | tee "$GITHUB_WORKSPACE/export_${{ matrix.group }}.log"
+          du -sh episodes/cadaver-synod/out/lock; ls episodes/cadaver-synod/out/lock/cards
 
       - name: Upload lock ${{ matrix.group }}
         if: always()
@@ -69,7 +69,7 @@ jobs:
           path: |
             export_*.log
             plan_check_*.log
-            .claude/skills/ricks-clips/episodes/emu-war/out/lock/
+            .claude/skills/ricks-clips/episodes/cadaver-synod/out/lock/
           if-no-files-found: warn
           retention-days: 7
 
@@ -83,7 +83,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        place: [wheatfield, ambush, retreat]
+        place: [basilica, crypt, verdict, river]
     steps:
       - uses: actions/checkout@v4
 
@@ -113,7 +113,7 @@ jobs:
       - name: Bake film plan (assemble needs out/plan/camera_baked.json in this job)
         working-directory: ${{ env.SKILL }}
         continue-on-error: true
-        run: .venv/bin/python tools/film_plan.py check episodes/emu-war/film.json 2>&1 | tail -2 || true
+        run: .venv/bin/python tools/film_plan.py check episodes/cadaver-synod/film.json 2>&1 | tail -2 || true
 
       - name: Merge all lock groups
         uses: actions/download-artifact@v4
@@ -126,16 +126,16 @@ jobs:
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 90
         run: |
-          mkdir -p episodes/emu-war/out/proto_${{ matrix.place }}
-          for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/emu-war/out/lock; do
-            [ -d "$g" ] && cp -a "$g/." episodes/emu-war/out/proto_${{ matrix.place }}/lock/ 2>/dev/null || true
+          mkdir -p episodes/cadaver-synod/out/proto_${{ matrix.place }}
+          for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/cadaver-synod/out/lock; do
+            [ -d "$g" ] && cp -a "$g/." episodes/cadaver-synod/out/proto_${{ matrix.place }}/lock/ 2>/dev/null || true
           done
           # the loop above copies into lock/ only if it exists; ensure structure
-          ls episodes/emu-war/out/proto_${{ matrix.place }}/lock/cards | head -20
+          ls episodes/cadaver-synod/out/proto_${{ matrix.place }}/lock/cards | head -20
           blender -b --factory-startup --python blender/rc/cli.py -- assemble \
-            episodes/emu-war/places/${{ matrix.place }}/place.json \
-            episodes/emu-war/out/${{ matrix.place }}.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble_${{ matrix.place }}.log"
-          ls -lh episodes/emu-war/out/${{ matrix.place }}.blend
+            episodes/cadaver-synod/places/${{ matrix.place }}/place.json \
+            episodes/cadaver-synod/out/${{ matrix.place }}.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble_${{ matrix.place }}.log"
+          ls -lh episodes/cadaver-synod/out/${{ matrix.place }}.blend
 
       - name: Upload place ${{ matrix.place }}
         if: always()
@@ -145,8 +145,8 @@ jobs:
           include-hidden-files: true
           path: |
             assemble_*.log
-            .claude/skills/ricks-clips/episodes/emu-war/out/${{ matrix.place }}.blend
-            .claude/skills/ricks-clips/episodes/emu-war/out/proto_${{ matrix.place }}/
+            .claude/skills/ricks-clips/episodes/cadaver-synod/out/${{ matrix.place }}.blend
+            .claude/skills/ricks-clips/episodes/cadaver-synod/out/proto_${{ matrix.place }}/
           if-no-files-found: warn
           retention-days: 7
 
@@ -161,12 +161,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { place: wheatfield, range: "0-155" }
-          - { place: wheatfield, range: "156-311" }
-          - { place: ambush, range: "312-454" }
-          - { place: ambush, range: "455-596" }
-          - { place: retreat, range: "597-742" }
-          - { place: retreat, range: "743-888" }
+          - { place: basilica, range: "0-92" }
+          - { place: basilica, range: "93-185" }
+          - { place: crypt, range: "186-303" }
+          - { place: crypt, range: "304-421" }
+          - { place: verdict, range: "422-588" }
+          - { place: verdict, range: "589-756" }
+          - { place: river, range: "757-946" }
+          - { place: river, range: "947-1137" }
     steps:
       - uses: actions/checkout@v4
 
@@ -198,12 +200,12 @@ jobs:
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 300
         run: |
-          cp -a "$GITHUB_WORKSPACE/place_dl/.claude/skills/ricks-clips/episodes/emu-war/out/." episodes/emu-war/out/
-          ls -lh episodes/emu-war/out/${{ matrix.place }}.blend
+          cp -a "$GITHUB_WORKSPACE/place_dl/.claude/skills/ricks-clips/episodes/cadaver-synod/out/." episodes/cadaver-synod/out/
+          ls -lh episodes/cadaver-synod/out/${{ matrix.place }}.blend
           time blender -b --python blender/rc/cli.py -- render \
-            episodes/emu-war/out/${{ matrix.place }}.blend episodes/emu-war/out/frames_${{ matrix.place }} "${{ matrix.range }}" \
+            episodes/cadaver-synod/out/${{ matrix.place }}.blend episodes/cadaver-synod/out/frames_${{ matrix.place }} "${{ matrix.range }}" \
             --engine CYCLES --res 540x960 --samples 32 2>&1 | tee "$GITHUB_WORKSPACE/render_${{ matrix.place }}_${{ matrix.range }}.log"
-          ls episodes/emu-war/out/frames_${{ matrix.place }} | wc -l
+          ls episodes/cadaver-synod/out/frames_${{ matrix.place }} | wc -l
 
       - name: Upload frames ${{ matrix.place }} ${{ matrix.range }}
         if: always()
@@ -213,7 +215,7 @@ jobs:
           include-hidden-files: true
           path: |
             render_*.log
-            .claude/skills/ricks-clips/episodes/emu-war/out/frames_${{ matrix.place }}/
+            .claude/skills/ricks-clips/episodes/cadaver-synod/out/frames_${{ matrix.place }}/
           if-no-files-found: warn
           retention-days: 7
 
@@ -238,7 +240,7 @@ jobs:
       - name: Encode per-place segments + full silent cut
         run: |
           mkdir -p seg
-          for p in wheatfield ambush retreat; do
+          for p in basilica crypt verdict river; do
             mkdir -p frames_$p
             find dl -path "*frames-$p-*/frames_$p/f*.png" -exec cp {} frames_$p/ \; 2>/dev/null || true
             n=$(ls frames_$p | wc -l); echo "$p: $n frames"
@@ -249,7 +251,7 @@ jobs:
             fi
           done
           ls -lh seg/
-          ffprobe -v error -show_entries format=duration -of csv=p=0 seg/wheatfield.mp4 || true
+          ffprobe -v error -show_entries format=duration -of csv=p=0 seg/basilica.mp4 || true
 
       - name: Upload segments
         if: always()

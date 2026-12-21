@@ -1,0 +1,1441 @@
+{
+ "title": "CADAVER SYNOD - WHY WAS A DEAD POPE PUT ON TRIAL",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "end": 1138,
+ "kit3d": true,
+ "words": "voice/words.json",
+ "puppet_pkg": [
+  "cast",
+  "../../templates/vector2d_characters/code"
+ ],
+ "post": {
+  "dof": 0
+ },
+ "camera_idea": {
+  "name": "Cadaver question-first",
+  "why": "Opens mid-trial on a corpse propped on a throne; closes teasing a flood of beer.",
+  "signature": "Frame 0 corpse on throne close-up low angle, push-in every shot, station per sentence."
+ },
+ "cast": {
+  "carrier_tall": {
+   "puppet": "cast:carrier_tall",
+   "height": 1.9,
+   "heads_tall": 3.0
+  },
+  "carrier_stocky": {
+   "puppet": "cast:carrier_stocky",
+   "height": 1.72,
+   "heads_tall": 2.8
+  },
+  "carrier_short": {
+   "puppet": "cast:carrier_short",
+   "height": 1.65,
+   "heads_tall": 2.8
+  },
+  "farmer": {
+   "puppet": "cast:farmer",
+   "height": 1.7,
+   "heads_tall": 2.9
+  },
+  "sergeant": {
+   "puppet": "cast:sergeant",
+   "height": 1.75,
+   "heads_tall": 2.8
+  },
+  "spy": {
+   "puppet": "cast:spy",
+   "height": 1.7,
+   "heads_tall": 2.9
+  }
+ },
+ "places": {
+  "basilica": {
+   "set": "ghost",
+   "zone": "field",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "letters": 42
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "crypt": {
+   "set": "ghost",
+   "zone": "road",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "argues": 220
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "verdict": {
+   "set": "ghost",
+   "zone": "camp",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "mother": 743
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "river": {
+   "set": "ghost",
+   "zone": "field",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "letters": 844
+   },
+   "post": {
+    "dust": 0.2
+   }
+  }
+ },
+ "props": {
+  "basket": {
+   "pos": [
+    1.3,
+    4.2,
+    0
+   ]
+  },
+  "table": {
+   "pos": [
+    0,
+    2,
+    0
+   ]
+  },
+  "hay": {
+   "pos": [
+    0,
+    4,
+    0
+   ]
+  }
+ },
+ "takes": [
+  {
+   "id": "t_basilica",
+   "place": "basilica",
+   "stations": [
+    {
+     "at": 0,
+     "pos": [
+      -0.7,
+      -0.5,
+      1.0
+     ],
+     "aim": [
+      0.15,
+      2.55,
+      1.35
+     ],
+     "lens": 40,
+     "subject": "farmer",
+     "framing": "M",
+     "hold": 0.15
+    },
+    {
+     "at": [
+      "trial",
+      1
+     ],
+     "pos": [
+      2.2,
+      -0.6,
+      1.3
+     ],
+     "aim": [
+      -0.4,
+      1.8,
+      1.3
+     ],
+     "lens": 34,
+     "subject": "sergeant",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "897",
+      1
+     ],
+     "pos": [
+      -2.6,
+      -1.4,
+      1.7
+     ],
+     "aim": [
+      0.4,
+      3.0,
+      1.2
+     ],
+     "lens": 27,
+     "subject": "farmer",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "hates",
+      1
+     ],
+     "pos": [
+      1.7,
+      -1.2,
+      1.15
+     ],
+     "aim": [
+      -0.5,
+      1.5,
+      1.35
+     ],
+     "lens": 40,
+     "subject": "sergeant",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    }
+   ],
+   "join_out": "push"
+  },
+  {
+   "id": "t_crypt",
+   "place": "crypt",
+   "join_in": "push",
+   "join_in_frames": 6,
+   "stations": [
+    {
+     "at": [
+      "so",
+      1
+     ],
+     "pos": [
+      -1.5,
+      -1.6,
+      1.1
+     ],
+     "aim": [
+      0.2,
+      2.4,
+      0.9
+     ],
+     "lens": 32,
+     "subject": "carrier_stocky",
+     "framing": "W",
+     "lead": 6,
+     "hold": 0.15
+    },
+    {
+     "at": [
+      "nine",
+      1
+     ],
+     "pos": [
+      2.3,
+      -0.5,
+      1.35
+     ],
+     "aim": [
+      -0.2,
+      2.2,
+      1.0
+     ],
+     "lens": 36,
+     "subject": "farmer",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "dress",
+      1
+     ],
+     "pos": [
+      -2.5,
+      -1.0,
+      1.6
+     ],
+     "aim": [
+      0.5,
+      2.8,
+      1.15
+     ],
+     "lens": 29,
+     "subject": "carrier_tall",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "throne",
+      1
+     ],
+     "pos": [
+      1.9,
+      -1.3,
+      1.1
+     ],
+     "aim": [
+      0.0,
+      2.3,
+      1.3
+     ],
+     "lens": 38,
+     "subject": "farmer",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    }
+   ]
+  },
+  {
+   "id": "t_verdict",
+   "place": "verdict",
+   "join_in": "push",
+   "join_in_frames": 5,
+   "stations": [
+    {
+     "at": [
+      "deacon",
+      1
+     ],
+     "pos": [
+      -1.9,
+      -0.9,
+      1.25
+     ],
+     "aim": [
+      0.3,
+      2.7,
+      1.3
+     ],
+     "lens": 34,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 6,
+     "hold": 0.15,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "answers",
+      1
+     ],
+     "pos": [
+      1.6,
+      -0.7,
+      1.2
+     ],
+     "aim": [
+      0.6,
+      3.1,
+      1.3
+     ],
+     "lens": 38,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "screams",
+      1
+     ],
+     "pos": [
+      2.1,
+      -1.0,
+      1.2
+     ],
+     "aim": [
+      -0.6,
+      1.7,
+      1.35
+     ],
+     "lens": 40,
+     "subject": "sergeant",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "corpse",
+      2
+     ],
+     "pos": [
+      -0.8,
+      -0.3,
+      1.05
+     ],
+     "aim": [
+      0.15,
+      2.6,
+      1.4
+     ],
+     "lens": 42,
+     "subject": "farmer",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "still",
+      1
+     ],
+     "pos": [
+      2.4,
+      -1.2,
+      1.45
+     ],
+     "aim": [
+      -0.5,
+      2.4,
+      1.25
+     ],
+     "lens": 32,
+     "subject": "sergeant",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "guilty",
+      1
+     ],
+     "pos": [
+      -2.7,
+      -1.5,
+      1.75
+     ],
+     "aim": [
+      0.5,
+      3.2,
+      1.15
+     ],
+     "lens": 26,
+     "subject": "sergeant",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    }
+   ]
+  },
+  {
+   "id": "t_river",
+   "place": "river",
+   "join_in": "push",
+   "join_in_frames": 5,
+   "stations": [
+    {
+     "at": [
+      "they",
+      2
+     ],
+     "pos": [
+      2.0,
+      -0.8,
+      1.25
+     ],
+     "aim": [
+      -0.2,
+      2.2,
+      1.25
+     ],
+     "lens": 38,
+     "subject": "farmer",
+     "framing": "M",
+     "lead": 6,
+     "hold": 0.15,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "throw",
+      1
+     ],
+     "pos": [
+      -2.2,
+      -0.9,
+      1.35
+     ],
+     "aim": [
+      0.6,
+      3.0,
+      1.1
+     ],
+     "lens": 34,
+     "subject": "carrier_stocky",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "river",
+      1
+     ],
+     "pos": [
+      -2.6,
+      -1.4,
+      1.65
+     ],
+     "aim": [
+      0.5,
+      3.4,
+      1.0
+     ],
+     "lens": 27,
+     "subject": "carrier_stocky",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "months",
+      2
+     ],
+     "pos": [
+      1.8,
+      -1.5,
+      1.15
+     ],
+     "aim": [
+      -0.7,
+      1.6,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "sergeant",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "strangled",
+      1
+     ],
+     "pos": [
+      -1.6,
+      -1.3,
+      1.1
+     ],
+     "aim": [
+      -1.2,
+      1.8,
+      1.35
+     ],
+     "lens": 42,
+     "subject": "sergeant",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "buried",
+      1
+     ],
+     "pos": [
+      -1.8,
+      -1.1,
+      1.3
+     ],
+     "aim": [
+      0.2,
+      2.6,
+      1.25
+     ],
+     "lens": 36,
+     "subject": "farmer",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "tomorrow",
+      1
+     ],
+     "pos": [
+      1.5,
+      -1.9,
+      1.05
+     ],
+     "aim": [
+      -0.2,
+      1.6,
+      1.3
+     ],
+     "lens": 40,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.3,
+     "travel": 1.6,
+     "dof": 0.35
+    }
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "who": "farmer",
+   "at": 0,
+   "pos": [
+    0.15,
+    2.55,
+    0.36
+   ],
+   "place": "basilica",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": 0,
+   "pos": [
+    -1.15,
+    1.7,
+    0
+   ],
+   "place": "basilica",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:inspect/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": 0,
+   "pos": [
+    1.35,
+    3.1,
+    0
+   ],
+   "place": "basilica",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": 0,
+   "pos": [
+    -2.3,
+    3.6,
+    0
+   ],
+   "place": "basilica",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_stocky",
+   "at": 0,
+   "pos": [
+    2.6,
+    4.4,
+    0
+   ],
+   "place": "basilica",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": 0,
+   "pos": [
+    -1.9,
+    5.2,
+    0
+   ],
+   "place": "basilica",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "why",
+    1
+   ],
+   "face": "k:standard"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "trial",
+    1
+   ],
+   "face": "k:concentrate"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "hates",
+    1
+   ],
+   "face": "k:concentrate"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "897",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "carrier_stocky",
+   "at": [
+    "so",
+    1,
+    -4
+   ],
+   "pos": [
+    -0.9,
+    1.6,
+    0
+   ],
+   "place": "crypt",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:inspect/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "so",
+    1,
+    -4
+   ],
+   "pos": [
+    0.5,
+    2.5,
+    0.2
+   ],
+   "place": "crypt",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "so",
+    1,
+    -4
+   ],
+   "pos": [
+    1.7,
+    2.9,
+    0
+   ],
+   "place": "crypt",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "so",
+    1,
+    -4
+   ],
+   "pos": [
+    -2.5,
+    3.8,
+    0
+   ],
+   "place": "crypt",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "so",
+    1,
+    -4
+   ],
+   "pos": [
+    2.8,
+    4.6,
+    0
+   ],
+   "place": "crypt",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "so",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.7,
+    5.4,
+    0
+   ],
+   "place": "crypt",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:walk/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_stocky",
+   "at": [
+    "digs",
+    1
+   ],
+   "face": "k:concentrate"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "nine",
+    1
+   ],
+   "face": "k:standard"
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "dress",
+    1
+   ],
+   "pose": "m:inspect/A",
+   "face": "k:standard"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "throne",
+    1
+   ],
+   "face": "k:standard"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "deacon",
+    1,
+    -4
+   ],
+   "pos": [
+    0.15,
+    2.75,
+    0.36
+   ],
+   "place": "verdict",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "deacon",
+    1,
+    -4
+   ],
+   "pos": [
+    0.85,
+    3.3,
+    0
+   ],
+   "place": "verdict",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "deacon",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.3,
+    1.9,
+    0
+   ],
+   "place": "verdict",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:inspect/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "deacon",
+    1,
+    -4
+   ],
+   "pos": [
+    -2.5,
+    3.9,
+    0
+   ],
+   "place": "verdict",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_stocky",
+   "at": [
+    "deacon",
+    1,
+    -4
+   ],
+   "pos": [
+    2.7,
+    4.5,
+    0
+   ],
+   "place": "verdict",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "deacon",
+    1,
+    -4
+   ],
+   "pos": [
+    1.9,
+    5.6,
+    0
+   ],
+   "place": "verdict",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "deacon",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "screams",
+    1
+   ],
+   "face": "k:concentrate"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "corpse",
+    2
+   ],
+   "face": "k:standard"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "guilty",
+    1
+   ],
+   "face": "k:standard"
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "guilty",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "they",
+    2,
+    -4
+   ],
+   "pos": [
+    -0.4,
+    2.3,
+    0
+   ],
+   "place": "river",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_stocky",
+   "at": [
+    "they",
+    2,
+    -4
+   ],
+   "pos": [
+    1.3,
+    2.9,
+    0
+   ],
+   "place": "river",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:inspect/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "they",
+    2,
+    -4
+   ],
+   "pos": [
+    -1.5,
+    1.7,
+    0
+   ],
+   "place": "river",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "they",
+    2,
+    -4
+   ],
+   "pos": [
+    0.4,
+    1.8,
+    0
+   ],
+   "place": "river",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "they",
+    2,
+    -4
+   ],
+   "pos": [
+    -2.6,
+    4.2,
+    0
+   ],
+   "place": "river",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "they",
+    2,
+    -4
+   ],
+   "pos": [
+    2.9,
+    5.0,
+    0
+   ],
+   "place": "river",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:walk/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "cut",
+    1
+   ],
+   "face": "k:standard"
+  },
+  {
+   "who": "carrier_stocky",
+   "at": [
+    "river",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "sergeant",
+   "at": [
+    "months",
+    2
+   ],
+   "face": "k:think"
+  },
+  {
+   "who": "farmer",
+   "at": [
+    "buried",
+    1
+   ],
+   "face": "k:standard"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "tomorrow",
+    1
+   ],
+   "pose": "m:inspect/A",
+   "face": "k:surprised"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "eight",
+    1
+   ],
+   "face": "k:standard"
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Why would anyone put a dead man on trial?",
+   "words": [
+    0,
+    8
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "It is 897, and Pope Stephen the Sixth hates his dead predecessor.",
+   "words": [
+    9,
+    20
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "So he digs up Pope Formosus, nine months after his death.",
+   "words": [
+    21,
+    31
+   ],
+   "subject": "carrier_stocky"
+  },
+  {
+   "text": "They dress the corpse in golden robes and prop it on a throne.",
+   "words": [
+    32,
+    44
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "A deacon hides behind the body and answers every charge.",
+   "words": [
+    45,
+    54
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "Stephen screams that Formosus stole the papacy itself.",
+   "words": [
+    55,
+    62
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "The corpse says nothing, because it is a corpse.",
+   "words": [
+    63,
+    71
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "Still, the court finds the dead pope guilty.",
+   "words": [
+    72,
+    79
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "They cut off his three blessing fingers and throw him in the river.",
+   "words": [
+    80,
+    92
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "Months later, Stephen is strangled in prison.",
+   "words": [
+    93,
+    99
+   ],
+   "subject": "sergeant"
+  },
+  {
+   "text": "And Formosus is buried again, with full honors.",
+   "words": [
+    100,
+    107
+   ],
+   "subject": "farmer"
+  },
+  {
+   "text": "Tomorrow, a flood of beer kills eight people.",
+   "words": [
+    108,
+    115
+   ],
+   "subject": "spy"
+  }
+ ],
+ "kicks": [
+  {
+   "at": [
+    "guilty",
+    1
+   ],
+   "amp": 0.35
+  }
+ ],
+ "fx": [
+  {
+   "at": [
+    "why",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    0.15,
+    2.6,
+    1.9
+   ]
+  },
+  {
+   "at": [
+    "guilty",
+    1
+   ],
+   "kind": "spark",
+   "pos": [
+    0.0,
+    2.6,
+    1.7
+   ]
+  },
+  {
+   "at": [
+    "tomorrow",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    0.4,
+    1.8,
+    1.6
+   ]
+  }
+ ],
+ "moods": [
+  {
+   "at": [
+    "897",
+    1
+   ],
+   "look": "warm_up"
+  },
+  {
+   "at": [
+    "screams",
+    1
+   ],
+   "look": "cold_blue"
+  },
+  {
+   "at": [
+    "months",
+    2
+   ],
+   "look": "cold_blue"
+  },
+  {
+   "at": [
+    "buried",
+    1
+   ],
+   "look": "warm_up"
+  }
+ ],
+ "camera_standard": "fortress",
+ "camera_life": {
+  "rest_mult": 3.0,
+  "push": 0.0016
+ },
+ "joins": [
+  {
+   "take": "t_crypt",
+   "kind": "dissolve",
+   "frames": 6,
+   "why": "Opens mid-trial on a corpse propped on a throne; closes teasing a flood of beer."
+  },
+  {
+   "take": "t_verdict",
+   "kind": "dissolve",
+   "frames": 5,
+   "why": "Opens mid-trial on a corpse propped on a throne; closes teasing a flood of beer."
+  },
+  {
+   "take": "t_river",
+   "kind": "dissolve",
+   "frames": 5,
+   "why": "Opens mid-trial on a corpse propped on a throne; closes teasing a flood of beer."
+  }
+ ],
+ "tween": {
+  "ones": true,
+  "face_frames": 0,
+  "move_blend": 6
+ },
+ "motion_polish": {
+  "enabled": true,
+  "head_follow": 0.14,
+  "hand_follow": 0.08,
+  "breath": 0.55,
+  "breath_rate": 2.15,
+  "auto_blink": true
+ },
+ "variants": {
+  "enrich": {
+   "post": {
+    "ao": 1.5,
+    "ao_r1": 0.5,
+    "ao_r2": 3.0,
+    "shadow_follow": 55,
+    "env": 0.2
+   },
+   "set_detail": true
+  }
+ }
+}

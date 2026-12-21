@@ -1,0 +1,25 @@
+{
+ "schema_version": 1,
+ "id": "candelabrum",
+ "name": "Candelabrum",
+ "kind": "model",
+ "category": "set_prop",
+ "tier": "hero",
+ "description": "Custom scripted prop for Tales ep25 Cadaver Synod (897).",
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "license": {
+  "name": "custom-original",
+  "url": "",
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true
+ },
+ "build": {
+  "type": "script",
+  "script": "library/assets/custom/candelabrum/build_candelabrum.py",
+  "output": "candelabrum.glb"
+ },
+ "parts": []
+}
