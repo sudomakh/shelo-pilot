@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "old_camera.glb",
+  "script": "library/assets/custom/old_camera/build_old_camera.py",
+  "type": "script"
+ },
+ "category": "equipment",
+ "description": "Wooden bellows camera on tripod, brass lens. Lens +X. Tales asset pack 2026-12-22.",
+ "id": "old_camera",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Old plate camera",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "hero"
+}

@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "dog.glb",
+  "script": "library/assets/custom/dog/build_dog.py",
+  "type": "script"
+ },
+ "category": "character_prop",
+ "description": "Tan dog, floppy ears, red collar, tail up. ~0.85 m at head. Tales asset pack 2026-12-22.",
+ "id": "dog",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Dog",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "midground"
+}

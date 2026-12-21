@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "backdrop_dawn.glb",
+  "script": "library/assets/custom/backdrop_dawn/build_backdrop_dawn.py",
+  "type": "script"
+ },
+ "category": "terrain",
+ "description": "Curved cyclorama bands peach-to-pale-blue with low sun disc, radius 14 m behind -X. Tales asset pack 2026-12-22.",
+ "id": "backdrop_dawn",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Sky backdrop: dawn",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "background"
+}

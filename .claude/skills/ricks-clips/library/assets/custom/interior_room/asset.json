@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "interior_room.glb",
+  "script": "library/assets/custom/interior_room/build_interior_room.py",
+  "type": "script"
+ },
+ "category": "building",
+ "description": "Back+side walls, plank floor, window with light shaft and curtains, door, lit fireplace, picture frame. 6.4x5.2 m, walls 3.4 m. Open toward +X/+Y for camera. Tales asset pack 2026-12-22.",
+ "id": "interior_room",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Modular interior room",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "background"
+}

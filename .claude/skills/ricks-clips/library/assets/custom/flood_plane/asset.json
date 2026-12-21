@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "flood_plane.glb",
+  "script": "library/assets/custom/flood_plane/build_flood_plane.py",
+  "type": "script"
+ },
+ "category": "effect",
+ "description": "9x9 m raised murky flood sheet 0.32 m deep; props placed at z=0 sink into it. Tales asset pack 2026-12-22.",
+ "id": "flood_plane",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Flood plane (murky, raised)",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "background"
+}

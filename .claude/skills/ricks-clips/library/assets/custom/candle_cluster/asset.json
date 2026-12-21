@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "candle_cluster.glb",
+  "script": "library/assets/custom/candle_cluster/build_candle_cluster.py",
+  "type": "script"
+ },
+ "category": "prop",
+ "description": "Six wax candles of varied height on brass tray, emissive flames. Tales asset pack 2026-12-22.",
+ "id": "candle_cluster",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Candle cluster",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "midground"
+}

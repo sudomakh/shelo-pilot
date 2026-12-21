@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "musket.glb",
+  "script": "library/assets/custom/musket/build_musket.py",
+  "type": "script"
+ },
+ "category": "equipment",
+ "description": "Flintlock musket 1.45 m, wooden stock, lock, ramrod, brass bands. Lies along X, muzzle +X. Tales asset pack 2026-12-22.",
+ "id": "musket",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Musket",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "hero"
+}

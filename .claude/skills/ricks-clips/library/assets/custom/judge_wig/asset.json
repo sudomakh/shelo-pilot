@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "judge_wig.glb",
+  "script": "library/assets/custom/judge_wig/build_judge_wig.py",
+  "type": "script"
+ },
+ "category": "prop",
+ "description": "White curled wig with side curl columns and back fall. Origin at base centre. Tales asset pack 2026-12-22.",
+ "id": "judge_wig",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Judge wig",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "hero"
+}

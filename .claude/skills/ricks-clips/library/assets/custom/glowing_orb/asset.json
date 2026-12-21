@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "glowing_orb.glb",
+  "script": "library/assets/custom/glowing_orb/build_glowing_orb.py",
+  "type": "script"
+ },
+ "category": "prop",
+ "description": "Emissive blue orb on iron/brass stand. Tales asset pack 2026-12-22.",
+ "id": "glowing_orb",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Glowing orb",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "hero"
+}

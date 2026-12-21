@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "ground_snow.glb",
+  "script": "library/assets/custom/ground_snow/build_ground_snow.py",
+  "type": "script"
+ },
+ "category": "terrain",
+ "description": "10x10 m snow plane with soft drifts. Tales asset pack 2026-12-22.",
+ "id": "ground_snow",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Ground: snow",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "background"
+}

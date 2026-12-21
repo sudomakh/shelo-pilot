@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "street_townhouse_a.glb",
+  "script": "library/assets/custom/street_townhouse_a/build_street_townhouse_a.py",
+  "type": "script"
+ },
+ "category": "building",
+ "description": "Red-brick house front with lit windows, door, chimney, pitched roof. Front faces +X. Tales asset pack 2026-12-22.",
+ "id": "street_townhouse_a",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Brick townhouse front A (3 floors)",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "background"
+}

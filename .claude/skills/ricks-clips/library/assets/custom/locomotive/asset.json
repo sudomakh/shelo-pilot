@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "locomotive.glb",
+  "script": "library/assets/custom/locomotive/build_locomotive.py",
+  "type": "script"
+ },
+ "category": "vehicle",
+ "description": "Early steam loco: boiler, chimney, brass dome, red cab, cowcatcher, headlamp. Front +X. Tales asset pack 2026-12-22.",
+ "id": "locomotive",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Steam locomotive",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "hero"
+}

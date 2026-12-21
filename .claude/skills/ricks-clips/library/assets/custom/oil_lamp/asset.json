@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "oil_lamp.glb",
+  "script": "library/assets/custom/oil_lamp/build_oil_lamp.py",
+  "type": "script"
+ },
+ "category": "prop",
+ "description": "Brass oil lamp with glass chimney and emissive flame. 0.75 m. Tales asset pack 2026-12-22.",
+ "id": "oil_lamp",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Oil lamp",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "midground"
+}

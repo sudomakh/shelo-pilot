@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "chicken.glb",
+  "script": "library/assets/custom/chicken/build_chicken.py",
+  "type": "script"
+ },
+ "category": "character_prop",
+ "description": "White hen with red comb/wattle, tail fan. ~0.72 m. Tales asset pack 2026-12-22.",
+ "id": "chicken",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Chicken",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "midground"
+}

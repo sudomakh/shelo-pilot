@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "gold_coins.glb",
+  "script": "library/assets/custom/gold_coins/build_gold_coins.py",
+  "type": "script"
+ },
+ "category": "prop",
+ "description": "Coin mound with scattered coins, money sack, nugget. Tales asset pack 2026-12-22.",
+ "id": "gold_coins",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Gold coin pile + sack",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "hero"
+}

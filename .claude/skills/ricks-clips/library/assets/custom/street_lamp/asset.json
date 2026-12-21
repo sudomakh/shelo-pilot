@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "street_lamp.glb",
+  "script": "library/assets/custom/street_lamp/build_street_lamp.py",
+  "type": "script"
+ },
+ "category": "prop",
+ "description": "Cast-iron lamp post, glowing lantern head, 4.3 m tall. Tales asset pack 2026-12-22.",
+ "id": "street_lamp",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Victorian street lamp",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "midground"
+}

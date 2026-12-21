@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "cannon.glb",
+  "script": "library/assets/custom/cannon/build_cannon.py",
+  "type": "script"
+ },
+ "category": "equipment",
+ "description": "Naval/field cannon on spoked wheels with trail and cannonball pile. Muzzle +X. Tales asset pack 2026-12-22.",
+ "id": "cannon",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Cannon",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "hero"
+}

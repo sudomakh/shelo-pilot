@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "ground_sand.glb",
+  "script": "library/assets/custom/ground_sand/build_ground_sand.py",
+  "type": "script"
+ },
+ "category": "terrain",
+ "description": "10x10 m sand plane with soft dunes. Tales asset pack 2026-12-22.",
+ "id": "ground_sand",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Ground: sand",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "background"
+}

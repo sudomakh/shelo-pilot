@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "pocket_watch.glb",
+  "script": "library/assets/custom/pocket_watch/build_pocket_watch.py",
+  "type": "script"
+ },
+ "category": "prop",
+ "description": "Oversized readable gold pocket watch standing face +X, hands, crown, bow, chain. Tales asset pack 2026-12-22.",
+ "id": "pocket_watch",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Pocket watch",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "hero"
+}

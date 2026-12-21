@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "backdrop_storm.glb",
+  "script": "library/assets/custom/backdrop_storm/build_backdrop_storm.py",
+  "type": "script"
+ },
+ "category": "terrain",
+ "description": "Grey layered storm cyclorama, radius 14 m behind -X. Tales asset pack 2026-12-22.",
+ "id": "backdrop_storm",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Sky backdrop: storm",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "background"
+}

@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "telegraph.glb",
+  "script": "library/assets/custom/telegraph/build_telegraph.py",
+  "type": "script"
+ },
+ "category": "equipment",
+ "description": "Desk with Morse key, sounder coils, wire, telegram form. Tales asset pack 2026-12-22.",
+ "id": "telegraph",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Telegraph desk set",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "hero"
+}

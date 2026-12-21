@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "ground_grass.glb",
+  "script": "library/assets/custom/ground_grass/build_ground_grass.py",
+  "type": "script"
+ },
+ "category": "terrain",
+ "description": "10x10 m grass-green plane with tonal mounds. Tales asset pack 2026-12-22.",
+ "id": "ground_grass",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Ground: grass",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "background"
+}

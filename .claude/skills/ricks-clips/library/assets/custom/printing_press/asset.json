@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "printing_press.glb",
+  "script": "library/assets/custom/printing_press/build_printing_press.py",
+  "type": "script"
+ },
+ "category": "machine",
+ "description": "Wooden common press: frame, screw, platen, type forme with type rows, pull bar, sheet. Tales asset pack 2026-12-22.",
+ "id": "printing_press",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Printing press",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "hero"
+}

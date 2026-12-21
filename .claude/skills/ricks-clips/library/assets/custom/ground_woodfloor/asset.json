@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "ground_woodfloor.glb",
+  "script": "library/assets/custom/ground_woodfloor/build_ground_woodfloor.py",
+  "type": "script"
+ },
+ "category": "terrain",
+ "description": "10x10 m plank floor. Tales asset pack 2026-12-22.",
+ "id": "ground_woodfloor",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Ground: wooden floor",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "background"
+}

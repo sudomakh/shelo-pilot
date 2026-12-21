@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "horse.glb",
+  "script": "library/assets/custom/horse/build_horse.py",
+  "type": "script"
+ },
+ "category": "character_prop",
+ "description": "Brown horse with mane, tail, red saddle blanket and saddle. Head top ~2.0 m. Tales asset pack 2026-12-22.",
+ "id": "horse",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Horse (saddled)",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "hero"
+}

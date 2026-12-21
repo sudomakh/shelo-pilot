@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "bed_single.glb",
+  "script": "library/assets/custom/bed_single/build_bed_single.py",
+  "type": "script"
+ },
+ "category": "furniture",
+ "description": "Wooden bed 1.95 m long, mattress top 0.55 m, red blanket, pillow, head/foot boards. Tales asset pack 2026-12-22.",
+ "id": "bed_single",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Single bed",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "midground"
+}

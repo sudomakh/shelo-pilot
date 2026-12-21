@@ -1,0 +1,85 @@
+name: Shelo Asset Preview — Tales asset pack (build GLBs + contact-sheet stills)
+
+on:
+  workflow_dispatch:
+    inputs:
+      group:
+        description: "Asset group to preview (env|liquid_furniture|animals|crowd_props|hats_glow|all)"
+        required: true
+        default: "all"
+
+env:
+  SKILL: .claude/skills/ricks-clips
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash --noprofile --norc -eo pipefail {0}
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [env, liquid_furniture, animals, crowd_props, hats_glow]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Skip groups not requested
+        id: gate
+        run: |
+          if [ "${{ inputs.group }}" = "all" ] || [ "${{ inputs.group }}" = "${{ matrix.group }}" ]; then
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=no" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install Blender 5.2 (multi-mirror guard)
+        if: steps.gate.outputs.run == 'yes'
+        run: |
+          ok=0
+          for base in https://download.blender.org/release/Blender5.2 https://mirrors.dotsrc.org/blender/blender-release/Blender5.2 https://ftp.nluug.nl/pub/graphics/blender/release/Blender5.2 https://mirror.clarkson.edu/blender/release/Blender5.2; do
+            if curl -fsSL --retry 3 --retry-delay 5 -o /tmp/blender.tar.xz "$base/blender-5.2.2-linux-x64.tar.xz"; then ok=1; echo "got tarball from $base"; break; fi
+          done
+          [ "$ok" = 1 ] || { echo "all Blender mirrors failed"; exit 1; }
+          sudo tar -xJf /tmp/blender.tar.xz -C /opt
+          sudo ln -sf /opt/blender-5.2.2-linux-x64/blender /usr/local/bin/blender
+          blender --version | head -1
+
+      - name: Validate asset metadata (rc.library)
+        if: steps.gate.outputs.run == 'yes'
+        working-directory: ${{ env.SKILL }}/blender
+        run: |
+          python3 - <<'EOF'
+          from rc import library
+          idx = library.index()
+          import sys; sys.path.insert(0, "../library/assets/custom")
+          import ast
+          tree = ast.parse(open("../library/assets/custom/_asset_pack.py").read())
+          pack_ids = []
+          for n in tree.body:
+              if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name) and n.targets[0].id == "ASSETS":
+                  pack_ids = list(ast.literal_eval(n.value))
+          bad = {i: library.validate(idx[i]) for i in pack_ids if i not in idx or library.validate(idx[i])}
+          print("pack assets:", len(pack_ids), "invalid:", bad or "none")
+          assert not bad
+          EOF
+
+      - name: Build GLBs + render preview stills (${{ matrix.group }})
+        if: steps.gate.outputs.run == 'yes'
+        run: |
+          mkdir -p preview_out
+          blender -b --factory-startup --python-exit-code 3 \
+            --python "$SKILL/library/assets/custom/_preview.py" -- \
+            "${{ matrix.group }}" "$GITHUB_WORKSPACE/preview_out" 2>&1 | tee preview.log
+          grep -E "PREVIEW_DONE|PREVIEW_RESULT" preview.log
+          ls preview_out
+
+      - name: Upload previews
+        if: steps.gate.outputs.run == 'yes'
+        uses: actions/upload-artifact@v4
+        with:
+          name: asset-preview-${{ matrix.group }}
+          path: preview_out/
+          include-hidden-files: true
+          retention-days: 14

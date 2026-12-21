@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "church_interior.glb",
+  "script": "library/assets/custom/church_interior/build_church_interior.py",
+  "type": "script"
+ },
+ "category": "building",
+ "description": "Stained-glass arched window, 6 columns, altar with cross and candles, 6 pews. 9x7 m. Open toward +X. Tales asset pack 2026-12-22.",
+ "id": "church_interior",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Church / basilica interior",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "background"
+}

@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "backdrop_night.glb",
+  "script": "library/assets/custom/backdrop_night/build_backdrop_night.py",
+  "type": "script"
+ },
+ "category": "terrain",
+ "description": "Dark blue cyclorama with stars and moon disc, radius 14 m behind -X. Tales asset pack 2026-12-22.",
+ "id": "backdrop_night",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Sky backdrop: night",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "background"
+}

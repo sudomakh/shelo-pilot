@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "pig.glb",
+  "script": "library/assets/custom/pig/build_pig.py",
+  "type": "script"
+ },
+ "category": "character_prop",
+ "description": "Pink pig with snout disc, ears, curly tail. ~0.85 m. Tales asset pack 2026-12-22.",
+ "id": "pig",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Pig",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "midground"
+}

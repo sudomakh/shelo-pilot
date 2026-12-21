@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "crowd_silhouettes.glb",
+  "script": "library/assets/custom/crowd_silhouettes/build_crowd_silhouettes.py",
+  "type": "script"
+ },
+ "category": "character_prop",
+ "description": "4 rows of simple coated figures, varied heights, hats/caps, some raised arms. ~5 m wide. Tales asset pack 2026-12-22.",
+ "id": "crowd_silhouettes",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Crowd silhouettes",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "background"
+}

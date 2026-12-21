@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "lantern_glow.glb",
+  "script": "library/assets/custom/lantern_glow/build_lantern_glow.py",
+  "type": "script"
+ },
+ "category": "prop",
+ "description": "Caged lantern, emissive amber glass and flame core, carry handle. Tales asset pack 2026-12-22.",
+ "id": "lantern_glow",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Glowing lantern",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "hero"
+}

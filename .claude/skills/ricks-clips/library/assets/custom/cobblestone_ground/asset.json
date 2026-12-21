@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "cobblestone_ground.glb",
+  "script": "library/assets/custom/cobblestone_ground/build_cobblestone_ground.py",
+  "type": "script"
+ },
+ "category": "terrain",
+ "description": "8x8 m rounded cobble setts in three stone tones. Tales asset pack 2026-12-22.",
+ "id": "cobblestone_ground",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Cobblestone ground",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "background"
+}

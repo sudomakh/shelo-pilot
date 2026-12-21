@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "long_table.glb",
+  "script": "library/assets/custom/long_table/build_long_table.py",
+  "type": "script"
+ },
+ "category": "furniture",
+ "description": "2.6x1.0 m table, top 0.78 m, correct stickman scale. Tales asset pack 2026-12-22.",
+ "id": "long_table",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Long table",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "midground"
+}

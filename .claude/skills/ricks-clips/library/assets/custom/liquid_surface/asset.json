@@ -1,0 +1,25 @@
+{
+ "build": {
+  "output": "liquid_surface.glb",
+  "script": "library/assets/custom/liquid_surface/build_liquid_surface.py",
+  "type": "script"
+ },
+ "category": "effect",
+ "description": "10x10 m blue water plane with ripple ridges and foam flecks. Tales asset pack 2026-12-22.",
+ "id": "liquid_surface",
+ "kind": "model",
+ "license": {
+  "author": "RicksClips (scripted in Blender)",
+  "commercial_use": true,
+  "name": "custom-original",
+  "url": ""
+ },
+ "name": "Liquid surface (river/sea)",
+ "parts": [],
+ "schema_version": 1,
+ "source": {
+  "provider": "custom",
+  "url": ""
+ },
+ "tier": "background"
+}
