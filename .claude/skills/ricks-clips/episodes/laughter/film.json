@@ -1,0 +1,1366 @@
+{
+ "title": "TANGANYIKA LAUGHTER - THREE GIRLS START LAUGHING",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "end": 1232,
+ "kit3d": true,
+ "words": "voice/words.json",
+ "puppet_pkg": [
+  "cast",
+  "../../templates/vector2d_characters/code"
+ ],
+ "post": {
+  "dof": 0
+ },
+ "camera_idea": {
+  "name": "Laughter event-first",
+  "why": "Opens on three girls laughing uncontrollably; closes teasing one soldier still fighting a finished war.",
+  "signature": "Frame 0 hero girl doubled over laughing in classroom interior, push-in every shot, station per sentence, asset-pack backgrounds."
+ },
+ "cast": {
+  "spy": {
+   "puppet": "cast:spy",
+   "height": 1.6,
+   "heads_tall": 2.9
+  },
+  "waitress": {
+   "puppet": "cast:waitress",
+   "height": 1.6,
+   "heads_tall": 2.9
+  },
+  "grandchild": {
+   "puppet": "cast:grandchild",
+   "height": 1.25,
+   "heads_tall": 2.6
+  },
+  "carrier_short": {
+   "puppet": "cast:carrier_short",
+   "height": 1.7,
+   "heads_tall": 2.8
+  },
+  "interpreter": {
+   "puppet": "cast:interpreter",
+   "height": 1.75,
+   "heads_tall": 2.8
+  },
+  "carrier_tall": {
+   "puppet": "cast:carrier_tall",
+   "height": 1.9,
+   "heads_tall": 3.0
+  }
+ },
+ "places": {
+  "class": {
+   "set": "ghost",
+   "zone": "field",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "letters": 232
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "village": {
+   "set": "ghost",
+   "zone": "camp",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "mother": 782
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "yard": {
+   "set": "ghost",
+   "zone": "road",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "argues": 1018
+   },
+   "post": {
+    "dust": 0.2
+   }
+  }
+ },
+ "props": {
+  "basket": {
+   "pos": [
+    1.3,
+    4.2,
+    0
+   ]
+  },
+  "table": {
+   "pos": [
+    0,
+    2,
+    0
+   ]
+  },
+  "hay": {
+   "pos": [
+    0,
+    4,
+    0
+   ]
+  }
+ },
+ "takes": [
+  {
+   "id": "t_class",
+   "place": "class",
+   "stations": [
+    {
+     "at": 0,
+     "pos": [
+      -0.7,
+      -0.5,
+      1.0
+     ],
+     "aim": [
+      0.1,
+      2.6,
+      1.1
+     ],
+     "lens": 38,
+     "subject": "spy",
+     "framing": "M",
+     "hold": 0.15
+    },
+    {
+     "at": [
+      "nobody",
+      1
+     ],
+     "pos": [
+      1.9,
+      -0.7,
+      1.2
+     ],
+     "aim": [
+      -0.2,
+      2.5,
+      1.1
+     ],
+     "lens": 36,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "january",
+      1
+     ],
+     "pos": [
+      -2.5,
+      -1.4,
+      1.7
+     ],
+     "aim": [
+      0.4,
+      3.4,
+      1.1
+     ],
+     "lens": 27,
+     "subject": "carrier_short",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "tanganyika",
+      1
+     ],
+     "pos": [
+      2.2,
+      -1.2,
+      1.45
+     ],
+     "aim": [
+      -0.5,
+      3.2,
+      1.15
+     ],
+     "lens": 31,
+     "subject": "carrier_tall",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "spreads",
+      1
+     ],
+     "pos": [
+      2.4,
+      -1.3,
+      1.5
+     ],
+     "aim": [
+      -0.5,
+      3.1,
+      1.1
+     ],
+     "lens": 29,
+     "subject": "waitress",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "virus",
+      1
+     ],
+     "pos": [
+      -1.7,
+      -0.8,
+      1.1
+     ],
+     "aim": [
+      0.2,
+      2.6,
+      1.0
+     ],
+     "lens": 40,
+     "subject": "grandchild",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "95",
+      1
+     ],
+     "pos": [
+      1.7,
+      -0.9,
+      1.15
+     ],
+     "aim": [
+      -0.4,
+      2.6,
+      1.1
+     ],
+     "lens": 38,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "days",
+      1
+     ],
+     "pos": [
+      -1.8,
+      -0.9,
+      1.2
+     ],
+     "aim": [
+      0.3,
+      2.8,
+      1.2
+     ],
+     "lens": 38,
+     "subject": "waitress",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "cry",
+      1
+     ],
+     "pos": [
+      1.8,
+      -0.9,
+      1.2
+     ],
+     "aim": [
+      -0.4,
+      2.7,
+      1.2
+     ],
+     "lens": 38,
+     "subject": "grandchild",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "class",
+      1
+     ],
+     "pos": [
+      -2.3,
+      -1.3,
+      1.55
+     ],
+     "aim": [
+      0.4,
+      3.3,
+      1.1
+     ],
+     "lens": 29,
+     "subject": "carrier_short",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "teachers",
+      1
+     ],
+     "pos": [
+      1.7,
+      -0.9,
+      1.15
+     ],
+     "aim": [
+      -0.4,
+      2.6,
+      1.25
+     ],
+     "lens": 38,
+     "subject": "carrier_tall",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "concentrate",
+      1
+     ],
+     "pos": [
+      -1.6,
+      -0.8,
+      1.15
+     ],
+     "aim": [
+      0.3,
+      2.5,
+      1.25
+     ],
+     "lens": 40,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "march",
+      1
+     ],
+     "pos": [
+      2.3,
+      -1.3,
+      1.55
+     ],
+     "aim": [
+      -0.5,
+      3.4,
+      1.2
+     ],
+     "lens": 29,
+     "subject": "carrier_tall",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "completely",
+      1
+     ],
+     "pos": [
+      -1.9,
+      -1.0,
+      1.3
+     ],
+     "aim": [
+      0.3,
+      3.0,
+      1.2
+     ],
+     "lens": 34,
+     "subject": "carrier_short",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    }
+   ],
+   "join_out": "push"
+  },
+  {
+   "id": "t_village",
+   "place": "village",
+   "join_in": "push",
+   "join_in_frames": 6,
+   "stations": [
+    {
+     "at": [
+      "home",
+      1
+     ],
+     "pos": [
+      -2.4,
+      -1.4,
+      1.65
+     ],
+     "aim": [
+      0.4,
+      3.5,
+      1.1
+     ],
+     "lens": 27,
+     "subject": "spy",
+     "framing": "W",
+     "lead": 6,
+     "hold": 0.15
+    },
+    {
+     "at": [
+      "village",
+      1
+     ],
+     "pos": [
+      2.0,
+      -1.0,
+      1.3
+     ],
+     "aim": [
+      -0.4,
+      2.7,
+      1.2
+     ],
+     "lens": 34,
+     "subject": "waitress",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "217",
+      1
+     ],
+     "pos": [
+      -1.8,
+      -0.8,
+      1.15
+     ],
+     "aim": [
+      0.2,
+      2.6,
+      1.25
+     ],
+     "lens": 40,
+     "subject": "grandchild",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "fits",
+      1
+     ],
+     "pos": [
+      1.7,
+      -0.9,
+      1.2
+     ],
+     "aim": [
+      -0.4,
+      2.6,
+      1.25
+     ],
+     "lens": 38,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "fourteen",
+      1
+     ],
+     "pos": [
+      -2.3,
+      -1.3,
+      1.55
+     ],
+     "aim": [
+      0.4,
+      3.3,
+      1.1
+     ],
+     "lens": 29,
+     "subject": "carrier_tall",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "thousand",
+      1
+     ],
+     "pos": [
+      1.8,
+      -0.9,
+      1.2
+     ],
+     "aim": [
+      -0.4,
+      2.7,
+      1.2
+     ],
+     "lens": 38,
+     "subject": "waitress",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    }
+   ],
+   "join_out": "push"
+  },
+  {
+   "id": "t_yard",
+   "place": "yard",
+   "join_in": "push",
+   "join_in_frames": 5,
+   "stations": [
+    {
+     "at": [
+      "doctors",
+      1
+     ],
+     "pos": [
+      -2.4,
+      -1.4,
+      1.65
+     ],
+     "aim": [
+      0.4,
+      3.5,
+      1.1
+     ],
+     "lens": 27,
+     "subject": "interpreter",
+     "framing": "W",
+     "lead": 6,
+     "hold": 0.15
+    },
+    {
+     "at": [
+      "germ",
+      1
+     ],
+     "pos": [
+      1.8,
+      -0.9,
+      1.2
+     ],
+     "aim": [
+      -0.4,
+      2.7,
+      1.2
+     ],
+     "lens": 38,
+     "subject": "interpreter",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "contagious",
+      1
+     ],
+     "pos": [
+      -1.7,
+      -0.9,
+      1.15
+     ],
+     "aim": [
+      0.2,
+      2.6,
+      1.2
+     ],
+     "lens": 40,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "tomorrow",
+      1
+     ],
+     "pos": [
+      2.3,
+      -1.3,
+      1.55
+     ],
+     "aim": [
+      -0.5,
+      3.3,
+      1.1
+     ],
+     "lens": 29,
+     "subject": "grandchild",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "soldier",
+      1
+     ],
+     "pos": [
+      -1.8,
+      -0.9,
+      1.2
+     ],
+     "aim": [
+      0.3,
+      2.7,
+      1.2
+     ],
+     "lens": 38,
+     "subject": "carrier_short",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "ended",
+      1
+     ],
+     "pos": [
+      1.6,
+      -0.8,
+      1.1
+     ],
+     "aim": [
+      -0.3,
+      2.5,
+      1.2
+     ],
+     "lens": 40,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.3,
+     "travel": 1.6,
+     "dof": 0.35
+    }
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "who": "spy",
+   "at": 0,
+   "pos": [
+    -0.6,
+    2.3,
+    0
+   ],
+   "place": "class",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:inspect/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": 0,
+   "pos": [
+    1.2,
+    2.6,
+    0
+   ],
+   "place": "class",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "grandchild",
+   "at": 0,
+   "pos": [
+    -1.9,
+    3.6,
+    0
+   ],
+   "place": "class",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": 0,
+   "pos": [
+    2.3,
+    4.4,
+    0
+   ],
+   "place": "class",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": 0,
+   "pos": [
+    -1.2,
+    5.2,
+    0
+   ],
+   "place": "class",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "interpreter",
+   "at": 0,
+   "pos": [
+    1.0,
+    5.8,
+    0
+   ],
+   "place": "class",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:walk/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "nobody",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "spreads",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "grandchild",
+   "at": [
+    "virus",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "teachers",
+    1
+   ],
+   "face": "k:concentrate"
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "march",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "home",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.1,
+    2.5,
+    0
+   ],
+   "place": "village",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:inspect/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "home",
+    1,
+    -4
+   ],
+   "pos": [
+    1.2,
+    2.7,
+    0
+   ],
+   "place": "village",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "grandchild",
+   "at": [
+    "home",
+    1,
+    -4
+   ],
+   "pos": [
+    -2.4,
+    4.0,
+    0
+   ],
+   "place": "village",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "home",
+    1,
+    -4
+   ],
+   "pos": [
+    2.5,
+    4.4,
+    0
+   ],
+   "place": "village",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "home",
+    1,
+    -4
+   ],
+   "pos": [
+    -0.2,
+    4.9,
+    0
+   ],
+   "place": "village",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "home",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.7,
+    5.6,
+    0
+   ],
+   "place": "village",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "217",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "fits",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "doctors",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.2,
+    2.6,
+    0
+   ],
+   "place": "yard",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:inspect/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "doctors",
+    1,
+    -4
+   ],
+   "pos": [
+    1.35,
+    2.8,
+    0
+   ],
+   "place": "yard",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "doctors",
+    1,
+    -4
+   ],
+   "pos": [
+    -2.4,
+    3.9,
+    0
+   ],
+   "place": "yard",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "grandchild",
+   "at": [
+    "doctors",
+    1,
+    -4
+   ],
+   "pos": [
+    2.5,
+    4.2,
+    0
+   ],
+   "place": "yard",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "doctors",
+    1,
+    -4
+   ],
+   "pos": [
+    -0.8,
+    5.0,
+    0
+   ],
+   "place": "yard",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "doctors",
+    1,
+    -4
+   ],
+   "pos": [
+    1.0,
+    5.4,
+    0
+   ],
+   "place": "yard",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "germ",
+    1
+   ],
+   "face": "k:concentrate"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "contagious",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "grandchild",
+   "at": [
+    "tomorrow",
+    1
+   ],
+   "face": "k:surprised"
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Three girls start laughing, and nobody can stop them.",
+   "words": [
+    0,
+    8
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "It is January 1962, at a girls school in Tanganyika.",
+   "words": [
+    9,
+    18
+   ],
+   "subject": "carrier_short"
+  },
+  {
+   "text": "The laughter spreads from girl to girl like a virus.",
+   "words": [
+    19,
+    28
+   ],
+   "subject": "waitress"
+  },
+  {
+   "text": "Soon, 95 of 159 pupils are laughing for days.",
+   "words": [
+    29,
+    37
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "They laugh, they cry, they cannot sit in class.",
+   "words": [
+    38,
+    46
+   ],
+   "subject": "grandchild"
+  },
+  {
+   "text": "The teachers stay fine.",
+   "words": [
+    47,
+    50
+   ],
+   "subject": "carrier_tall"
+  },
+  {
+   "text": "The students cannot concentrate.",
+   "words": [
+    51,
+    54
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "On March 18, the school shuts down completely.",
+   "words": [
+    55,
+    62
+   ],
+   "subject": "carrier_tall"
+  },
+  {
+   "text": "The girls go home, and the laughter goes with them.",
+   "words": [
+    63,
+    72
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "In one village, 217 people catch the laughing fits.",
+   "words": [
+    73,
+    81
+   ],
+   "subject": "waitress"
+  },
+  {
+   "text": "Fourteen schools close.",
+   "words": [
+    82,
+    84
+   ],
+   "subject": "carrier_tall"
+  },
+  {
+   "text": "A thousand people are affected.",
+   "words": [
+    85,
+    89
+   ],
+   "subject": "waitress"
+  },
+  {
+   "text": "Doctors find no germ.",
+   "words": [
+    90,
+    93
+   ],
+   "subject": "interpreter"
+  },
+  {
+   "text": "The laughter itself was contagious.",
+   "words": [
+    94,
+    98
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "Tomorrow, one soldier keeps fighting a war that already ended.",
+   "words": [
+    99,
+    108
+   ],
+   "subject": "grandchild"
+  }
+ ],
+ "kicks": [
+  {
+   "at": [
+    "spreads",
+    1
+   ],
+   "amp": 0.3
+  }
+ ],
+ "fx": [
+  {
+   "at": [
+    "three",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    -0.4,
+    2.6,
+    1.4
+   ]
+  },
+  {
+   "at": [
+    "217",
+    1
+   ],
+   "kind": "spark",
+   "pos": [
+    -2.2,
+    3.8,
+    1.7
+   ]
+  },
+  {
+   "at": [
+    "tomorrow",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    -1.0,
+    3.4,
+    1.6
+   ]
+  }
+ ],
+ "moods": [
+  {
+   "at": [
+    "january",
+    1
+   ],
+   "look": "warm_up"
+  },
+  {
+   "at": [
+    "march",
+    1
+   ],
+   "look": "cold_blue"
+  },
+  {
+   "at": [
+    "germ",
+    1
+   ],
+   "look": "cold_blue"
+  },
+  {
+   "at": [
+    "tomorrow",
+    1
+   ],
+   "look": "warm_up"
+  }
+ ],
+ "camera_standard": "fortress",
+ "camera_life": {
+  "rest_mult": 3.0,
+  "push": 0.0016
+ },
+ "joins": [
+  {
+   "take": "t_village",
+   "kind": "dissolve",
+   "frames": 6,
+   "why": "Opens on three girls laughing uncontrollably; closes teasing one soldier still fighting a finished war."
+  },
+  {
+   "take": "t_yard",
+   "kind": "dissolve",
+   "frames": 5,
+   "why": "Opens on three girls laughing uncontrollably; closes teasing one soldier still fighting a finished war."
+  }
+ ],
+ "tween": {
+  "ones": true,
+  "face_frames": 0,
+  "move_blend": 6
+ },
+ "motion_polish": {
+  "enabled": true,
+  "head_follow": 0.14,
+  "hand_follow": 0.08,
+  "breath": 0.55,
+  "breath_rate": 2.15,
+  "auto_blink": true
+ },
+ "variants": {
+  "enrich": {
+   "post": {
+    "ao": 1.5,
+    "ao_r1": 0.5,
+    "ao_r2": 3.0,
+    "shadow_follow": 55,
+    "env": 0.2
+   },
+   "set_detail": true
+  }
+ }
+}
