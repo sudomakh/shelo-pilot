@@ -161,8 +161,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { place: class, range: "0-348" }
-          - { place: class, range: "349-697" }
+          - { place: class, range: "0-232" }
+          - { place: class, range: "233-465" }
+          - { place: class, range: "466-697" }
           - { place: village, range: "698-838" }
           - { place: village, range: "839-978" }
           - { place: yard, range: "979-1105" }

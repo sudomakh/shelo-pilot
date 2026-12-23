@@ -25,7 +25,7 @@ def A(asset,name,at,**o): return {"asset":asset,"name":name,"at":at,**o}
 WHO=["spy","waitress","grandchild","carrier_short","interpreter","carrier_tall"]
 # classroom interior: interior_room open toward +X/+Y, camera at -Y looking +Y
 d=base('class',[0,B1],{"stone":"#8a6f4d","stone_dark":"#5e4a30"},161)
-d['assets']=[A("interior_room","room",[0,4.6,0],rot=180,scale=1.25),
+d['assets']=[A("interior_room","room",[0,4.2,0],rot=0,scale=1.25),
  A("ground_woodfloor","floor",[0,2.6,0.01]),
  A("long_table","desk_0",[-1.3,3.1,0],rot=90),
  A("long_table","desk_1",[1.5,3.4,0],rot=90),
