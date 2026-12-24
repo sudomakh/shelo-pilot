@@ -1,11 +1,11 @@
-name: Shelo Production — Hiroo Onoda — 29 Years At War (1944-1974) full episode
+name: Shelo Production — Battle of Los Angeles — 1400 Shells At Nothing (1942) full episode
 
 on:
   workflow_dispatch:
 
 env:
   SKILL: .claude/skills/ricks-clips
-  EP: .claude/skills/ricks-clips/episodes/onoda
+  EP: .claude/skills/ricks-clips/episodes/la
 
 jobs:
   export:
@@ -49,16 +49,16 @@ jobs:
       - name: film_plan check — bakes out/plan (required by export-lock; 1 style FAIL on travel length is accepted)
         working-directory: ${{ env.SKILL }}
         continue-on-error: true
-        run: .venv/bin/python tools/film_plan.py check episodes/onoda/film.json 2>&1 | tee "$GITHUB_WORKSPACE/plan_check_${{ matrix.group }}.log" || true
+        run: .venv/bin/python tools/film_plan.py check episodes/la/film.json 2>&1 | tee "$GITHUB_WORKSPACE/plan_check_${{ matrix.group }}.log" || true
 
       - name: export-lock ${{ matrix.group }}
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 300
         run: |
-          node templates/threejs_film/render_gpu.mjs episodes/onoda/film.json --export-lock --cards-only \
+          node templates/threejs_film/render_gpu.mjs episodes/la/film.json --export-lock --cards-only \
             --who ${{ matrix.who }} \
-            --cards-frames 0-1310 --scale 0.25 --software 2>&1 | tee "$GITHUB_WORKSPACE/export_${{ matrix.group }}.log"
-          du -sh episodes/onoda/out/lock; ls episodes/onoda/out/lock/cards
+            --cards-frames 0-1233 --scale 0.25 --software 2>&1 | tee "$GITHUB_WORKSPACE/export_${{ matrix.group }}.log"
+          du -sh episodes/la/out/lock; ls episodes/la/out/lock/cards
 
       - name: Upload lock ${{ matrix.group }}
         if: always()
@@ -69,7 +69,7 @@ jobs:
           path: |
             export_*.log
             plan_check_*.log
-            .claude/skills/ricks-clips/episodes/onoda/out/lock/
+            .claude/skills/ricks-clips/episodes/la/out/lock/
           if-no-files-found: warn
           retention-days: 7
 
@@ -83,7 +83,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        place: [jungle, camp, shore]
+        place: [street, battery, dawn]
     steps:
       - uses: actions/checkout@v4
 
@@ -113,7 +113,7 @@ jobs:
       - name: Bake film plan (assemble needs out/plan/camera_baked.json in this job)
         working-directory: ${{ env.SKILL }}
         continue-on-error: true
-        run: .venv/bin/python tools/film_plan.py check episodes/onoda/film.json 2>&1 | tail -2 || true
+        run: .venv/bin/python tools/film_plan.py check episodes/la/film.json 2>&1 | tail -2 || true
 
       - name: Merge all lock groups
         uses: actions/download-artifact@v4
@@ -126,16 +126,16 @@ jobs:
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 90
         run: |
-          mkdir -p episodes/onoda/out/proto_${{ matrix.place }}
-          for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/onoda/out/lock; do
-            [ -d "$g" ] && cp -a "$g/." episodes/onoda/out/proto_${{ matrix.place }}/lock/ 2>/dev/null || true
+          mkdir -p episodes/la/out/proto_${{ matrix.place }}
+          for g in "$GITHUB_WORKSPACE"/locks_dl/lock-*/.claude/skills/ricks-clips/episodes/la/out/lock; do
+            [ -d "$g" ] && cp -a "$g/." episodes/la/out/proto_${{ matrix.place }}/lock/ 2>/dev/null || true
           done
           # the loop above copies into lock/ only if it exists; ensure structure
-          ls episodes/onoda/out/proto_${{ matrix.place }}/lock/cards | head -20
+          ls episodes/la/out/proto_${{ matrix.place }}/lock/cards | head -20
           blender -b --factory-startup --python blender/rc/cli.py -- assemble \
-            episodes/onoda/places/${{ matrix.place }}/place.json \
-            episodes/onoda/out/${{ matrix.place }}.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble_${{ matrix.place }}.log"
-          ls -lh episodes/onoda/out/${{ matrix.place }}.blend
+            episodes/la/places/${{ matrix.place }}/place.json \
+            episodes/la/out/${{ matrix.place }}.blend 2>&1 | tee "$GITHUB_WORKSPACE/assemble_${{ matrix.place }}.log"
+          ls -lh episodes/la/out/${{ matrix.place }}.blend
 
       - name: Upload place ${{ matrix.place }}
         if: always()
@@ -145,8 +145,8 @@ jobs:
           include-hidden-files: true
           path: |
             assemble_*.log
-            .claude/skills/ricks-clips/episodes/onoda/out/${{ matrix.place }}.blend
-            .claude/skills/ricks-clips/episodes/onoda/out/proto_${{ matrix.place }}/
+            .claude/skills/ricks-clips/episodes/la/out/${{ matrix.place }}.blend
+            .claude/skills/ricks-clips/episodes/la/out/proto_${{ matrix.place }}/
           if-no-files-found: warn
           retention-days: 7
 
@@ -161,13 +161,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { place: jungle, range: "0-152" }
-          - { place: jungle, range: "153-305" }
-          - { place: jungle, range: "306-458" }
-          - { place: camp, range: "459-616" }
-          - { place: camp, range: "617-774" }
-          - { place: shore, range: "775-1042" }
-          - { place: shore, range: "1043-1310" }
+          - { place: street, range: "0-184" }
+          - { place: street, range: "185-369" }
+          - { place: battery, range: "370-542" }
+          - { place: battery, range: "543-715" }
+          - { place: dawn, range: "716-974" }
+          - { place: dawn, range: "975-1233" }
     steps:
       - uses: actions/checkout@v4
 
@@ -199,12 +198,12 @@ jobs:
         working-directory: ${{ env.SKILL }}
         timeout-minutes: 300
         run: |
-          cp -a "$GITHUB_WORKSPACE/place_dl/.claude/skills/ricks-clips/episodes/onoda/out/." episodes/onoda/out/
-          ls -lh episodes/onoda/out/${{ matrix.place }}.blend
+          cp -a "$GITHUB_WORKSPACE/place_dl/.claude/skills/ricks-clips/episodes/la/out/." episodes/la/out/
+          ls -lh episodes/la/out/${{ matrix.place }}.blend
           time blender -b --python blender/rc/cli.py -- render \
-            episodes/onoda/out/${{ matrix.place }}.blend episodes/onoda/out/frames_${{ matrix.place }} "${{ matrix.range }}" \
+            episodes/la/out/${{ matrix.place }}.blend episodes/la/out/frames_${{ matrix.place }} "${{ matrix.range }}" \
             --engine CYCLES --res 540x960 --samples 32 2>&1 | tee "$GITHUB_WORKSPACE/render_${{ matrix.place }}_${{ matrix.range }}.log"
-          ls episodes/onoda/out/frames_${{ matrix.place }} | wc -l
+          ls episodes/la/out/frames_${{ matrix.place }} | wc -l
 
       - name: Upload frames ${{ matrix.place }} ${{ matrix.range }}
         if: always()
@@ -214,7 +213,7 @@ jobs:
           include-hidden-files: true
           path: |
             render_*.log
-            .claude/skills/ricks-clips/episodes/onoda/out/frames_${{ matrix.place }}/
+            .claude/skills/ricks-clips/episodes/la/out/frames_${{ matrix.place }}/
           if-no-files-found: warn
           retention-days: 7
 
@@ -239,7 +238,7 @@ jobs:
       - name: Encode per-place segments + full silent cut
         run: |
           mkdir -p seg
-          for p in jungle camp shore; do
+          for p in street battery dawn; do
             mkdir -p frames_$p
             find dl -path "*frames-$p-*/frames_$p/f*.png" -exec cp {} frames_$p/ \; 2>/dev/null || true
             n=$(ls frames_$p | wc -l); echo "$p: $n frames"
@@ -250,7 +249,7 @@ jobs:
             fi
           done
           ls -lh seg/
-          ffprobe -v error -show_entries format=duration -of csv=p=0 seg/jungle.mp4 || true
+          ffprobe -v error -show_entries format=duration -of csv=p=0 seg/street.mp4 || true
 
       - name: Upload segments
         if: always()

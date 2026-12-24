@@ -1,0 +1,1375 @@
+{
+ "title": "BATTLE OF LOS ANGELES - 1400 SHELLS AT NOTHING",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "end": 1234,
+ "kit3d": true,
+ "words": "voice/words.json",
+ "puppet_pkg": [
+  "cast",
+  "../../templates/vector2d_characters/code"
+ ],
+ "post": {
+  "dof": 0
+ },
+ "camera_idea": {
+  "name": "LA question-first",
+  "why": "Opens on a gunner under searchlights in a blacked-out street; closes teasing a girl falling into the jungle.",
+  "signature": "Frame 0 hero gunner night street, push-in every shot, station per sentence, asset-pack night backgrounds."
+ },
+ "cast": {
+  "spy": {
+   "puppet": "cast:spy",
+   "height": 1.6,
+   "heads_tall": 2.9
+  },
+  "waitress": {
+   "puppet": "cast:waitress",
+   "height": 1.6,
+   "heads_tall": 2.9
+  },
+  "grandchild": {
+   "puppet": "cast:grandchild",
+   "height": 1.25,
+   "heads_tall": 2.6
+  },
+  "carrier_short": {
+   "puppet": "cast:carrier_short",
+   "height": 1.7,
+   "heads_tall": 2.8
+  },
+  "interpreter": {
+   "puppet": "cast:interpreter",
+   "height": 1.75,
+   "heads_tall": 2.8
+  },
+  "carrier_tall": {
+   "puppet": "cast:carrier_tall",
+   "height": 1.9,
+   "heads_tall": 3.0
+  }
+ },
+ "places": {
+  "street": {
+   "set": "ghost",
+   "zone": "road",
+   "light": "night",
+   "backdrop": 40,
+   "events": {
+    "letters": 293
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "battery": {
+   "set": "ghost",
+   "zone": "camp",
+   "light": "night",
+   "backdrop": 40,
+   "events": {
+    "mother": 30
+   },
+   "post": {
+    "dust": 0.2
+   }
+  },
+  "dawn": {
+   "set": "ghost",
+   "zone": "road",
+   "light": "day",
+   "backdrop": 40,
+   "events": {
+    "argues": 1076
+   },
+   "post": {
+    "dust": 0.2
+   }
+  }
+ },
+ "props": {
+  "basket": {
+   "pos": [
+    1.3,
+    4.2,
+    0
+   ]
+  },
+  "table": {
+   "pos": [
+    0,
+    2,
+    0
+   ]
+  },
+  "hay": {
+   "pos": [
+    0,
+    4,
+    0
+   ]
+  }
+ },
+ "takes": [
+  {
+   "id": "t_street",
+   "place": "street",
+   "stations": [
+    {
+     "at": 0,
+     "pos": [
+      -0.7,
+      -0.5,
+      1.0
+     ],
+     "aim": [
+      0.1,
+      2.6,
+      1.1
+     ],
+     "lens": 38,
+     "subject": "spy",
+     "framing": "M",
+     "hold": 0.15
+    },
+    {
+     "at": [
+      "1,400",
+      1
+     ],
+     "pos": [
+      1.9,
+      -0.7,
+      1.2
+     ],
+     "aim": [
+      -0.2,
+      2.5,
+      1.1
+     ],
+     "lens": 36,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "empty",
+      1
+     ],
+     "pos": [
+      -1.7,
+      -0.8,
+      1.1
+     ],
+     "aim": [
+      0.2,
+      2.6,
+      1.0
+     ],
+     "lens": 40,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "february",
+      1
+     ],
+     "pos": [
+      -2.5,
+      -1.4,
+      1.7
+     ],
+     "aim": [
+      0.4,
+      3.4,
+      1.1
+     ],
+     "lens": 27,
+     "subject": "carrier_short",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "attack",
+      1
+     ],
+     "pos": [
+      2.2,
+      -1.2,
+      1.45
+     ],
+     "aim": [
+      -0.5,
+      3.2,
+      1.15
+     ],
+     "lens": 31,
+     "subject": "carrier_tall",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "pearl",
+      1
+     ],
+     "pos": [
+      1.7,
+      -0.9,
+      1.15
+     ],
+     "aim": [
+      -0.4,
+      2.6,
+      1.25
+     ],
+     "lens": 38,
+     "subject": "carrier_tall",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "sirens",
+      1
+     ],
+     "pos": [
+      -1.8,
+      -0.9,
+      1.2
+     ],
+     "aim": [
+      0.3,
+      2.8,
+      1.2
+     ],
+     "lens": 38,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "dark",
+      1
+     ],
+     "pos": [
+      -1.6,
+      -0.8,
+      1.15
+     ],
+     "aim": [
+      0.3,
+      2.5,
+      1.25
+     ],
+     "lens": 40,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    }
+   ],
+   "join_out": "push"
+  },
+  {
+   "id": "t_battery",
+   "place": "battery",
+   "join_in": "push",
+   "join_in_frames": 6,
+   "stations": [
+    {
+     "at": [
+      "searchlights",
+      1
+     ],
+     "pos": [
+      -2.4,
+      -1.4,
+      1.65
+     ],
+     "aim": [
+      0.4,
+      3.5,
+      1.1
+     ],
+     "lens": 27,
+     "subject": "spy",
+     "framing": "W",
+     "lead": 6,
+     "hold": 0.15
+    },
+    {
+     "at": [
+      "shape",
+      1
+     ],
+     "pos": [
+      2.0,
+      -1.0,
+      1.3
+     ],
+     "aim": [
+      -0.4,
+      2.7,
+      1.2
+     ],
+     "lens": 34,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "guns",
+      1
+     ],
+     "pos": [
+      -1.8,
+      -0.8,
+      1.15
+     ],
+     "aim": [
+      0.2,
+      2.6,
+      1.25
+     ],
+     "lens": 40,
+     "subject": "carrier_tall",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "fire",
+      1
+     ],
+     "pos": [
+      -2.3,
+      -1.3,
+      1.55
+     ],
+     "aim": [
+      0.4,
+      3.3,
+      1.1
+     ],
+     "lens": 29,
+     "subject": "carrier_short",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "hour",
+      1
+     ],
+     "pos": [
+      1.7,
+      -0.9,
+      1.15
+     ],
+     "aim": [
+      -0.4,
+      2.6,
+      1.25
+     ],
+     "lens": 38,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "rooftops",
+      1
+     ],
+     "pos": [
+      -1.9,
+      -1.0,
+      1.3
+     ],
+     "aim": [
+      0.3,
+      3.0,
+      1.2
+     ],
+     "lens": 34,
+     "subject": "waitress",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "battle",
+      1
+     ],
+     "pos": [
+      -1.6,
+      -0.8,
+      1.15
+     ],
+     "aim": [
+      0.3,
+      2.5,
+      1.25
+     ],
+     "lens": 40,
+     "subject": "grandchild",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "planes",
+      1
+     ],
+     "pos": [
+      1.8,
+      -0.9,
+      1.2
+     ],
+     "aim": [
+      -0.4,
+      2.7,
+      1.2
+     ],
+     "lens": 38,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    }
+   ],
+   "join_out": "push"
+  },
+  {
+   "id": "t_dawn",
+   "place": "dawn",
+   "join_in": "push",
+   "join_in_frames": 5,
+   "stations": [
+    {
+     "at": [
+      "dawn",
+      1
+     ],
+     "pos": [
+      -2.4,
+      -1.4,
+      1.65
+     ],
+     "aim": [
+      0.4,
+      3.5,
+      1.1
+     ],
+     "lens": 27,
+     "subject": "waitress",
+     "framing": "W",
+     "lead": 6,
+     "hold": 0.15
+    },
+    {
+     "at": [
+      "wreckage",
+      1
+     ],
+     "pos": [
+      1.8,
+      -0.9,
+      1.2
+     ],
+     "aim": [
+      -0.4,
+      2.7,
+      1.2
+     ],
+     "lens": 38,
+     "subject": "waitress",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "invaders",
+      1
+     ],
+     "pos": [
+      -1.7,
+      -0.9,
+      1.15
+     ],
+     "aim": [
+      0.2,
+      2.6,
+      1.2
+     ],
+     "lens": 40,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "navy",
+      1
+     ],
+     "pos": [
+      1.7,
+      -0.9,
+      1.15
+     ],
+     "aim": [
+      -0.4,
+      2.6,
+      1.25
+     ],
+     "lens": 38,
+     "subject": "interpreter",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "alarm",
+      1
+     ],
+     "pos": [
+      -2.3,
+      -1.3,
+      1.55
+     ],
+     "aim": [
+      0.4,
+      3.3,
+      1.1
+     ],
+     "lens": 29,
+     "subject": "interpreter",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "five",
+      1
+     ],
+     "pos": [
+      1.8,
+      -0.9,
+      1.2
+     ],
+     "aim": [
+      -0.4,
+      2.7,
+      1.2
+     ],
+     "lens": 38,
+     "subject": "carrier_short",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "attacks",
+      1
+     ],
+     "pos": [
+      -1.8,
+      -0.9,
+      1.2
+     ],
+     "aim": [
+      0.3,
+      2.7,
+      1.2
+     ],
+     "lens": 38,
+     "subject": "grandchild",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "fought",
+      1
+     ],
+     "pos": [
+      1.6,
+      -0.8,
+      1.1
+     ],
+     "aim": [
+      -0.3,
+      2.5,
+      1.2
+     ],
+     "lens": 40,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "won",
+      1
+     ],
+     "pos": [
+      -1.6,
+      -0.8,
+      1.15
+     ],
+     "aim": [
+      0.3,
+      2.5,
+      1.25
+     ],
+     "lens": 40,
+     "subject": "spy",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6,
+     "dof": 0.35
+    },
+    {
+     "at": [
+      "tomorrow",
+      1
+     ],
+     "pos": [
+      2.3,
+      -1.3,
+      1.55
+     ],
+     "aim": [
+      -0.5,
+      3.3,
+      1.1
+     ],
+     "lens": 29,
+     "subject": "grandchild",
+     "framing": "W",
+     "lead": 3,
+     "hold": 0.15,
+     "travel": 1.6
+    },
+    {
+     "at": [
+      "jungle",
+      1
+     ],
+     "pos": [
+      -1.8,
+      -0.9,
+      1.2
+     ],
+     "aim": [
+      0.3,
+      2.7,
+      1.2
+     ],
+     "lens": 38,
+     "subject": "waitress",
+     "framing": "M",
+     "lead": 3,
+     "hold": 0.3,
+     "travel": 1.6,
+     "dof": 0.35
+    }
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "who": "spy",
+   "at": 0,
+   "pos": [
+    -0.6,
+    2.3,
+    0
+   ],
+   "place": "street",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:inspect/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": 0,
+   "pos": [
+    1.2,
+    2.6,
+    0
+   ],
+   "place": "street",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "grandchild",
+   "at": 0,
+   "pos": [
+    -1.9,
+    3.6,
+    0
+   ],
+   "place": "street",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": 0,
+   "pos": [
+    2.3,
+    4.4,
+    0
+   ],
+   "place": "street",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": 0,
+   "pos": [
+    -1.2,
+    5.2,
+    0
+   ],
+   "place": "street",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "interpreter",
+   "at": 0,
+   "pos": [
+    1.0,
+    5.8,
+    0
+   ],
+   "place": "street",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:walk/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "sirens",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "dark",
+    1
+   ],
+   "face": "k:concentrate"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "searchlights",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.1,
+    2.5,
+    0
+   ],
+   "place": "battery",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:inspect/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "searchlights",
+    1,
+    -4
+   ],
+   "pos": [
+    1.2,
+    2.7,
+    0
+   ],
+   "place": "battery",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "grandchild",
+   "at": [
+    "searchlights",
+    1,
+    -4
+   ],
+   "pos": [
+    -2.4,
+    4.0,
+    0
+   ],
+   "place": "battery",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "searchlights",
+    1,
+    -4
+   ],
+   "pos": [
+    2.5,
+    4.4,
+    0
+   ],
+   "place": "battery",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "searchlights",
+    1,
+    -4
+   ],
+   "pos": [
+    -0.2,
+    4.9,
+    0
+   ],
+   "place": "battery",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "searchlights",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.7,
+    5.6,
+    0
+   ],
+   "place": "battery",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "spy",
+   "at": [
+    "fire",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "grandchild",
+   "at": [
+    "battle",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "dawn",
+    1,
+    -4
+   ],
+   "pos": [
+    -1.2,
+    2.6,
+    0
+   ],
+   "place": "dawn",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:inspect/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "dawn",
+    1,
+    -4
+   ],
+   "pos": [
+    1.35,
+    2.8,
+    0
+   ],
+   "place": "dawn",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "grandchild",
+   "at": [
+    "dawn",
+    1,
+    -4
+   ],
+   "pos": [
+    -2.4,
+    3.9,
+    0
+   ],
+   "place": "dawn",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_short",
+   "at": [
+    "dawn",
+    1,
+    -4
+   ],
+   "pos": [
+    2.5,
+    4.2,
+    0
+   ],
+   "place": "dawn",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "carrier_tall",
+   "at": [
+    "dawn",
+    1,
+    -4
+   ],
+   "pos": [
+    -0.8,
+    5.0,
+    0
+   ],
+   "place": "dawn",
+   "view": "34",
+   "dir": 1,
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "interpreter",
+   "at": [
+    "dawn",
+    1,
+    -4
+   ],
+   "pos": [
+    1.0,
+    5.4,
+    0
+   ],
+   "place": "dawn",
+   "view": "34",
+   "dir": -1,
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "move_s": 0.01
+  },
+  {
+   "who": "waitress",
+   "at": [
+    "wreckage",
+    1
+   ],
+   "face": "k:surprised"
+  },
+  {
+   "who": "spy",
+   "at": [
+    "won",
+    1
+   ],
+   "face": "k:concentrate"
+  },
+  {
+   "who": "grandchild",
+   "at": [
+    "tomorrow",
+    1
+   ],
+   "face": "k:surprised"
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Why did a city fire 1,400 shells at an empty sky?",
+   "words": [
+    0,
+    10
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "In February 1942, Los Angeles fears a Japanese attack.",
+   "words": [
+    11,
+    19
+   ],
+   "subject": "carrier_short"
+  },
+  {
+   "text": "Pearl Harbor is only weeks behind them.",
+   "words": [
+    20,
+    26
+   ],
+   "subject": "carrier_tall"
+  },
+  {
+   "text": "Sirens scream.",
+   "words": [
+    27,
+    28
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "The whole city goes dark.",
+   "words": [
+    29,
+    33
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "Searchlights sweep the clouds and find a strange shape.",
+   "words": [
+    34,
+    42
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "Anti-aircraft guns open fire over the city.",
+   "words": [
+    43,
+    49
+   ],
+   "subject": "carrier_tall"
+  },
+  {
+   "text": "For an hour, shells burst above rooftops and streets.",
+   "words": [
+    50,
+    58
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "People watch a battle with no enemy planes.",
+   "words": [
+    59,
+    66
+   ],
+   "subject": "grandchild"
+  },
+  {
+   "text": "By dawn, the sky is empty.",
+   "words": [
+    67,
+    72
+   ],
+   "subject": "waitress"
+  },
+  {
+   "text": "No wreckage.",
+   "words": [
+    73,
+    74
+   ],
+   "subject": "waitress"
+  },
+  {
+   "text": "No invaders.",
+   "words": [
+    75,
+    76
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "The Navy calls it a false alarm.",
+   "words": [
+    77,
+    83
+   ],
+   "subject": "interpreter"
+  },
+  {
+   "text": "Five civilians die, from crashes and heart attacks.",
+   "words": [
+    84,
+    91
+   ],
+   "subject": "carrier_short"
+  },
+  {
+   "text": "Los Angeles fought the sky, and the sky won.",
+   "words": [
+    92,
+    100
+   ],
+   "subject": "spy"
+  },
+  {
+   "text": "Tomorrow, one girl falls from the sky and walks out of the jungle.",
+   "words": [
+    101,
+    113
+   ],
+   "subject": "grandchild"
+  }
+ ],
+ "kicks": [
+  {
+   "at": [
+    "fire",
+    1
+   ],
+   "amp": 0.3
+  }
+ ],
+ "fx": [
+  {
+   "at": [
+    "1,400",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    -0.4,
+    2.6,
+    1.4
+   ]
+  },
+  {
+   "at": [
+    "fire",
+    1
+   ],
+   "kind": "spark",
+   "pos": [
+    -2.2,
+    3.8,
+    1.7
+   ]
+  },
+  {
+   "at": [
+    "tomorrow",
+    1
+   ],
+   "kind": "glint",
+   "pos": [
+    -1.0,
+    3.4,
+    1.6
+   ]
+  }
+ ],
+ "moods": [
+  {
+   "at": [
+    "february",
+    1
+   ],
+   "look": "cold_blue"
+  },
+  {
+   "at": [
+    "searchlights",
+    1
+   ],
+   "look": "cold_blue"
+  },
+  {
+   "at": [
+    "dawn",
+    1
+   ],
+   "look": "warm_up"
+  },
+  {
+   "at": [
+    "tomorrow",
+    1
+   ],
+   "look": "warm_up"
+  }
+ ],
+ "camera_standard": "fortress",
+ "camera_life": {
+  "rest_mult": 3.0,
+  "push": 0.0016
+ },
+ "joins": [
+  {
+   "take": "t_battery",
+   "kind": "dissolve",
+   "frames": 6,
+   "why": "Opens on a gunner under searchlights in a blacked-out street; closes teasing a girl falling into the jungle."
+  },
+  {
+   "take": "t_dawn",
+   "kind": "dissolve",
+   "frames": 5,
+   "why": "Opens on a gunner under searchlights in a blacked-out street; closes teasing a girl falling into the jungle."
+  }
+ ],
+ "tween": {
+  "ones": true,
+  "face_frames": 0,
+  "move_blend": 6
+ },
+ "motion_polish": {
+  "enabled": true,
+  "head_follow": 0.14,
+  "hand_follow": 0.08,
+  "breath": 0.55,
+  "breath_rate": 2.15,
+  "auto_blink": true
+ },
+ "variants": {
+  "enrich": {
+   "post": {
+    "ao": 1.5,
+    "ao_r1": 0.5,
+    "ao_r2": 3.0,
+    "shadow_follow": 55,
+    "env": 0.2
+   },
+   "set_detail": true
+  }
+ }
+}
