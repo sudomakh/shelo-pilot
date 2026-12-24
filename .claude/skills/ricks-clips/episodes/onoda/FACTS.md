@@ -1,0 +1,4 @@
+- Onoda sent Lubang Island Dec 1944, orders never surrender/die (Wikipedia, History Hit).
+- WWII ends 1945; leaflets dismissed as propaganda; comrades surrender/die, alone by 1972.
+- Norio Suzuki finds him Feb 1974; Major Taniguchi orders surrender 9 Mar 1974; ~29 years.
+- Returns Japan; dies 16 Jan 2014 age 91.
